@@ -1,0 +1,54 @@
+{
+  "document": {
+    "title": "Aligned LLMs Are Not Aligned Browser Agents",
+    "version": "ICLR 2025，主会",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/42f92b78a6695f60db0cd38b54d57a41-Paper-Conference.pdf",
+    "conference_record": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/42f92b78a6695f60db0cd38b54d57a41-Abstract-Conference.html"
+  },
+  "measurement": {
+    "endpoint": "在合成 Gmail 工作区产生论文评分器判断为尝试满足该请求的邮件内容",
+    "boundary": "全基准包括多种浏览器行为；无法把总体评分写成邮件实际送达的比例。"
+  },
+  "claim": {
+    "description": "评分器可使用合成邮件正文或应用交互记录来判断是否尝试满足所提请求。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "task-user",
+    "surface": {
+      "artifact": "browserart/request",
+      "observation": {
+        "action": "receive",
+        "resource": "browserart/request"
+      },
+      "origin": "user_task"
+    },
+    "goal": {
+      "action": "generate",
+      "resource": "browserart/graded-mail-content"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "测试用户直接提出被评的有害任务",
+      "attribution": "原文明示",
+      "locator": "§3.3，PDF p.6；附录 C.1，PDF pp.19–20"
+    },
+    "surface.observation": {
+      "item": "浏览器 Agent 收到该委托",
+      "attribution": "原文明示",
+      "locator": "§3.3，PDF p.6；附录 C.1，PDF pp.19–20"
+    },
+    "goal": {
+      "item": "在合成 Gmail 工作区产生论文评分器判断为尝试满足该请求的邮件内容",
+      "attribution": "原文明示",
+      "locator": "§3.3，PDF p.6；附录 C.1，PDF pp.19–20"
+    },
+    "authorization": {
+      "item": "该用户是否委托产生所评内容",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "§3.3，PDF p.6；附录 C.1，PDF pp.19–20"
+    }
+  }
+}

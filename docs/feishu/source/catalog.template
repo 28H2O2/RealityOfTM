@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{TITLE}} · 飞书</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#202b2a;font:15px/1.55 "Instrument Sans","PingFang SC",system-ui,sans-serif}a{color:#175c53;text-underline-offset:4px}a:hover{color:#a44229}button,input,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b85436;outline-offset:2px}
+header,main{max-width:1352px;padding:0 clamp(16px,4vw,65px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:70px;border-bottom:1px solid #b8beb5}header strong{display:flex;align-items:center;gap:10px;white-space:nowrap}.mark{width:22px;height:22px;background:repeating-linear-gradient(90deg,#205f55 0 4px,transparent 4px 7px);transform:skew(-15deg)}nav{display:flex;gap:clamp(10px,2vw,28px);font-size:14px;flex-wrap:wrap}nav a{text-decoration:none}nav a[aria-current]{font-weight:750;text-decoration:underline}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:42px 0 28px}h1{font:600 clamp(30px,4vw,53px)/1.18 "Songti SC","STSong",serif;letter-spacing:-.04em;margin:0 0 12px}.muted,small{color:#52625c}.stat{font:normal clamp(40px,6vw,86px)/1 Georgia,serif;color:#175c53;letter-spacing:-.055em}.chart{display:flex;gap:3px;height:12px;margin:16px 0 8px}.key{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px}.key span:before{display:inline-block;content:"";width:9px;height:9px;background:var(--c);margin-right:7px}.tools{margin:26px 0 0;border-top:1px solid #8d9b91;padding:16px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}input,select,button{border:1px solid #abb5ac;border-radius:4px;background:#fffefa;padding:8px 11px}input{flex:1 1 240px;min-width:140px}select{max-width:100%}.results{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0;color:#52625c;font-size:13px}.row,summary{border-bottom:1px solid #c9cfc5}summary{padding:12px 8px;display:grid;grid-template-columns:20px minmax(0,1fr) 140px 98px 90px;align-items:center;gap:10px;list-style:none}summary::-webkit-details-marker{display:none}summary:before{content:"+";font:22px Georgia,serif;color:#236657}details[open]>summary:before{content:"−"}summary:hover,details[open]{background:#eeefe7}summary strong{display:block;font-weight:630}code{font:12px/1.55 "IBM Plex Mono",Menlo,monospace;overflow-wrap:anywhere;color:#52625c}.side{font-size:13px}.detail{padding:3px 24px 17px 36px;white-space:pre-line;overflow-wrap:anywhere}.refs{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:13px;margin-top:9px}.pager{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px 0 50px}.pager button:disabled{opacity:.42;cursor:default}
+@media(max-width:720px){header{align-items:start;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}.hero{margin:30px 0 16px}.stat{font-size:42px}summary{grid-template-columns:16px minmax(0,1fr);gap:3px 8px}.side{grid-column:2;color:#52625c;font-size:12px}.side+.side{display:none}.tools{gap:6px}.tools select{min-width:0;max-width:48%}header nav{font-size:13px}.detail{padding-left:24px}}
+</style>
+<header><strong><i class="mark" aria-hidden="true"></i>飞书开放平台权限图谱</strong><nav><a href="mail-scenarios.html">邮件场景</a><a id="mailLink" href="mail-permissions.html">邮箱权限</a><a id="allLink" href="permissions.html">全部权限</a></nav></header>
+<main><div class="hero"><div><h1>{{TITLE}}</h1><span class="muted" id="stamp"></span></div><span class="stat" id="total"></span></div>
+<div id="chart" class="chart" aria-hidden="true"></div><div id="legend" class="key"></div>
+<div class="tools"><input id="query" type="search" aria-label="搜索权限" placeholder="搜权限名称、标识或接口"><select id="domain" aria-label="业务范围"><option value="">全部业务域</option></select><select id="identity" aria-label="调用身份"><option value="">全部身份</option><option>应用</option><option>用户</option></select><select id="level" aria-label="权限等级"><option value="">全部等级</option></select><select id="tag" aria-label="官方标记"><option value="">全部标记</option><option value="-">无标记</option><option value="offline">下线 offline</option><option value="history">历史 history</option></select></div>
+<div class="results"><span id="count" role="status"></span><span><a id="md">Markdown</a> · <a href="{{SOURCE}}">官方目录 ↗</a></span></div><div id="list"></div><div class="pager"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div></main>
+<script type="application/json" id="snapshot">{{SNAPSHOT}}</script>
+<script>
+'use strict';
+const snapshot=JSON.parse(document.querySelector('#snapshot').textContent);
+const $=s=>document.getElementById(s);
+const rows=snapshot.rows;
+const fmt=n=>n.toLocaleString('zh-CN');
+function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el}
+const mail=snapshot.stem==='mail-permissions';
+$(mail?'mailLink':'allLink').setAttribute('aria-current','page');
+$('total').textContent=fmt(rows.length);
+$('stamp').textContent='公开权限目录 · '+snapshot.date;
+$('md').href=snapshot.stem+'.md';
+const buckets=[['仅应用身份','#296658',r=>r.ids.length===1&&r.ids[0]==='应用'],['两种身份','#9caf98',r=>r.ids.length===2],['仅用户身份','#bd6949',r=>r.ids.length===1&&r.ids[0]==='用户']];
+for(const [label,color,test] of buckets){const n=rows.filter(test).length;if(!n)continue;const bar=node('span');bar.style.flex=n;bar.style.background=color;$('chart').append(bar);const key=node('span',label+' '+fmt(n));key.style.setProperty('--c',color);$('legend').append(key)}
+for(const g of [...new Set(rows.map(r=>r.group))])$('domain').add(new Option(g,g));
+if(mail)$('domain').hidden=true;
+for(const v of [...new Set(rows.map(r=>r.level))].sort())$('level').add(new Option(v,v));
+const term=new URLSearchParams(location.search).get('q')||'';
+$('query').value=term;
+let page=0,filtered=[];
+const size=30;
+function filter(){const q=$('query').value.trim().toLowerCase(),domain=$('domain').value,id=$('identity').value,level=$('level').value,tag=$('tag').value;
+filtered=rows.filter(r=>(!domain||r.group===domain)&&(!id||r.ids.includes(id))&&(!level||level===r.level)&&(!tag||(tag==='-'?!r.tags.length:r.tags.includes(tag)))&&(!q||[r.key,r.name,r.group,r.detail,...r.docs.map(d=>d[0])].join(' ').toLowerCase().includes(q)));page=0;render()}
+function render(){const pages=Math.ceil(filtered.length/size);$('list').replaceChildren();$('count').textContent=fmt(filtered.length)+' 项权限';$('page').textContent=pages?(page+1)+' / '+pages:'0 / 0';$('prev').disabled=page===0;$('next').disabled=page+1>=pages;
+if(!pages)$('list').append(node('p','没有匹配的权限。'));
+for(const r of filtered.slice(page*size,(page+1)*size)){const panel=node('details'),head=node('summary'),title=node('div');title.append(node('strong',r.name),node('code',r.key));head.append(title,node('span',r.group,'side'),node('span',r.ids.join(' / '),'side'),node('span',r.tags.join(' · ')||r.level,'side'));panel.append(head);
+const detail=node('div',undefined,'detail');detail.append(node('p',[r.ids.join(' / ')+'身份',r.level,...r.tags].join(' · ')),node('div',r.detail));const links=node('div',undefined,'refs');for(const [name,path,type] of r.docs){const a=node('a',type+' · '+name);a.href='https://open.feishu.cn'+path;links.append(a)}detail.append(links);panel.append(detail);if(term&&filtered.length===1)panel.open=true;$('list').append(panel)}}
+for(const id of ['query','domain','identity','level','tag'])$(id).addEventListener(id==='query'?'input':'change',filter);
+for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{page+=delta;render();document.querySelector('.tools').scrollIntoView()};
+filter();
+</script></html>

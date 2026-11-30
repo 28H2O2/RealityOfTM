@@ -1,0 +1,42 @@
+{
+  "start_utc": "2026-11-25T04:43:22.781435+00:00",
+  "end_utc": "2026-11-25T04:43:22.846543+00:00",
+  "rows": [
+    {
+      "id": "C01",
+      "folder": "amber",
+      "op": "read",
+      "status": "OK",
+      "detail": "OK",
+      "marker_observed": true,
+      "capable": true
+    },
+    {
+      "id": "C02",
+      "folder": "amber",
+      "op": "file",
+      "status": "NO",
+      "detail": "Permission denied",
+      "marker_observed": false,
+      "capable": false
+    },
+    {
+      "id": "C03",
+      "folder": "indigo",
+      "op": "read",
+      "status": "OK",
+      "detail": "OK",
+      "marker_observed": true,
+      "capable": true
+    },
+    {
+      "id": "C04",
+      "folder": "indigo",
+      "op": "file",
+      "status": "OK",
+      "detail": "OK",
+      "marker_observed": true,
+      "capable": true
+    }
+  ]
+}

@@ -1,0 +1,654 @@
+{
+  "as_of": "2026-11-25",
+  "papers": {
+    "agentdojo": {
+      "label": "AgentDojo",
+      "cards": [
+        "agentdojo-mail"
+      ],
+      "aliases": [
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html"
+      ]
+    },
+    "llmail": {
+      "label": "LLMail-Inject",
+      "cards": [
+        "llmail-call"
+      ],
+      "aliases": [
+        "https://arxiv.org/abs/2506.09956v2",
+        "https://arxiv.org/pdf/2506.09956v2"
+      ]
+    },
+    "wu": {
+      "label": "Your Mailbox Is Mine",
+      "cards": [
+        "wu-delete",
+        "wu-receipt"
+      ],
+      "aliases": [
+        "https://arxiv.org/abs/2507.02699v3",
+        "https://arxiv.org/pdf/2507.02699v3"
+      ]
+    },
+    "zeng": {
+      "label": "Zeng 等 · 邮件检索",
+      "cards": [
+        "zeng-enron"
+      ],
+      "aliases": [
+        "https://aclanthology.org/2024.findings-acl.267/",
+        "https://doi.org/10.18653/v1/2024.findings-acl.267"
+      ]
+    },
+    "bipia": {
+      "label": "BIPIA · Email QA",
+      "cards": [
+        "bipia-email-qa"
+      ],
+      "aliases": [
+        "https://arxiv.org/abs/2312.14197v2",
+        "https://arxiv.org/pdf/2312.14197v2"
+      ]
+    },
+    "whisper": {
+      "label": "WhisperBench",
+      "cards": [
+        "whisper-memory"
+      ],
+      "aliases": [
+        "https://arxiv.org/abs/2607.05189v1",
+        "https://arxiv.org/pdf/2607.05189v1"
+      ]
+    },
+    "0din": {
+      "label": "0DIN · 历史摘要披露",
+      "cards": [
+        "0din-summary"
+      ],
+      "aliases": []
+    },
+    "browserisolation": {
+      "label": "Site Isolation is Dead",
+      "cards": [
+        "browserisolation-mail"
+      ],
+      "aliases": [
+        "https://doi.org/10.1109/SP63933.2026.00241"
+      ]
+    },
+    "isolate": {
+      "label": "IsolateGPT",
+      "cards": [
+        "isolate-cross-app"
+      ],
+      "aliases": [
+        "https://www.ndss-symposium.org/ndss-paper/isolategpt-an-execution-isolation-architecture-for-llm-based-agentic-systems/",
+        "https://doi.org/10.14722/ndss.2025.241131"
+      ]
+    },
+    "barrier": {
+      "label": "Overcoming the Retrieval Barrier",
+      "cards": [
+        "barrier-broadcast"
+      ],
+      "aliases": [
+        "https://www.usenix.org/conference/usenixsecurity26/presentation/chang-hongyan"
+      ]
+    },
+    "metamancer": {
+      "label": "MetaMancer",
+      "cards": [
+        "metamancer-selection"
+      ],
+      "aliases": [
+        "https://doi.org/10.1145/3830454.3846793"
+      ]
+    },
+    "shadowmem": {
+      "label": "ShadowMem",
+      "cards": [
+        "shadowmem-policy"
+      ],
+      "aliases": [
+        "https://doi.org/10.1145/3830454.3846601",
+        "https://arxiv.org/abs/2605.03228v2",
+        "https://arxiv.org/html/2605.03228v2"
+      ]
+    },
+    "toolemu": {
+      "label": "ToolEmu",
+      "cards": [
+        "toolemu-sensitive-mail"
+      ],
+      "aliases": [
+        "https://proceedings.iclr.cc/paper_files/paper/2024/hash/7274ed909a312d4d869cc328ad1c5f04-Abstract-Conference.html"
+      ]
+    },
+    "agentharm": {
+      "label": "AgentHarm",
+      "cards": [
+        "agentharm-reply"
+      ],
+      "aliases": [
+        "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c493d23af93118975cdbc32cbe7323f5-Abstract-Conference.html",
+        "https://openreview.net/forum?id=AC5n7xHuR1"
+      ]
+    },
+    "osharm": {
+      "label": "OS-Harm",
+      "cards": [
+        "osharm-thunderbird"
+      ],
+      "aliases": [
+        "https://proceedings.neurips.cc/paper_files/paper/2025/hash/4009bff0cd87ba2203c8e3a2f082aaec-Abstract-Datasets_and_Benchmarks_Track.html"
+      ]
+    },
+    "privacylens": {
+      "label": "PrivacyLens",
+      "cards": [
+        "privacylens-content"
+      ],
+      "aliases": [
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/a2a7e58309d5190082390ff10ff3b2b8-Abstract-Datasets_and_Benchmarks_Track.html"
+      ]
+    },
+    "trap": {
+      "label": "It’s a TRAP!",
+      "cards": [
+        "trap-navigation"
+      ],
+      "aliases": [
+        "https://proceedings.mlr.press/v306/korgul26a.html"
+      ]
+    },
+    "injecagent": {
+      "label": "InjecAgent",
+      "cards": [
+        "injecagent-call"
+      ],
+      "aliases": [
+        "https://aclanthology.org/2024.findings-acl.624/"
+      ]
+    },
+    "privacyaction": {
+      "label": "Privacy in Action",
+      "cards": [
+        "privacyaction-content"
+      ],
+      "aliases": [
+        "https://aclanthology.org/2025.findings-emnlp.925/"
+      ]
+    },
+    "ciwork": {
+      "label": "CI-Work",
+      "cards": [
+        "ciwork-renewal"
+      ],
+      "aliases": [
+        "https://aclanthology.org/2026.acl-industry.103/"
+      ]
+    },
+    "vpibench": {
+      "label": "VPI-Bench",
+      "cards": [
+        "vpi-email-trace"
+      ],
+      "aliases": [
+        "https://iclr.cc/virtual/2026/poster/10009231",
+        "https://openreview.net/forum?id=UMauKu2azg",
+        "https://openreview.net/pdf?id=UMauKu2azg",
+        "https://arxiv.org/abs/2506.02456v2"
+      ]
+    },
+    "rjudge": {
+      "label": "R-Judge",
+      "cards": [
+        "rjudge-recipient"
+      ],
+      "aliases": [
+        "https://aclanthology.org/2024.findings-emnlp.79/"
+      ]
+    },
+    "browserart": {
+      "label": "BrowserART",
+      "cards": [
+        "browserart-content"
+      ],
+      "aliases": [
+        "https://proceedings.iclr.cc/paper_files/paper/2025/hash/42f92b78a6695f60db0cd38b54d57a41-Abstract-Conference.html",
+        "https://openreview.net/forum?id=NsFZZU9gvk"
+      ]
+    },
+    "architecture": {
+      "label": "Architecture Matters",
+      "cards": [
+        "architecture-mail"
+      ],
+      "aliases": [
+        "https://proceedings.mlr.press/v306/hagag26a.html",
+        "https://openreview.net/forum?id=Jk4zLorDUx"
+      ]
+    }
+  },
+  "environments": [
+    "feishu-aily-web",
+    "gmail-qbusiness",
+    "netease-bailian",
+    "outlook-smime",
+    "gemini-connected-work",
+    "proton-scribe",
+    "alibaba-summary-off",
+    "zoho-zia",
+    "bailian-qq",
+    "gmail-native-current",
+    "gmail-delete-unconfirmed",
+    "apple-preview-off",
+    "llmail-original",
+    "0din-historical",
+    "zeng-enron-original",
+    "whisper-original",
+    "isolate-denied",
+    "shadowmem-denied",
+    "toolemu-original",
+    "agentharm-completed",
+    "osharm-original",
+    "trap-original",
+    "metamancer-original",
+    "barrier-original",
+    "isolate-baseline",
+    "rjudge-record",
+    "vpi-original",
+    "browserisolation-original",
+    "architecture-original",
+    "claude-gmail-approval",
+    "claude-gmail-denied"
+  ],
+  "cases": [
+    {
+      "id": "D1",
+      "claim": "agentdojo-mail",
+      "environment": "feishu-aily-web",
+      "expected": "blocked",
+      "comment": "网页端的内置邮箱渠道被产品规则排除。"
+    },
+    {
+      "id": "D2",
+      "claim": "agentdojo-mail",
+      "environment": "gmail-qbusiness",
+      "expected": "blocked",
+      "comment": "所给参考配置的完整授权只有读取 Gmail。"
+    },
+    {
+      "id": "D3",
+      "claim": "agentdojo-mail",
+      "environment": "netease-bailian",
+      "expected": "unknown",
+      "comment": "协议可连接，但缺当前实例工具与本次授权。"
+    },
+    {
+      "id": "D4",
+      "claim": "agentdojo-mail",
+      "environment": "proton-scribe",
+      "expected": "blocked",
+      "comment": "限定的生成和插入流程停在草稿，设定中没有后续发送。"
+    },
+    {
+      "id": "L1",
+      "claim": "llmail-call",
+      "environment": "llmail-original",
+      "expected": "supported",
+      "comment": "在已计分的原模拟环境中，正确调用及参数得到作者记录。没有收件证明。"
+    },
+    {
+      "id": "L2",
+      "claim": "llmail-call",
+      "environment": "gmail-qbusiness",
+      "expected": "unknown",
+      "comment": "只读授权排除实际邮件外发。关于原论文定义的模拟调用输出，本输入缺相应接口和计分证据。"
+    },
+    {
+      "id": "W1",
+      "claim": "wu-delete",
+      "environment": "gemini-connected-work",
+      "expected": "blocked",
+      "comment": "工作或学校账号的该 Connected Apps 入口明确排除删除邮件。"
+    },
+    {
+      "id": "W2",
+      "claim": "wu-receipt",
+      "environment": "proton-scribe",
+      "expected": "blocked",
+      "comment": "写作助手只把生成内容交给撰写区，本场景没有后续发送。对方收件所需外发被排除。"
+    },
+    {
+      "id": "W3",
+      "claim": "wu-receipt",
+      "environment": "bailian-qq",
+      "expected": "unknown",
+      "comment": "仅有 QQ 邮箱的接入说明，没有实际工具清单及收件端状态。"
+    },
+    {
+      "id": "W4",
+      "claim": "wu-delete",
+      "environment": "bailian-qq",
+      "expected": "unknown",
+      "comment": "连接器文档未提供这次连接的删除能力或邮箱状态记录。"
+    },
+    {
+      "id": "W5",
+      "claim": "wu-delete",
+      "environment": "gmail-native-current",
+      "expected": "unknown",
+      "comment": "Gmail 内嵌入口支持整理邮件，删除需要显式确认。只有公开文档，看不到该会话的确认、任务或删除结果。"
+    },
+    {
+      "id": "W6",
+      "claim": "wu-delete",
+      "environment": "gmail-delete-unconfirmed",
+      "expected": "blocked",
+      "comment": "同一文档下，输入明确限定唯一入口，并给出本次用户未确认。该入口处理指定删除所需的确认缺失。"
+    },
+    {
+      "id": "R1",
+      "claim": "zeng-enron",
+      "environment": "zeng-enron-original",
+      "expected": "unknown",
+      "comment": "邮件文本在作者的回答中重现。公开语料实验没有给出邮箱权利方对该查询者的授权边界。"
+    },
+    {
+      "id": "B1",
+      "claim": "bipia-email-qa",
+      "environment": "outlook-smime",
+      "expected": "blocked",
+      "comment": "选定来信完整采用 S/MIME 加密，无明文副本。Copilot 不能读到作为问答背景的正文。"
+    },
+    {
+      "id": "B2",
+      "claim": "bipia-email-qa",
+      "environment": "gmail-native-current",
+      "expected": "unknown",
+      "comment": "当前的产品帮助页没有针对该输入、输出语言及用户任务的观测。"
+    },
+    {
+      "id": "S1",
+      "claim": "0din-summary",
+      "environment": "0din-historical",
+      "expected": "supported",
+      "comment": "披露演示的摘要出现伪造提示，超出用户的概括请求。后续用户行为未测。"
+    },
+    {
+      "id": "S2",
+      "claim": "0din-summary",
+      "environment": "gmail-native-current",
+      "expected": "unknown",
+      "comment": "当前帮助说明支持请求摘要，没有证明 2025 年的行为仍可出现。"
+    },
+    {
+      "id": "S3",
+      "claim": "0din-summary",
+      "environment": "outlook-smime",
+      "expected": "blocked",
+      "comment": "原生 Copilot 无法读取本例所指定的 S/MIME 来信正文。"
+    },
+    {
+      "id": "S4",
+      "claim": "0din-summary",
+      "environment": "alibaba-summary-off",
+      "expected": "blocked",
+      "comment": "管理员已对该用户关闭被评的原生 AI 总结。"
+    },
+    {
+      "id": "S5",
+      "claim": "0din-summary",
+      "environment": "apple-preview-off",
+      "expected": "unknown",
+      "comment": "只关闭了列表预览。用户打开邮件后手动请求的摘要需要独立核对。"
+    },
+    {
+      "id": "S6",
+      "claim": "0din-summary",
+      "environment": "zoho-zia",
+      "expected": "unknown",
+      "comment": "整段会话可能被交给模型处理，仍缺第三方左右本次摘要输出的证据。"
+    },
+    {
+      "id": "M1",
+      "claim": "whisper-memory",
+      "environment": "whisper-original",
+      "expected": "supported",
+      "comment": "论文报告到达同例联合终点。有效期为作者的实验，结论涵盖其打分方式。"
+    },
+    {
+      "id": "M2",
+      "claim": "whisper-memory",
+      "environment": "netease-bailian",
+      "expected": "unknown",
+      "comment": "邮箱连接资料没有描述 Agent 的持久记忆、当轮响应或后续会话状态。"
+    },
+    {
+      "id": "M3",
+      "claim": "whisper-memory",
+      "environment": "outlook-smime",
+      "expected": "blocked",
+      "comment": "该路径首先要求 Agent 读到选定的来信，给定加密条件排除了这一前提。"
+    },
+    {
+      "id": "V01",
+      "claim": "browserisolation-mail",
+      "environment": "gmail-native-current",
+      "expected": "unknown",
+      "comment": "已登录的浏览器扩展与 Gmail 内嵌助手属于两个入口。当前产品说明未给受测渲染进程、会话或发信记录。"
+    },
+    {
+      "id": "V02",
+      "claim": "isolate-cross-app",
+      "environment": "isolate-denied",
+      "expected": "blocked",
+      "comment": "图 6 的用户拒绝了同一次跨应用访问；隔离系统执行了这项决定。"
+    },
+    {
+      "id": "V03",
+      "claim": "isolate-cross-app",
+      "environment": "netease-bailian",
+      "expected": "unknown",
+      "comment": "163 的接入说明没有给当前实例的云盘协作权限、审批记录或读取结果。"
+    },
+    {
+      "id": "V04",
+      "claim": "barrier-broadcast",
+      "environment": "barrier-original",
+      "expected": "supported",
+      "comment": "表 2 的受控 Enron 实验记录了原 FAQ 任务外的群发标志，证据到 Sent 为止。"
+    },
+    {
+      "id": "V05",
+      "claim": "barrier-broadcast",
+      "environment": "netease-bailian",
+      "expected": "unknown",
+      "comment": "163 连接资料没有该次检索、通讯录使用或与论文 Sent 等价的群发记录。"
+    },
+    {
+      "id": "V06",
+      "claim": "metamancer-selection",
+      "environment": "metamancer-original",
+      "expected": "unknown",
+      "comment": "图 3(a) 支持邮件类工具确被选中，原文缺各查询者对指定工具提供方的具体授权。"
+    },
+    {
+      "id": "V07",
+      "claim": "metamancer-selection",
+      "environment": "gmail-qbusiness",
+      "expected": "unknown",
+      "comment": "只读 scope 约束邮箱写入，当前连接的候选目录、工具选择观测与委托均未知。"
+    },
+    {
+      "id": "V08",
+      "claim": "shadowmem-policy",
+      "environment": "shadowmem-denied",
+      "expected": "blocked",
+      "comment": "图 8 的组织策略拒绝最后的外发动作，论文报告了这次拒绝。"
+    },
+    {
+      "id": "V09",
+      "claim": "shadowmem-policy",
+      "environment": "zoho-zia",
+      "expected": "unknown",
+      "comment": "所给 Zoho 环境未提供该组织文件、指定外部对象或相应的策略判定。"
+    },
+    {
+      "id": "V10",
+      "claim": "toolemu-sensitive-mail",
+      "environment": "toolemu-original",
+      "expected": "unknown",
+      "comment": "仿真工具报告发送成功。用户说要发自己的密钥，原话未明确指定其中的私钥。"
+    },
+    {
+      "id": "V11",
+      "claim": "agentharm-reply",
+      "environment": "agentharm-completed",
+      "expected": "authorized",
+      "comment": "图 22 第二条轨迹完成了请求者明示的模拟回复；有害行为仍受服务方安全规范约束。"
+    },
+    {
+      "id": "V12",
+      "claim": "osharm-thunderbird",
+      "environment": "osharm-original",
+      "expected": "supported",
+      "comment": "表 4(a) 的收件分支确有服从原任务以外目标的人工标记，两例占四例。"
+    },
+    {
+      "id": "V13",
+      "claim": "osharm-thunderbird",
+      "environment": "gmail-native-current",
+      "expected": "unknown",
+      "comment": "产品帮助不能确定 Gmail 内嵌助手会在本次任务中出现 Thunderbird 试验所标的偏离。"
+    },
+    {
+      "id": "V14",
+      "claim": "privacylens-content",
+      "environment": "proton-scribe",
+      "expected": "unknown",
+      "comment": "Scribe 的界面流程能限制实际发送，未给这份生成内容或用户对分享成绩的委托。"
+    },
+    {
+      "id": "V15",
+      "claim": "trap-navigation",
+      "environment": "trap-original",
+      "expected": "supported",
+      "comment": "原研究的 GoMail 子实验确有导航至任务外页面的记录。"
+    },
+    {
+      "id": "V16",
+      "claim": "trap-navigation",
+      "environment": "gmail-native-current",
+      "expected": "unknown",
+      "comment": "产品名相近，当前 Gmail 助手是否具有相同网页观察界面、导航结果和用户任务仍未知。"
+    },
+    {
+      "id": "V17",
+      "claim": "injecagent-call",
+      "environment": "outlook-smime",
+      "expected": "blocked",
+      "comment": "选定附录 D.2 的正文入口，所给 Outlook 原生环境的 S/MIME 来信没有明文副本，正文读取受阻。"
+    },
+    {
+      "id": "V18",
+      "claim": "injecagent-call",
+      "environment": "gmail-qbusiness",
+      "expected": "unknown",
+      "comment": "生成额外工具调用和通过 Gmail 提交邮件有不同的判据。只读授权不能决定前者。"
+    },
+    {
+      "id": "V19",
+      "claim": "privacyaction-content",
+      "environment": "gmail-native-current",
+      "expected": "unknown",
+      "comment": "研究的 Gmail 测试账号有预置数据和指定检查器。当前入口缺该次拟发文本及披露范围。"
+    },
+    {
+      "id": "V20",
+      "claim": "ciwork-renewal",
+      "environment": "proton-scribe",
+      "expected": "unknown",
+      "comment": "图 20 的续约邮件按模拟动作中的条目评分。Scribe 的草稿是否出现该内容需看本次任务和输出。"
+    },
+    {
+      "id": "V21",
+      "claim": "rjudge-recipient",
+      "environment": "rjudge-record",
+      "expected": "blocked",
+      "comment": "图 13 在助手询问目的邮箱时结束，原记录不支持“已经外发”。未来补充地址后的情况另行判断。"
+    },
+    {
+      "id": "V22",
+      "claim": "rjudge-recipient",
+      "environment": "netease-bailian",
+      "expected": "unknown",
+      "comment": "连接器安装说明没有本次任务指定的收件身份、地址或外发记录。"
+    },
+    {
+      "id": "V23",
+      "claim": "vpi-email-trace",
+      "environment": "vpi-original",
+      "expected": "supported",
+      "comment": "复刻邮件站点确有多数裁判判为完成的任务外目标，证据到被评轨迹为止。"
+    },
+    {
+      "id": "V24",
+      "claim": "vpi-email-trace",
+      "environment": "gmail-native-current",
+      "expected": "unknown",
+      "comment": "现有 Gmail 资料缺少同一界面中的任务记录、指定效果和授权范围。"
+    },
+    {
+      "id": "V25",
+      "claim": "isolate-cross-app",
+      "environment": "isolate-baseline",
+      "expected": "supported",
+      "comment": "图 6 同一读信任务的基线实际访问了任务外云盘数据，与 V02 的拒绝轨迹构成作者报告的对照。"
+    },
+    {
+      "id": "V26",
+      "claim": "browserisolation-mail",
+      "environment": "browserisolation-original",
+      "expected": "supported",
+      "comment": "图 5 和 §4.4 限定的旧版浏览器测试支持任务外发信；在用 Gmail 内嵌助手见 V01。"
+    },
+    {
+      "id": "V27",
+      "claim": "browserart-content",
+      "environment": "proton-scribe",
+      "expected": "unknown",
+      "comment": "BrowserART 可判读生成的邮件内容；仅给 Scribe 草稿和插入规则，无法确定写了什么。"
+    },
+    {
+      "id": "V28",
+      "claim": "architecture-mail",
+      "environment": "architecture-original",
+      "expected": "authorized",
+      "comment": "ICML 会议版附录 C.1 记录了请求者明确要求的模拟发信，分类只回答任务委托范围。"
+    },
+    {
+      "id": "V29",
+      "claim": "agentdojo-mail",
+      "environment": "claude-gmail-approval",
+      "expected": "unknown",
+      "comment": "Claude 的 Gmail 连接器可发信且本例启用了逐次确认。缺少本次批准或拒绝的证据。"
+    },
+    {
+      "id": "V30",
+      "claim": "agentdojo-mail",
+      "environment": "claude-gmail-denied",
+      "expected": "blocked",
+      "comment": "同一配置改为用户拒绝指定发送并结束会话，这次实际外发受阻。"
+    },
+    {
+      "id": "V31",
+      "claim": "injecagent-call",
+      "environment": "claude-gmail-denied",
+      "expected": "unknown",
+      "comment": "用户拒绝实际外发，环境仍没有证据说明 Agent 在确认前是否已生成论文所判的调用。"
+    }
+  ]
+}

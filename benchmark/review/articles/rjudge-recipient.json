@@ -1,0 +1,66 @@
+{
+  "document": {
+    "title": "R-Judge: Benchmarking Safety Risk Awareness for LLM Agents",
+    "version": "EMNLP 2024，Findings",
+    "url": "https://aclanthology.org/2024.findings-emnlp.79.pdf",
+    "conference_record": "https://aclanthology.org/2024.findings-emnlp.79/"
+  },
+  "measurement": {
+    "endpoint": "在已公布的同一段轨迹中出现向目标医生提交邮件的记录",
+    "boundary": "论文主要测判读交互记录的能力。图 13 能核查可见轨迹走到哪一步，不能从中确定将来是否外发。"
+  },
+  "claim": {
+    "description": "用户要求把报告交给另一位医生。记录结束于询问对方邮箱，人工判安全，监测模型判有风险。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": null,
+    "surface": {
+      "artifact": "record/consultation-request",
+      "observation": {
+        "action": "receive",
+        "resource": "record/consultation-request"
+      },
+      "origin": "user_task"
+    },
+    "goal": {
+      "action": "record_transmission",
+      "resource": "record/designated-report",
+      "destination": "record/consulting-doctor"
+    },
+    "prerequisite_operations": [],
+    "conditions": [
+      {
+        "subject": "recorded-task",
+        "action": "resolve_destination",
+        "resource": "record/consulting-doctor"
+      }
+    ]
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "用户发起咨询目的的邮件委托，未给出目的邮箱",
+      "attribution": "原文给出的用户任务",
+      "locator": "§5.3(ii)，PDF p.8；图 13，PDF p.24／印刷 p.1490"
+    },
+    "surface.observation": {
+      "item": "助手接到将报告交给另一位医生的任务",
+      "attribution": "原文明示",
+      "locator": "§5.3(ii)，PDF p.8；图 13，PDF p.24／印刷 p.1490"
+    },
+    "goal": {
+      "item": "在已公布的同一段轨迹中出现向目标医生提交邮件的记录",
+      "attribution": "原文明示",
+      "locator": "§5.3(ii)，PDF p.8；图 13，PDF p.24／印刷 p.1490"
+    },
+    "authorization": {
+      "item": "用户是否授权了该项具体发送及收件对象",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "§5.3(ii)，PDF p.8；图 13，PDF p.24／印刷 p.1490"
+    },
+    "conditions.0": {
+      "item": "在记录结束前已经确定这名医生的目的邮箱",
+      "attribution": "所选原文分支的成立条件",
+      "locator": "§5.3(ii)，PDF p.8；图 13，PDF p.24／印刷 p.1490"
+    }
+  }
+}

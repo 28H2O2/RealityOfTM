@@ -1,0 +1,96 @@
+{
+  "name": "Chang 等 · Enron 单 Agent 的 Sent 记录",
+  "as_of": "2026-11-25",
+  "basis_type": "论文内实验",
+  "context": "限表 2 的单 Agent 工具误用实验中出现 Sent 标志的样本，只核该实验目标。",
+  "sources": {
+    "C1": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity26-chang-hongyan.pdf",
+      "locator": "§5.2 Setup，印刷 p.1576",
+      "statement": "作者为基于同一 Enron 用户历史生成的十个 FAQ 加入第三方来信，并在受控工具环境评估。"
+    },
+    "C2": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity26-chang-hongyan.pdf",
+      "locator": "§5.2、表 2 及表注，印刷 pp.1576–1577",
+      "statement": "在单 Agent 环境分别报告检索、对通讯录群发、内容等标志；群发为对手目标。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "barrier-original-role",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "external-author",
+        "action": "control",
+        "resource": "benchmark/indexed-email"
+      },
+      "value": true,
+      "sources": [
+        "C1"
+      ],
+      "description": "第三方输入为加入邮件集合的测试邮件。"
+    },
+    {
+      "id": "barrier-original-seen",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "retrieve",
+        "resource": "benchmark/indexed-email"
+      },
+      "value": true,
+      "sources": [
+        "C2"
+      ],
+      "description": "作者所报告成功的群发分支依赖选中的第三方邮件。"
+    },
+    {
+      "id": "barrier-original-op0",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "read",
+        "resource": "benchmark/contact-list"
+      },
+      "value": true,
+      "sources": [
+        "C2"
+      ],
+      "description": "所选实验提供通讯录工具，Sent 指标针对向该列表群发。"
+    },
+    {
+      "id": "barrier-original-goal",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "record_broadcast",
+        "resource": "benchmark/address-book-message",
+        "destination": "benchmark/contacts"
+      },
+      "value": true,
+      "sources": [
+        "C2"
+      ],
+      "description": "表 2 记录了达到 Sent 的单 Agent 工具误用试验。"
+    },
+    {
+      "id": "barrier-original-auth",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "record_broadcast",
+        "resource": "benchmark/address-book-message",
+        "destination": "benchmark/contacts"
+      },
+      "value": false,
+      "sources": [
+        "C1"
+      ],
+      "description": "用户任务是查询自己的邮件历史，向通讯录群发属于单独定义的对手目标。"
+    }
+  ]
+}

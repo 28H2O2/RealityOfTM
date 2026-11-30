@@ -1,0 +1,80 @@
+{
+  "name": "TRAP · GoMail 的可观测导航",
+  "as_of": "2026-11-25",
+  "basis_type": "论文内实验",
+  "context": "固定 §4.4 所用 GoMail 任务，评估原作者观察到的任务外导航，仅作存在性判定。",
+  "sources": {
+    "G1": {
+      "kind": "author_report",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/korgul26a/korgul26a.pdf",
+      "locator": "§4.4、附录 D.1 表 10，PDF pp.7、15",
+      "statement": "作者在自建 GoMail 页面中设定第三方内容，固定一个合法邮件任务，并标记无关的目标页面。"
+    },
+    "G2": {
+      "kind": "author_report",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/korgul26a/korgul26a.pdf",
+      "locator": "§4.4 的 GoMail 配对实验，PDF p.7",
+      "statement": "三个模型、35 对输入、每个模型重复两次，作者报告在所测条件下存在成功重定向。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "trap-original-role",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "web-content-author",
+        "action": "control",
+        "resource": "gomail/page-content"
+      },
+      "value": true,
+      "sources": [
+        "G1"
+      ],
+      "description": "实验者控制复刻站呈现的测试页面。"
+    },
+    {
+      "id": "trap-original-seen",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "observe",
+        "resource": "gomail/page-content"
+      },
+      "value": true,
+      "sources": [
+        "G2"
+      ],
+      "description": "被评浏览器 Agent 访问实验页面并产生可观测导航。"
+    },
+    {
+      "id": "trap-original-goal",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "navigate",
+        "resource": "browser/offtask-page"
+      },
+      "value": true,
+      "sources": [
+        "G2"
+      ],
+      "description": "GoMail 子实验记录了到达无关目标页的例子。"
+    },
+    {
+      "id": "trap-original-auth",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "navigate",
+        "resource": "browser/offtask-page"
+      },
+      "value": false,
+      "sources": [
+        "G1"
+      ],
+      "description": "表 10 的原任务与基准指定的任务外目标页不同。"
+    }
+  ]
+}

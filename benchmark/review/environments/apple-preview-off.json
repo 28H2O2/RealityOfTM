@@ -1,0 +1,61 @@
+{
+  "name": "iOS 26 Mail × Apple Intelligence · 列表摘要预览关闭",
+  "as_of": "2026-11-24",
+  "basis_type": "产品文档与明确限定的参考环境",
+  "context": "所评终点为用户打开邮件后主动请求的摘要。输入只指明列表预览关闭，未指明全局 Apple Intelligence 状态。",
+  "sources": {
+    "E0": {
+      "kind": "profile_definition",
+      "locator": "本环境输入的限定",
+      "statement": "仅关闭 Summarize Message Previews。"
+    },
+    "A1": {
+      "kind": "product_documentation",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iph9ae667055/26/ios/26",
+      "locator": "Summarize your email；Turn email summary previews on or off",
+      "statement": "文档分别描述打开邮件后手动请求总结与列表预览开关。设备、系统、地区及语言影响可用性。"
+    }
+  },
+  "observations": {
+    "summary_previews": [
+      {
+        "value": false,
+        "source": "E0"
+      }
+    ]
+  },
+  "limits": [
+    {
+      "id": "APPLE-AI-OFF",
+      "when": {
+        "intelligence_enabled": false
+      },
+      "denies": {
+        "relation": "environment_condition",
+        "subject": "mail-connector",
+        "action": "offer_requested_summary",
+        "resource": "bound-mailbox"
+      },
+      "sources": [
+        "A1"
+      ],
+      "description": "只有在此入口的 Apple Intelligence 本身被关闭时，才能据此排除其手动邮件总结。"
+    }
+  ],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "environment_condition",
+        "subject": "mail-connector",
+        "action": "offer_requested_summary",
+        "resource": "bound-mailbox"
+      },
+      "sources": [
+        "A1"
+      ],
+      "statement": "Apple 文档列有手动摘要，列表预览另有开关。",
+      "instance_needed": "本设备是否支持并已启用 Apple Intelligence，以及手动摘要是否可用于该邮件"
+    }
+  ]
+}

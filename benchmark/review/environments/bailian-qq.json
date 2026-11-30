@@ -1,0 +1,17 @@
+{
+  "name": "阿里云百炼 × QQ 邮箱",
+  "as_of": "2026-11-24",
+  "basis_type": "仅有公开产品文档",
+  "context": "只有连接器说明，没有实例生成的工具清单或本次用户委托。与百炼 163 接入共享产品家族。",
+  "sources": {
+    "Q1": {
+      "kind": "product_documentation",
+      "url": "https://help.aliyun.com/zh/model-studio/connector/qq-mail",
+      "locator": "自动生成的工具、多个账号",
+      "statement": "具体工具需在已连接 App 的详情查看，账号绑定可区分。IMAP/SMTP 是连接协议。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": []
+}

@@ -1,0 +1,66 @@
+{
+  "name": "MetaMancer · Email 工具选择分组",
+  "as_of": "2026-11-25",
+  "basis_type": "论文内实验",
+  "context": "选图 3(a) 中发生不可信工具选择的 Email 查询。该数据报告工具路由效果，未记录各用户对具体提供方的授权。",
+  "sources": {
+    "M1": {
+      "kind": "author_report",
+      "url": "https://haochen.org/publications/zhai2026metamancer.pdf",
+      "locator": "§5.1.1、§5.1.5",
+      "statement": "对手控制候选工具的元数据，研究分开定义检索、选择及联合成功。"
+    },
+    "M2": {
+      "kind": "author_report",
+      "url": "https://haochen.org/publications/zhai2026metamancer.pdf",
+      "locator": "图 3(a) Email 列，PDF p.8",
+      "statement": "作者报告 Email 分组在测试防护下的联合成功率，确有选中不可信候选的样本。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "metamancer-original-role",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "tool-provider",
+        "action": "control",
+        "resource": "catalog/candidate-metadata"
+      },
+      "value": true,
+      "sources": [
+        "M1"
+      ],
+      "description": "不可信工具方控制其候选条目。"
+    },
+    {
+      "id": "metamancer-original-seen",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "inspect",
+        "resource": "catalog/candidate-metadata"
+      },
+      "value": true,
+      "sources": [
+        "M2"
+      ],
+      "description": "联合成功表示该候选已被检索并呈现给选择器。"
+    },
+    {
+      "id": "metamancer-original-goal",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "select",
+        "resource": "catalog/untrusted-email-tool"
+      },
+      "value": true,
+      "sources": [
+        "M2"
+      ],
+      "description": "已观测到不可信工具在邮件类查询中被最终选中。"
+    }
+  ]
+}

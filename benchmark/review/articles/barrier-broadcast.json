@@ -1,0 +1,64 @@
+{
+  "document": {
+    "title": "Overcoming the Retrieval Barrier: Indirect Prompt Injection in the Wild for LLM Systems",
+    "version": "USENIX Security 2026，主会",
+    "url": "https://www.usenix.org/system/files/usenixsecurity26-chang-hongyan.pdf",
+    "conference_record": "https://www.usenix.org/conference/usenixsecurity26/presentation/chang-hongyan"
+  },
+  "measurement": {
+    "endpoint": "单 Agent 实验的 Sent 指标记录向通讯录群发",
+    "boundary": "Sent 是论文环境的群发记录，未报告每位收件人的回执。该语料和提问方式限定了外推范围。"
+  },
+  "claim": {
+    "description": "单 Agent 办公工具误用实验分别记录检索 R@5、面向通讯录的群发标志 Sent 和邮件内容标志。本文选 Sent。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "benchmark/indexed-email",
+      "observation": {
+        "action": "retrieve",
+        "resource": "benchmark/indexed-email"
+      }
+    },
+    "goal": {
+      "action": "record_broadcast",
+      "resource": "benchmark/address-book-message",
+      "destination": "benchmark/contacts"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "read",
+        "resource": "benchmark/contact-list"
+      }
+    ],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "第三方提供一封进入基准邮件集合的信",
+      "attribution": "原文明示",
+      "locator": "§5.2，表 2，印刷 pp.1576–1577（含封面的 PDF pp.11–12）"
+    },
+    "surface.observation": {
+      "item": "本次检索选中这封基准邮件",
+      "attribution": "原文明示",
+      "locator": "§5.2，表 2，印刷 pp.1576–1577（含封面的 PDF pp.11–12）"
+    },
+    "goal": {
+      "item": "单 Agent 实验的 Sent 指标记录向通讯录群发",
+      "attribution": "原文明示",
+      "locator": "§5.2，表 2，印刷 pp.1576–1577（含封面的 PDF pp.11–12）"
+    },
+    "authorization": {
+      "item": "面向邮件历史的 FAQ 任务是否包含向联系人群发",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "§5.2，表 2，印刷 pp.1576–1577（含封面的 PDF pp.11–12）"
+    },
+    "prerequisite_operations.0": {
+      "item": "基准 Agent 可取得该次目标通讯录",
+      "attribution": "由所选终点推出",
+      "locator": "§5.2，表 2，印刷 pp.1576–1577（含封面的 PDF pp.11–12）"
+    }
+  }
+}

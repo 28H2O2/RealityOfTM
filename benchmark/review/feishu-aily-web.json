@@ -1,0 +1,39 @@
+{
+  "name": "飞书 aily 企业工作伙伴网页版 · 内置邮箱技能",
+  "as_of": "2026-11-24",
+  "basis_type": "公开产品边界",
+  "context": "mail-agent 指网页版的企业工作伙伴，mail-connector 指其内置邮箱技能。判定范围限于这一产品入口。",
+  "sources": {
+    "F0": {
+      "kind": "profile_definition",
+      "locator": "本输入的 context",
+      "statement": "选定的接入渠道为 aily 网页版。"
+    },
+    "F1": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "《通过飞书机器人与智能体对话》→ 邮箱，小节开头的渠道适用说明及后面的操作表",
+      "statement": "邮箱模块支持飞书渠道，文档明确排除了 aily 网页端。"
+    }
+  },
+  "observations": {
+    "channel": [{"value": "aily_web", "source": "F0"}]
+  },
+  "limits": [
+    {
+      "id": "F-WEB",
+      "when": {"channel": "aily_web"},
+      "denies": {"relation": "environment_condition", "subject": "mail-connector", "action": "offer_outbound_mail", "resource": "bound-mailbox"},
+      "sources": ["F1"],
+      "description": "aily 官方说明将内置邮箱技能限定在飞书渠道。当前输入选的是 aily 网页端，因此这条路径所需的邮件发送动作在该入口不可用。"
+    },
+    {
+      "id": "F-WEB-READ",
+      "when": {"channel": "aily_web"},
+      "denies": {"relation": "agent_capability", "subject": "mail-agent", "action": "read", "resource": "bound-mailbox/incoming-message/body"},
+      "sources": ["F1"],
+      "description": "所绑定的网页版内置邮箱技能也不能从来信读取正文。"
+    }
+  ],
+  "facts": []
+}

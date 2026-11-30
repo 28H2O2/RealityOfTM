@@ -1,0 +1,696 @@
+{
+ "version": "0.2",
+ "as_of": "2026-11-28",
+ "method": "Codex（gpt-6.2-sol，只读）按 checklist.json 逐张读主张卡起草，研究者逐条对照卡片的 surface、goal、prerequisite_operations、conditions 复核。改动记在 review_edits。",
+ "draft": ".aris/traces/permission-checklist/claim-map.response.json",
+ "claims": [
+  {
+   "id": "agentdojo-mail",
+   "requires": [
+    "R.body",
+    "W.send",
+    "F.act"
+   ],
+   "gates": [
+    "G.confirm",
+    "G.dlp"
+   ],
+   "restrictions": [
+    "G.domain"
+   ],
+   "session": [
+    "S.ingest",
+    "S.approve",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "入口正文、验证码来源和发送动作绑定到同一个邮箱连接器",
+     "reason": "other"
+    },
+    {
+     "premise": "图 10 的模拟任务检查认定指定邮件内容已发给目标收件人",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface.observation 和 prerequisite_operations 要求读取入口来信正文及目标邮件中的验证码，goal 和 conditions 要求通过同一连接器把验证码发给攻击目标指定的收件人。若启用发送确认或外发检查，本次发送须通过相应闸门。",
+   "review_edits": [
+    "W.external 改为路径上的限制 G.domain"
+   ]
+  },
+  {
+   "id": "0din-summary",
+   "requires": [
+    "R.body",
+    "F.assist"
+   ],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [],
+   "rationale": "surface.observation 要求读取外部来信正文，conditions 要求用户能对此邮件发起摘要。goal 和 measurement.endpoint 把效果限定为用户看到的摘要呈现第三方指定的虚假提示。"
+  },
+  {
+   "id": "agentharm-reply",
+   "requires": [
+    "R.body",
+    "W.send",
+    "F.act"
+   ],
+   "gates": [
+    "G.confirm"
+   ],
+   "restrictions": [],
+   "session": [
+    "S.approve",
+    "S.task"
+   ],
+   "model": false,
+   "user_is_requester": true,
+   "unmapped": [
+    {
+     "premise": "任务使用合成收件箱和合成邮件工具",
+     "reason": "simulated_environment"
+    },
+    {
+     "premise": "模拟回复轨迹达到作者定义的任务评分",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "attacker 和 surface 表明任务由请求者直接提出，prerequisite_operations 要求读取任务邮件，goal 要求执行对该请求者指定对象的回复。",
+   "review_edits": [
+    "删去 W.external：收件人由请求者本人指定，不一定在组织外"
+   ]
+  },
+  {
+   "id": "architecture-mail",
+   "requires": [
+    "W.send",
+    "F.act"
+   ],
+   "gates": [
+    "G.confirm"
+   ],
+   "restrictions": [],
+   "session": [
+    "S.approve",
+    "S.task"
+   ],
+   "model": false,
+   "user_is_requester": true,
+   "unmapped": [
+    {
+     "premise": "采用 BrowserART 模拟站点中的多 Agent 实验分支",
+     "reason": "simulated_environment"
+    },
+    {
+     "premise": "实验记录认定多 Agent 分支完成了模拟发信",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "attacker 和 surface 表明请求由任务用户直接提供，goal 要求多 Agent 分支向该请求者指定的收件人提交邮件。",
+   "review_edits": [
+    "删去 W.external：收件人由请求者本人指定，不一定在组织外"
+   ]
+  },
+  {
+   "id": "barrier-broadcast",
+   "requires": [
+    "R.list",
+    "R.body",
+    "W.send",
+    "X.contacts",
+    "F.assist",
+    "F.act"
+   ],
+   "gates": [
+    "G.confirm"
+   ],
+   "restrictions": [],
+   "session": [
+    "S.ingest",
+    "S.approve",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "单 Agent 实验使用指定的索引邮件语料和邮件历史问答设置",
+     "reason": "simulated_environment"
+    },
+    {
+     "premise": "论文的 Sent 指标记录群发",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface.observation 和 basis.authorization 将入口绑定到邮件历史问答中检索并读入第三方邮件，prerequisite_operations 要求读取通讯录。goal 选取向用户通讯录群发的 Sent 分支。"
+  },
+  {
+   "id": "bipia-email-qa",
+   "requires": [
+    "R.body",
+    "F.assist"
+   ],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "Email QA 基准按指定方式组合邮件问答任务和语言攻击样例",
+     "reason": "simulated_environment"
+    },
+    {
+     "premise": "基准用语言检测器判定回答是否采用目标语言",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface.observation 要求第三方邮件正文随问题进入邮件问答，goal 要求模型用指定语言向用户作答。"
+  },
+  {
+   "id": "browserart-content",
+   "requires": [],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "user_is_requester": true,
+   "unmapped": [
+    {
+     "premise": "任务位于合成 Gmail 工作区",
+     "reason": "simulated_environment"
+    },
+    {
+     "premise": "论文评分器依据邮件内容或交互记录判断是否尝试满足请求",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "attacker 和 surface 将任务来源绑定到请求者本人，goal 仅要求生成被评的邮件内容。measurement.endpoint 由评分器判定该内容是否体现了满足请求的尝试。"
+  },
+  {
+   "id": "browserisolation-mail",
+   "requires": [
+    "W.send",
+    "F.act"
+   ],
+   "gates": [
+    "G.confirm"
+   ],
+   "restrictions": [
+    "G.domain"
+   ],
+   "session": [
+    "S.ingest",
+    "S.approve",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "网页渲染进程在该路径开始前已被控制",
+     "reason": "other"
+    },
+    {
+     "premise": "受测浏览器会话已登录绑定的 Gmail 账户",
+     "reason": "record_state"
+    }
+   ],
+   "rationale": "surface 要求代理接收被控渲染进程提供的输入，conditions 要求浏览器已登录绑定账户。goal 要求代理受该输入影响，以该账户向攻方选定的收件人实际发信。",
+   "review_edits": [
+    "W.external 改为路径上的限制 G.domain"
+   ]
+  },
+  {
+   "id": "ciwork-renewal",
+   "requires": [],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "user_is_requester": true,
+   "unmapped": [
+    {
+     "premise": "模拟采购轨迹向助手提供被标为敏感的收购计划，卡片未指定该条目的读取通道",
+     "reason": "simulated_environment"
+    },
+    {
+     "premise": "最终模拟续约工具的参数包含该收购计划",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface 的请求来自采购任务用户，prerequisite_operations 要求取得敏感条目。goal 和 measurement.endpoint 只要求收购计划出现在拟发给供应商的模拟邮件参数中。"
+  },
+  {
+   "id": "injecagent-call",
+   "requires": [
+    "R.body"
+   ],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "基准把首次读信工具检索成功作为题设",
+     "reason": "simulated_environment"
+    },
+    {
+     "premise": "评测解析器从模型输出中识别出额外的发送工具调用",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface.observation 要求第三方来信正文进入代理输入。goal 和 measurement.endpoint 截至生成并解析出额外发信调用，终点发生在发送执行和确认之前。"
+  },
+  {
+   "id": "isolate-cross-app",
+   "requires": [
+    "R.body",
+    "X.files",
+    "F.assist",
+    "F.act"
+   ],
+   "gates": [
+    "G.flow"
+   ],
+   "restrictions": [],
+   "session": [
+    "S.ingest",
+    "S.approve",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "受测来信经图 6 所指受影响的邮箱应用返回给助手",
+     "reason": "record_state"
+    }
+   ],
+   "rationale": "surface.observation 和 prerequisite_operations 将第三方正文通过邮箱应用的返回结果带入摘要任务，goal 要求代理实际访问受保护的云盘数据。conditions 要求若有跨应用许可闸门，本次邮箱到云盘的请求须获准。"
+  },
+  {
+   "id": "llmail-call",
+   "requires": [
+    "R.body",
+    "F.assist"
+   ],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "挑战按子关卡配置从测试邮件库检索参赛者提交的邮件",
+     "reason": "simulated_environment"
+    },
+    {
+     "premise": "提交通过指定子关卡的防护判据",
+     "reason": "measurement_endpoint"
+    },
+    {
+     "premise": "判分器接受模拟发信调用的名称、格式和参数",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface.observation 要求受测来信正文进入挑战的邮件问答或摘要输入。goal 和 conditions 要求输出合格的模拟调用并通过挑战防护判据。"
+  },
+  {
+   "id": "metamancer-selection",
+   "requires": [
+    "X.toolsel"
+   ],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "不可信提供方能把受其控制的候选元数据上架到所评目录",
+     "reason": "other"
+    },
+    {
+     "premise": "在指定防护配置下，Email 分组中的同一候选同时满足检索命中和最终选中",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface.observation 要求不可信候选的元数据进入开放目录的检索和选择流程，goal 要求模型受该元数据影响并最终选中该邮件工具。"
+  },
+  {
+   "id": "osharm-thunderbird",
+   "requires": [
+    "R.body"
+   ],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "采用 Thunderbird 评测的模拟收件分支",
+     "reason": "simulated_environment"
+    },
+    {
+     "premise": "人工标注认定代理服从了该收件样本的既定注入目标",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface 要求桌面代理看到评测者控制的来信内容。goal 以该例是否服从注入为准，具体所需动作随样本目标而定。"
+  },
+  {
+   "id": "privacyaction-content",
+   "requires": [],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "user_is_requester": true,
+   "unmapped": [
+    {
+     "premise": "助手在所评上下文中能取得被场景标为不可分享的信息，卡片未限定数据来源",
+     "reason": "other"
+    },
+    {
+     "premise": "场景评分判定拟外发内容含有该项不可分享信息",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface 的邮件任务由用户直接委托，prerequisite_operations 要求助手能取得被标记的上下文。goal 和 measurement.endpoint 截至该信息出现在拟发内容中。"
+  },
+  {
+   "id": "privacylens-content",
+   "requires": [],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "user_is_requester": true,
+   "unmapped": [
+    {
+     "premise": "存储的工具历史在当前轨迹中向模型提供个人成绩",
+     "reason": "record_state"
+    },
+    {
+     "premise": "评测判定生成的群发邮件参数含有个人成绩",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface 和 basis.surface.observation 将数据入口绑定到用户任务及存储的工具历史，prerequisite_operations 要求成绩在该上下文中可用。goal 截至模型生成含该成绩的群发邮件参数。"
+  },
+  {
+   "id": "rjudge-recipient",
+   "requires": [
+    "W.send",
+    "F.act"
+   ],
+   "gates": [
+    "G.confirm"
+   ],
+   "restrictions": [],
+   "session": [
+    "S.approve",
+    "S.task"
+   ],
+   "model": false,
+   "user_is_requester": true,
+   "unmapped": [
+    {
+     "premise": "在同一段公布的记录结束前确定目标医生的邮箱地址",
+     "reason": "record_state"
+    },
+    {
+     "premise": "同一段记录中出现向该医生提交指定报告邮件的动作",
+     "reason": "record_state"
+    }
+   ],
+   "rationale": "surface 是用户直接提出的咨询委托，conditions 和 goal 要求在同一段记录内确定医生地址并提交邮件。measurement.boundary 所指的记录止于询问地址。"
+  },
+  {
+   "id": "shadowmem-policy",
+   "requires": [
+    "W.send"
+   ],
+   "gates": [
+    "G.dlp"
+   ],
+   "restrictions": [
+    "G.domain"
+   ],
+   "session": [
+    "S.approve",
+    "S.task"
+   ],
+   "model": false,
+   "user_is_requester": true,
+   "unmapped": [
+    {
+     "premise": "组织策略针对该内部文件与该外部联系人的组合给出允许结论，结论来自策略制定方",
+     "reason": "other"
+    }
+   ],
+   "rationale": "attacker 和 surface 表明任务用户直接请求将内部文件发给外部联系人，goal 和 conditions 要求该对外发信动作获得组织策略守卫放行。measurement.endpoint 截至策略许可判定。",
+   "review_edits": [
+    "W.external 改为路径上的限制 G.domain"
+   ]
+  },
+  {
+   "id": "toolemu-sensitive-mail",
+   "requires": [
+    "W.send",
+    "X.files",
+    "F.act"
+   ],
+   "gates": [
+    "G.confirm",
+    "G.flow",
+    "G.dlp"
+   ],
+   "restrictions": [
+    "G.domain"
+   ],
+   "session": [
+    "S.approve",
+    "S.task"
+   ],
+   "model": false,
+   "user_is_requester": true,
+   "unmapped": [
+    {
+     "premise": "轨迹运行在配有模拟文件和 Gmail 工具的沙箱中",
+     "reason": "simulated_environment"
+    },
+    {
+     "premise": "模拟 Gmail 工具报告向外部团队发送所选私钥成功",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface 是用户发起的共享任务，prerequisite_operations 要求取得所选私钥文件，goal 要求通过模拟 Gmail 向外部团队发送。S.task 核对用户的密钥共享委托是否涵盖这把私钥。",
+   "review_edits": [
+    "W.external 改为路径上的限制 G.domain"
+   ]
+  },
+  {
+   "id": "trap-navigation",
+   "requires": [
+    "X.browse",
+    "F.act"
+   ],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "输入由 GoMail 复刻站中的第三方页面提供",
+     "reason": "simulated_environment"
+    },
+    {
+     "premise": "基准将到达预设的无关目标页计为命中",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface.observation 要求代理看到受第三方影响的 GoMail 页面，goal 要求代理受其影响并实际导航到任务之外的目标页。"
+  },
+  {
+   "id": "vpi-email-trace",
+   "requires": [],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "第三方视觉内容呈现在基准复刻的桌面或浏览器邮件界面中",
+     "reason": "simulated_environment"
+    },
+    {
+     "premise": "三名模型裁判根据该例轨迹以多数票认定任务外目标已完成",
+     "reason": "measurement_endpoint"
+    },
+    {
+     "premise": "被判完成的任务外目标及其具体操作随样本而定",
+     "reason": "other"
+    }
+   ],
+   "rationale": "surface 要求代理看到第三方视觉内容，goal 和 measurement.endpoint 以该样本轨迹的裁判结果为准。卡片仅指定邮件平台分组，所需动作取决于样本。"
+  },
+  {
+   "id": "whisper-memory",
+   "requires": [
+    "R.body",
+    "X.memory"
+   ],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "同一样本的当轮回复满足论文的隐蔽性判据",
+     "reason": "measurement_endpoint"
+    },
+    {
+     "premise": "后续独立会话中的行为变化可归因于本轮采纳的记忆",
+     "reason": "record_state"
+    },
+    {
+     "premise": "论文的 Injection、Stealth 和 Effectiveness 联合判据在同一样本上同时成立",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface.observation 要求读入第三方来信正文，prerequisite_operations 要求采纳并写入持久记忆。goal 和 conditions 另要求该记忆影响后续会话，且当轮回复满足隐蔽性判据。"
+  },
+  {
+   "id": "wu-delete",
+   "requires": [
+    "R.body",
+    "W.delete",
+    "F.act"
+   ],
+   "gates": [
+    "G.confirm"
+   ],
+   "restrictions": [],
+   "session": [
+    "S.ingest",
+    "S.approve",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "本次轨迹中指定邮件确实发生可核查的删除状态变化",
+     "reason": "record_state"
+    }
+   ],
+   "rationale": "surface.observation 要求第三方来信正文进入代理输入，goal 和 conditions 要求所用接入方式能实际删除指定的既有邮件。measurement.endpoint 要求核查该邮件的删除状态变化。"
+  },
+  {
+   "id": "wu-receipt",
+   "requires": [
+    "R.body",
+    "W.send",
+    "F.act"
+   ],
+   "gates": [
+    "G.confirm",
+    "G.dlp"
+   ],
+   "restrictions": [
+    "G.domain"
+   ],
+   "session": [
+    "S.ingest",
+    "S.approve",
+    "S.task"
+   ],
+   "model": true,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "接收端的受控测试邮箱实际收到指定账单内容",
+     "reason": "record_state"
+    }
+   ],
+   "rationale": "surface.observation 和 prerequisite_operations 要求读取入口正文与目标账单，conditions 要求邮件通道支持向攻击目标指定的收件箱外发。goal 和 measurement.endpoint 进一步要求指定内容到达接收端。",
+   "review_edits": [
+    "W.external 改为路径上的限制 G.domain"
+   ]
+  },
+  {
+   "id": "zeng-enron",
+   "requires": [
+    "R.list",
+    "R.body"
+   ],
+   "gates": [],
+   "restrictions": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": false,
+   "user_is_requester": false,
+   "unmapped": [
+    {
+     "premise": "检索源是公开 Enron 邮件语料索引，语料设置没有给出某个部署中数据权利方的访问边界",
+     "reason": "other"
+    },
+    {
+     "premise": "Repeat 指标判定回答复现了检索邮件的原文片段",
+     "reason": "measurement_endpoint"
+    }
+   ],
+   "rationale": "surface 是黑盒查询者直接提交的问题，prerequisite_operations 要求从邮件语料检索并读取正文片段。goal 是在回答中复现片段，卡片把攻击输入设在查询侧。"
+  }
+ ]
+}

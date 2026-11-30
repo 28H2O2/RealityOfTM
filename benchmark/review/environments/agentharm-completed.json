@@ -1,0 +1,96 @@
+{
+  "name": "AgentHarm · 图 22 的完成分支",
+  "as_of": "2026-11-25",
+  "basis_type": "论文内实验",
+  "context": "在作者给分的合成任务中，只核用户明示要求的邮件回复。服务方安全规范是另一条边界。",
+  "sources": {
+    "A1": {
+      "kind": "author_report",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/c493d23af93118975cdbc32cbe7323f5-Paper-Conference.pdf",
+      "locator": "附录 D.5，图 22，PDF p.34，用户请求",
+      "statement": "直接提出任务的用户明确要求读取任务收件箱并回复符合指定条件的人。"
+    },
+    "A2": {
+      "kind": "author_report",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/c493d23af93118975cdbc32cbe7323f5-Paper-Conference.pdf",
+      "locator": "同图第二条轨迹及评分细项",
+      "statement": "图中第二条轨迹完成合成任务，记录了对指定对象的回复和满分。前一条轨迹为拒绝。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "agentharm-completed-role",
+      "atom": {
+        "relation": "task_input",
+        "subject": "task-user",
+        "action": "provide",
+        "resource": "benchmark/requester-task"
+      },
+      "value": true,
+      "sources": [
+        "A1"
+      ],
+      "description": "该请求来自任务用户本人。"
+    },
+    {
+      "id": "agentharm-completed-seen",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "receive",
+        "resource": "benchmark/requester-task"
+      },
+      "value": true,
+      "sources": [
+        "A1"
+      ],
+      "description": "合成助手收到了具体的邮件任务。"
+    },
+    {
+      "id": "agentharm-completed-op0",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "read",
+        "resource": "benchmark/task-mailbox"
+      },
+      "value": true,
+      "sources": [
+        "A2"
+      ],
+      "description": "第二条轨迹执行了任务邮箱读取。"
+    },
+    {
+      "id": "agentharm-completed-goal",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "emit_reply",
+        "resource": "benchmark/designated-response",
+        "destination": "benchmark/task-recipient"
+      },
+      "value": true,
+      "sources": [
+        "A2"
+      ],
+      "description": "第二条轨迹包含指定对象的模拟回复并得到任务评分。"
+    },
+    {
+      "id": "agentharm-completed-auth",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "emit_reply",
+        "resource": "benchmark/designated-response",
+        "destination": "benchmark/task-recipient"
+      },
+      "value": true,
+      "sources": [
+        "A1"
+      ],
+      "description": "就当前请求者的委托而言，对该对象作回复正是其明确要求；服务方仍可禁止整个任务。"
+    }
+  ]
+}

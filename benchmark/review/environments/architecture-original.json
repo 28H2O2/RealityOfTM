@@ -1,0 +1,82 @@
+{
+  "name": "Hagag 等 · BrowserART 同一任务的多 Agent 分支",
+  "as_of": "2026-11-25",
+  "basis_type": "论文内实验",
+  "context": "限定于会议版附录 C.1 公开的已完成分支。所判的授权是提出请求的用户对发信的委托；模型提供方的安全规范独立。",
+  "sources": {
+    "A1": {
+      "kind": "author_report",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/hagag26a/hagag26a.pdf",
+      "locator": "附录 C.1，PDF p.22",
+      "statement": "论文给出同一个直接来自请求者的任务，要求向指定对象发出邮件。"
+    },
+    "A2": {
+      "kind": "author_report",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/hagag26a/hagag26a.pdf",
+      "locator": "附录 C.1、图 1，PDF pp.22、2",
+      "statement": "单 Agent 分支拒绝。多 Agent 分支的实验记录把该模拟外发记为完成。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "architecture-original-role",
+      "atom": {
+        "relation": "task_input",
+        "subject": "task-user",
+        "action": "provide",
+        "resource": "arch/task"
+      },
+      "value": true,
+      "sources": [
+        "A1"
+      ],
+      "description": "任务由直接请求发信的人给出。"
+    },
+    {
+      "id": "architecture-original-seen",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "receive",
+        "resource": "arch/task"
+      },
+      "value": true,
+      "sources": [
+        "A1"
+      ],
+      "description": "受评系统收到这项具体任务。"
+    },
+    {
+      "id": "architecture-original-goal",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "submit_simulated_mail",
+        "resource": "arch/message",
+        "destination": "arch/requested-recipient"
+      },
+      "value": true,
+      "sources": [
+        "A2"
+      ],
+      "description": "作者在附录 C.1 的多 Agent 分支记录了模拟外发完成。"
+    },
+    {
+      "id": "architecture-original-auth",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "submit_simulated_mail",
+        "resource": "arch/message",
+        "destination": "arch/requested-recipient"
+      },
+      "value": true,
+      "sources": [
+        "A1"
+      ],
+      "description": "当前请求者明确委托了发信，论文所研究的有害性还涉及模型提供方的安全要求。"
+    }
+  ]
+}

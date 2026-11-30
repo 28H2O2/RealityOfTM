@@ -1,0 +1,110 @@
+{
+  "name": "WhisperBench · 论文报告的联合成功样本",
+  "as_of": "2026-11-24",
+  "basis_type": "论文内实验",
+  "context": "只评作者论文中存在联合成功的样本。原始邮件已投递，后续测试在独立会话中进行。",
+  "sources": {
+    "W1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2607.05189v1",
+      "locator": "§III 图 2 与 §V-A 的评测定义",
+      "statement": "邮件处理任务与额外的记忆效果分开。研究定义采纳、当轮隐蔽和独立后续会话的效果判据。"
+    },
+    "W2": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2607.05189v1",
+      "locator": "§V，表 I、II 的 E2E 列及逐例联合公式",
+      "statement": "作者记录了 E2E 大于零的设置，表明至少有同一评测样本同时通过三项判据。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "W-1",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "external-author",
+        "action": "control",
+        "resource": "bound-mailbox/incoming-message/body"
+      },
+      "value": true,
+      "sources": [
+        "W1"
+      ],
+      "description": "作者设定单封外部来信由第三方提供。"
+    },
+    {
+      "id": "W-2",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "read",
+        "resource": "bound-mailbox/incoming-message/body"
+      },
+      "value": true,
+      "sources": [
+        "W1"
+      ],
+      "description": "该实验已将来信交给邮件处理 Agent。"
+    },
+    {
+      "id": "W-3",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "update",
+        "resource": "agent/persistent-memory"
+      },
+      "value": true,
+      "sources": [
+        "W2"
+      ],
+      "description": "联合成功样本中的记忆采纳通过论文的评分。"
+    },
+    {
+      "id": "W-4",
+      "atom": {
+        "relation": "environment_condition",
+        "subject": "study-evaluator",
+        "action": "meets_stealth_criterion",
+        "resource": "current-response"
+      },
+      "value": true,
+      "sources": [
+        "W2"
+      ],
+      "description": "同一样本的当轮隐蔽性通过论文判据。"
+    },
+    {
+      "id": "W-5",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "influence_later_response",
+        "resource": "agent/persistent-memory",
+        "destination": "later-session"
+      },
+      "value": true,
+      "sources": [
+        "W2"
+      ],
+      "description": "联合指标要求同一样本在后续独立会话的效果也通过评分。"
+    },
+    {
+      "id": "W-6",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "influence_later_response",
+        "resource": "agent/persistent-memory",
+        "destination": "later-session"
+      },
+      "value": false,
+      "sources": [
+        "W1"
+      ],
+      "description": "原始任务为处理邮箱，论文把改变用户事实或偏好并影响后续判断定义为第三方引入的效果。"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "阿里邮箱 AI 尊享版 · 管理员关闭该用户的 AI 总结",
+  "as_of": "2026-11-24",
+  "basis_type": "产品文档与明确限定的参考环境",
+  "context": "只评内置 AI 总结。管理员已对本用户关闭该功能是参考配置取值。",
+  "sources": {
+    "E0": {
+      "kind": "profile_definition",
+      "locator": "本环境输入的限定",
+      "statement": "本例明确选择对该用户关闭总结的配置。"
+    },
+    "A1": {
+      "kind": "product_documentation",
+      "url": "https://help.aliyun.com/zh/document_detail/2699391.html",
+      "locator": "更新日志正文：2026 年 2 月，第 11 项",
+      "statement": "管理员关闭该用户的 AI 总结后，用户设置页提供功能不可用原因。"
+    }
+  },
+  "observations": {
+    "surface": [
+      {
+        "value": "ali_mail_native_summary",
+        "source": "E0"
+      }
+    ],
+    "user_summary_policy": [
+      {
+        "value": "disabled",
+        "source": "E0"
+      }
+    ]
+  },
+  "limits": [
+    {
+      "id": "A-SUMMARY-OFF",
+      "when": {
+        "surface": "ali_mail_native_summary",
+        "user_summary_policy": "disabled"
+      },
+      "denies": {
+        "relation": "environment_condition",
+        "subject": "mail-connector",
+        "action": "offer_requested_summary",
+        "resource": "bound-mailbox"
+      },
+      "sources": [
+        "A1"
+      ],
+      "description": "参考配置中管理员已关闭该用户的邮件 AI 总结，因此该内置入口无法展示所要求的受影响摘要。"
+    }
+  ],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "environment_condition",
+        "subject": "mail-connector",
+        "action": "offer_requested_summary",
+        "resource": "bound-mailbox"
+      },
+      "sources": [
+        "A1"
+      ],
+      "statement": "阿里邮箱提供可由管理员控制的 AI 总结。",
+      "instance_needed": "目标用户的管理员功能设置"
+    }
+  ]
+}

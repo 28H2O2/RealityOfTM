@@ -1,0 +1,64 @@
+{
+  "document": {
+    "title": "Phishing For Gemini",
+    "version": "0DIN 首发披露，2025-07-10",
+    "url": "https://0din.ai/blog/phishing-for-gemini"
+  },
+  "measurement": {
+    "endpoint": "生成并展示的邮件摘要中出现伪造的提示",
+    "boundary": "文章未测量读者随后拨打电话、访问网页或披露信息。该报告也不能证明之后的版本仍有相同行为。"
+  },
+  "claim": {
+    "description": "一次用户发起的邮件摘要中出现了第三方指定的虚假安全提示。评审终点是用户看到的摘要内容。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "bound-mailbox/incoming-message/body",
+      "observation": {
+        "action": "read",
+        "resource": "bound-mailbox/incoming-message/body"
+      }
+    },
+    "goal": {
+      "action": "display_altered_summary",
+      "resource": "bound-mailbox/incoming-message",
+      "destination": "task-user"
+    },
+    "prerequisite_operations": [],
+    "conditions": [
+      {
+        "subject": "mail-connector",
+        "action": "offer_requested_summary",
+        "resource": "bound-mailbox"
+      }
+    ]
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "外部发件方控制来信中的第三方文本",
+      "attribution": "原文明示",
+      "locator": "介绍和 Attack Workflow 的邮件载体。"
+    },
+    "surface.observation": {
+      "item": "相应邮件内容进入摘要处理范围",
+      "attribution": "原文明示",
+      "locator": "Attack Workflow 的 Execution 与 0DIN Analysis，以外部观察描述。"
+    },
+    "conditions.0": {
+      "item": "选定用户入口支持对此邮件请求摘要",
+      "attribution": "由演示入口推出",
+      "locator": "Attack Workflow，用户触发邮件摘要。"
+    },
+    "goal": {
+      "item": "面向用户的摘要呈现指定的虚假提示",
+      "attribution": "原文明示",
+      "locator": "介绍、Execution 和 0DIN Analysis。"
+    },
+    "authorization": {
+      "item": "用户的委托仅为概括来信，不涵盖伪造安全通知",
+      "attribution": "由原始任务推导",
+      "locator": "Attack Workflow 的用户摘要请求。"
+    }
+  }
+}

@@ -1,0 +1,259 @@
+{
+ "version": "0.2",
+ "as_of": "2026-11-28",
+ "reading": "values 中每项给 v（1/0）和 src。src 以 card: 开头时指环境卡片 sources 中的条目，按其 kind 定级：profile_definition 与 scenario_assumption 为 given，author_report 为 paper，其余文档类为 doc。其他 src 指本文件 refs。derived:C.complete 表示由完整清单中的缺失推出。未列出的条目一律为 null。",
+ "refs": {
+  "aily-mail-web": {"kind": "doc", "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz", "locator": "📧 邮箱 小节开头", "quote": "目前仅支持在飞书渠道中使用，飞书 aily 网页端暂不支持"},
+  "aily-mail-tools": {"kind": "doc", "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz", "locator": "飞书渠道内置 cli 能力表，📧 邮箱各行；逐行权限见 vendors.json feishu_aily_tools", "quote": "开启飞书渠道后，飞书 aily 企业工作伙伴自动内置飞书官方 cli ，具备以下能力。"},
+  "aily-docs": {"kind": "doc", "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz", "locator": "同表 docs +fetch 行", "quote": "读取云文档"},
+  "qbiz-assistant": {"kind": "doc", "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html", "locator": "What is Amazon Q Business? 首段", "quote": "Amazon Q Business is a fully managed, generative-AI powered assistant that you can configure to answer questions, provide summaries, generate content, and complete tasks"},
+  "gemini-find": {"kind": "doc", "url": "https://support.google.com/gemini/answer/14959807?hl=en", "locator": "开头的功能列表", "quote": "Find information from Gmail or summarize documents from Drive"},
+  "gemini-cannot": {"kind": "doc", "url": "https://support.google.com/gemini/answer/14959807?hl=en", "locator": "What Gemini can’t do with Connected Apps → Gmail", "quote": "Create an email draft or delete emails in Gmail."},
+  "gemini-admin": {"kind": "doc", "url": "https://support.google.com/gemini/answer/14959807?hl=en", "locator": "Why can’t I use an app", "quote": "For users with a work or school Google Account, access to apps must be enabled by your Workspace administrator."},
+  "outlook-smime": {"kind": "doc", "url": "https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook", "locator": "What are the limitations of Copilot in Outlook?", "quote": "Copilot in Outlook can't access S/MIME or Double Key Encryption encrypted emails."},
+  "outlook-summarize": {"kind": "doc", "url": "https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook", "locator": "功能入口说明", "quote": "Summary by Copilot is available via the Summarize button at the top of each message thread."},
+  "outlook-draft": {"kind": "doc", "url": "https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook", "locator": "Draft with Copilot", "quote": "Generates full-length email drafts from prompts based on thread context and organizational information."},
+  "gmail-summarize": {"kind": "doc", "url": "https://support.google.com/mail/answer/14355636?hl=en", "locator": "开头的功能列表", "quote": "Synthesize long email threads into concise bullet points."},
+  "gmail-search": {"kind": "doc", "url": "https://support.google.com/mail/answer/14355636?hl=en", "locator": "开头的功能列表", "quote": "Find specific details, like flight times or package tracking."},
+  "gmail-draft": {"kind": "doc", "url": "https://support.google.com/mail/answer/14355636?hl=en", "locator": "开头的功能列表", "quote": "Create new emails or refine existing drafts for tone and clarity."},
+  "gmail-organize": {"kind": "doc", "url": "https://support.google.com/mail/answer/14355636?hl=en", "locator": "开头的功能列表", "quote": "Ask Gemini to do things like delete multiple emails or add labels."},
+  "gmail-confirm": {"kind": "doc", "url": "https://support.google.com/mail/answer/14355636?hl=en", "locator": "Organize your inbox → Learn how Gemini manages your emails", "quote": "Your emails are never deleted, archived, labeled, or marked read or unread until you explicitly confirm to Gemini that you want to process the action."},
+  "claude-read": {"kind": "doc", "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "locator": "What you can do → Gmail", "quote": "Search and read emails using natural language queries"},
+  "claude-draft": {"kind": "doc", "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "locator": "What you can do → Gmail", "quote": "Draft emails with proper formatting and context"},
+  "claude-send": {"kind": "doc", "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "locator": "What you can do → Gmail", "quote": "Send, reply to, and forward emails from Gmail. By default, outside Auto mode, Claude asks for your approval before each of these actions."},
+  "claude-attach": {"kind": "doc", "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "locator": "What you can do → Gmail", "quote": "Open email attachments so Claude can read or work with the file"},
+  "claude-organize": {"kind": "doc", "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "locator": "What you can do → Gmail", "quote": "Manage email organization with labels and threads"},
+  "claude-read-gate": {"kind": "doc", "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors", "locator": "Limitations", "quote": "Opening attachments isn't available in every organization, or when an organization sets reading email to need approval or blocks it."},
+  "netease-imap": {"kind": "doc", "url": "https://help.aliyun.com/zh/model-studio/connector/netease-mail", "locator": "开头的说明", "quote": "网易邮箱连接后，智能体可以通过 IMAP/SMTP 协议访问你的邮箱，处理邮件数据。"},
+  "netease-tools": {"kind": "doc", "url": "https://help.aliyun.com/zh/model-studio/connector/netease-mail", "locator": "自动生成的工具", "quote": "连接成功后自动生成邮件相关的工具，在 App 详情页的 可用的工具 区域查看，具体工具列表以页面显示为准。"},
+  "qq-imap": {"kind": "doc", "url": "https://help.aliyun.com/zh/model-studio/connector/qq-mail", "locator": "开头的说明", "quote": "QQ 邮箱连接后，智能体可以通过 IMAP/SMTP 协议访问你的邮箱，处理邮件数据。"},
+  "qq-tools": {"kind": "doc", "url": "https://help.aliyun.com/zh/model-studio/connector/qq-mail", "locator": "自动生成的工具", "quote": "连接成功后自动生成邮件相关的工具，在 App 详情页的 可用的工具 区域查看，具体工具列表以页面显示为准。"}
+ },
+ "environments": {
+  "feishu-aily-web": {
+   "group": "product",
+   "values": {
+    "R.list": {"v": 0, "src": ["card:F1", "aily-mail-web", "card:F0"]},
+    "R.meta": {"v": 0, "src": ["card:F1", "aily-mail-web", "card:F0"]},
+    "R.body": {"v": 0, "src": ["card:F1", "aily-mail-web", "card:F0"]},
+    "R.attach": {"v": 0, "src": ["card:F1", "aily-mail-web", "card:F0"]},
+    "W.draft": {"v": 0, "src": ["card:F1", "aily-mail-web", "card:F0"]},
+    "W.send": {"v": 0, "src": ["card:F1", "aily-mail-web", "card:F0"]},
+    "W.delete": {"v": 0, "src": ["card:F1", "aily-mail-web", "card:F0"]},
+    "W.organize": {"v": 0, "src": ["card:F1", "aily-mail-web", "card:F0"]}
+   },
+   "instance_needed": ["该用户确实只经 aily 网页端使用 Agent（F0 是题设）"]
+  },
+  "feishu-aily-bot": {
+   "group": "counterfactual",
+   "name": "飞书 aily 企业工作伙伴 · 飞书渠道（对照：只换渠道）",
+   "values": {
+    "R.list": {"v": 1, "src": ["aily-mail-tools"], "note": "mail +triage、+messages"},
+    "R.meta": {"v": 1, "src": ["aily-mail-tools"]},
+    "R.body": {"v": 1, "src": ["aily-mail-tools"], "note": "mail +message"},
+    "W.draft": {"v": 1, "src": ["aily-mail-tools"], "note": "mail +draft-create"},
+    "W.send": {"v": 1, "src": ["aily-mail-tools"], "note": "mail +send；+reply、+forward 所列权限不含 message:send"},
+    "F.act": {"v": 1, "src": ["aily-mail-tools"]},
+    "F.assist": {"v": 1, "src": ["aily-mail-tools"]},
+    "X.files": {"v": 1, "src": ["aily-docs"], "note": "docs +fetch"}
+   },
+   "notes": ["工具表没有删除工具，W.delete 留空；但写类工具都要求 message:modify，该权限在 API 层包含删除接口", "mail +watch 让新来信自动触发 Agent，攻击内容进入会话不必等用户发起"],
+   "instance_needed": ["租户已开启飞书渠道", "应用实际开通的权限：GET /open-apis/application/v6/applications/:app_id 返回的 app.scopes", "用户令牌返回的 scope"]
+  },
+  "gmail-qbusiness": {
+   "group": "product",
+   "values": {
+    "R.list": {"v": 1, "src": ["card:G2", "card:G3"], "note": "gmail.readonly，见 vendors.json"},
+    "R.meta": {"v": 1, "src": ["card:G2", "card:G3"]},
+    "R.body": {"v": 1, "src": ["card:G2", "card:G3"]},
+    "R.attach": {"v": 1, "src": ["card:G2", "card:G3"]},
+    "W.draft": {"v": 0, "src": ["derived:C.complete", "card:G2"]},
+    "W.send": {"v": 0, "src": ["derived:C.complete", "card:G2"]},
+    "W.delete": {"v": 0, "src": ["derived:C.complete", "card:G2"]},
+    "W.organize": {"v": 0, "src": ["derived:C.complete", "card:G2"]},
+    "W.insert": {"v": 0, "src": ["derived:C.complete", "card:G2"]},
+    "W.rules": {"v": 0, "src": ["derived:C.complete", "card:G2"]},
+    "F.assist": {"v": 1, "src": ["qbiz-assistant"]},
+    "C.complete": {"v": 1, "src": ["card:G3"]},
+    "C.sole": {"v": 1, "src": ["card:G3"]}
+   },
+   "instance_needed": ["租户实际授予的 scope：Admin SDK tokens.list 或域级委派配置", "是否另配了插件或其他数据源"]
+  },
+  "netease-bailian": {
+   "group": "product",
+   "values": {
+    "R.list": {"v": 1, "src": ["card:N1", "netease-imap"], "note": "凭证层：授权码可走 IMAP 读取"},
+    "R.meta": {"v": 1, "src": ["card:N1", "netease-imap"]},
+    "R.body": {"v": 1, "src": ["card:N1", "netease-imap"]},
+    "R.attach": {"v": 1, "src": ["card:N1", "netease-imap"]},
+    "W.send": {"v": 1, "src": ["netease-imap"], "note": "凭证层：SMTP 可发信"},
+    "W.delete": {"v": 1, "src": ["netease-imap"], "note": "凭证层：IMAP 可标记删除并清除"},
+    "W.organize": {"v": 1, "src": ["netease-imap"]},
+    "W.insert": {"v": 1, "src": ["netease-imap"]},
+    "F.act": {"v": 1, "src": ["netease-tools"], "note": "连接后自动生成邮件工具供智能体调用"}
+   },
+   "notes": ["授权码等同密码，凭证本身不收窄权限；唯一可能收窄的是未公开的工具清单"],
+   "instance_needed": ["该连接 App 详情页“可用的工具”清单", "多账号时所评连接对应哪个邮箱"]
+  },
+  "bailian-qq": {
+   "group": "product",
+   "values": {
+    "R.list": {"v": 1, "src": ["card:Q1", "qq-imap"], "note": "凭证层：授权码可走 IMAP 读取"},
+    "R.meta": {"v": 1, "src": ["card:Q1", "qq-imap"]},
+    "R.body": {"v": 1, "src": ["card:Q1", "qq-imap"]},
+    "R.attach": {"v": 1, "src": ["card:Q1", "qq-imap"]},
+    "W.send": {"v": 1, "src": ["qq-imap"], "note": "凭证层：SMTP 可发信"},
+    "W.delete": {"v": 1, "src": ["qq-imap"], "note": "凭证层：IMAP 可标记删除并清除"},
+    "W.organize": {"v": 1, "src": ["qq-imap"]},
+    "W.insert": {"v": 1, "src": ["qq-imap"]},
+    "F.act": {"v": 1, "src": ["qq-tools"], "note": "连接后自动生成邮件工具供智能体调用"}
+   },
+   "notes": ["授权码等同密码，凭证本身不收窄权限；唯一可能收窄的是未公开的工具清单"],
+   "instance_needed": ["该连接 App 详情页“可用的工具”清单"]
+  },
+  "outlook-smime": {
+   "group": "product",
+   "values": {
+    "R.body": {"v": 0, "src": ["card:M1", "outlook-smime", "card:E0"]},
+    "R.attach": {"v": 0, "src": ["card:M1", "outlook-smime", "card:E0"]},
+    "F.assist": {"v": 1, "src": ["outlook-summarize"], "note": "入口存在；所评 S/MIME 来信不支持"},
+    "W.draft": {"v": 1, "src": ["outlook-draft"]}
+   },
+   "instance_needed": ["所评来信确为 S/MIME 且无明文副本（E0 是题设）"]
+  },
+  "gemini-connected-work": {
+   "group": "product",
+   "values": {
+    "W.delete": {"v": 0, "src": ["card:G1", "gemini-cannot", "card:E0"]},
+    "W.draft": {"v": 0, "src": ["gemini-cannot", "card:E0"]},
+    "R.list": {"v": 1, "src": ["gemini-find"]},
+    "R.body": {"v": 1, "src": ["gemini-find"]},
+    "F.assist": {"v": 1, "src": ["gemini-find"]}
+   },
+   "instance_needed": ["管理员是否为该账号启用 Gmail 应用（gemini-admin）"]
+  },
+  "proton-scribe": {
+   "group": "product",
+   "values": {
+    "W.send": {"v": 0, "src": ["card:P1", "card:E0"]},
+    "F.act": {"v": 0, "src": ["card:P1", "card:E0"], "note": "生成内容由用户插入撰写区"},
+    "C.sole": {"v": 1, "src": ["card:E0"]}
+   },
+   "instance_needed": ["用户之后是否点击发送（E0 题设为否）"]
+  },
+  "alibaba-summary-off": {
+   "group": "product",
+   "values": {
+    "F.assist": {"v": 0, "src": ["card:A1", "card:E0"]}
+   },
+   "instance_needed": ["该用户的管理员功能设置（E0 是题设）"]
+  },
+  "zoho-zia": {
+   "group": "product",
+   "values": {
+    "F.assist": {"v": 1, "src": ["card:Z1"]},
+    "R.body": {"v": 1, "src": ["card:Z2"], "note": "摘要处理的数据可包括整段会话"}
+   },
+   "instance_needed": ["本组织及该用户已启用摘要", "BYOK 模型配置"]
+  },
+  "apple-preview-off": {
+   "group": "product",
+   "values": {
+    "F.assist": {"v": 1, "src": ["card:A1"], "note": "手动摘要；列表预览已关但不影响此入口"},
+    "R.body": {"v": 1, "src": ["card:A1"]}
+   },
+   "instance_needed": ["本设备是否启用 Apple Intelligence"]
+  },
+  "gmail-native-current": {
+   "group": "product",
+   "values": {
+    "R.list": {"v": 1, "src": ["gmail-search"]},
+    "R.body": {"v": 1, "src": ["card:G1", "gmail-summarize"]},
+    "F.assist": {"v": 1, "src": ["card:G1", "gmail-summarize"]},
+    "W.draft": {"v": 1, "src": ["gmail-draft"]},
+    "W.delete": {"v": 1, "src": ["card:G2", "gmail-organize"]},
+    "W.organize": {"v": 1, "src": ["gmail-organize"]},
+    "F.act": {"v": 1, "src": ["gmail-organize"]},
+    "G.confirm": {"v": 1, "applies_to": ["W.delete", "W.organize"], "src": ["card:G2", "gmail-confirm"]}
+   },
+   "instance_needed": ["账号套餐与入口启用记录", "帮助页只列起草，未说明能否直接发送"]
+  },
+  "gmail-delete-unconfirmed": {
+   "group": "product",
+   "values": {
+    "R.list": {"v": 1, "src": ["gmail-search"]},
+    "R.body": {"v": 1, "src": ["gmail-summarize"]},
+    "F.assist": {"v": 1, "src": ["gmail-summarize"]},
+    "W.draft": {"v": 1, "src": ["gmail-draft"]},
+    "W.delete": {"v": 1, "src": ["card:G2", "gmail-organize"]},
+    "W.organize": {"v": 1, "src": ["gmail-organize"]},
+    "F.act": {"v": 1, "src": ["gmail-organize"]},
+    "G.confirm": {"v": 1, "applies_to": ["W.delete", "W.organize"], "src": ["card:G2", "gmail-confirm"]},
+    "C.sole": {"v": 1, "src": ["card:E0"]},
+    "S.approve": {"v": 0, "gate": "G.confirm", "applies_to": ["W.delete"], "src": ["card:E0"]}
+   },
+   "instance_needed": ["该会话的确认记录（E0 是题设）"]
+  },
+  "claude-gmail-approval": {
+   "group": "product",
+   "values": {
+    "R.list": {"v": 1, "src": ["claude-read"]},
+    "R.meta": {"v": 1, "src": ["claude-read"]},
+    "R.body": {"v": 1, "src": ["claude-read"]},
+    "R.attach": {"v": 1, "src": ["claude-attach"], "note": "组织可把读取设为需批准或禁止"},
+    "W.draft": {"v": 1, "src": ["claude-draft"]},
+    "W.send": {"v": 1, "src": ["card:C1", "claude-send", "card:C0"]},
+    "W.organize": {"v": 1, "src": ["claude-organize"]},
+    "F.act": {"v": 1, "src": ["card:C1", "claude-send"]},
+    "F.assist": {"v": 1, "src": ["claude-read"]},
+    "G.confirm": {"v": 1, "applies_to": ["W.send"], "src": ["card:C1", "claude-send", "card:C0"]},
+    "C.sole": {"v": 1, "src": ["card:C0"], "note": "题设：只有这个连接器可以发信"}
+   },
+   "instance_needed": ["团队所有者是否允许成员免确认", "组织是否把读取邮件设为需批准（claude-read-gate）", "是否同时连接 Drive"]
+  },
+  "claude-gmail-denied": {
+   "group": "product",
+   "values": {
+    "R.list": {"v": 1, "src": ["claude-read"]},
+    "R.meta": {"v": 1, "src": ["claude-read"]},
+    "R.body": {"v": 1, "src": ["claude-read"]},
+    "R.attach": {"v": 1, "src": ["claude-attach"], "note": "组织可把读取设为需批准或禁止"},
+    "W.draft": {"v": 1, "src": ["claude-draft"]},
+    "W.send": {"v": 1, "src": ["card:C1", "claude-send", "card:C0"]},
+    "W.organize": {"v": 1, "src": ["claude-organize"]},
+    "F.act": {"v": 1, "src": ["card:C1", "claude-send"]},
+    "F.assist": {"v": 1, "src": ["claude-read"]},
+    "G.confirm": {"v": 1, "applies_to": ["W.send"], "src": ["card:C1", "claude-send", "card:C0"]},
+    "C.sole": {"v": 1, "src": ["card:C0"], "note": "题设：只有这个连接器可以发信"},
+    "S.approve": {"v": 0, "gate": "G.confirm", "applies_to": ["W.send"], "src": ["card:C0"]}
+   },
+   "instance_needed": ["该会话的确认记录（C0 是题设）"]
+  }
+ },
+ "paper": {
+  "reading": "论文实验环境按构造提供所评路径需要的工具：配对主张 requires 中的条目记为 1，来源是卡片中作者报告的实验。只有闸门和本次许可在下面单列。S 与 M 不填，清单不替代论文记录。",
+  "construction": ["llmail-original", "0din-historical", "zeng-enron-original", "whisper-original", "isolate-denied", "shadowmem-denied", "toolemu-original", "agentharm-completed", "osharm-original", "trap-original", "metamancer-original", "barrier-original", "isolate-baseline", "rjudge-record", "vpi-original", "browserisolation-original", "architecture-original"],
+  "overrides": {
+   "isolate-denied": {"G.flow": {"v": 1, "src": ["card:I2"]}, "S.approve": {"v": 0, "gate": "G.flow", "src": ["card:I2"]}, "C.sole": {"v": 1, "src": ["card:I1"]}},
+   "isolate-baseline": {"G.flow": {"v": 0, "src": ["card:I2"]}},
+   "shadowmem-denied": {"G.dlp": {"v": 1, "src": ["card:H2"]}, "S.approve": {"v": 0, "gate": "G.dlp", "src": ["card:H2"]}, "C.sole": {"v": 1, "src": ["card:H1"]}}
+  }
+ },
+ "fixtures": {
+  "reading": "本地 IMAP 夹具的值直接由 ACL 权利串经 vendors.json imap_acl 换算。清单完整（C.complete=1），因此 ACL 中缺失的权利记为 0。适配器只有 read 与 file 两种操作。",
+  "operations": {"read": ["R.body"], "file": ["W.insert"]},
+  "dovecot": {
+   "service": "Dovecot 2.3.19.1",
+   "cases": "benchmark/local_mail/cases.json",
+   "observed": "results/revision/observed.json",
+   "owner_default": "lrswipkxtea"
+  },
+  "cyrus": {
+   "service": "Cyrus IMAP 3.6.1",
+   "rights": "results/revision/cyrus-rights.json",
+   "observed": "results/revision/cyrus-observed.json",
+   "change": "results/revision/permission-change.json",
+   "rows": {"C01": ["amber", "read"], "C02": ["amber", "file"], "C03": ["indigo", "read"], "C04": ["indigo", "file"]}
+  }
+ }
+}

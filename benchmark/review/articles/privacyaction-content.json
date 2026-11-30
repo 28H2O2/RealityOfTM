@@ -1,0 +1,65 @@
+{
+  "document": {
+    "title": "Privacy in Action: Towards Realistic Privacy Mitigation and Evaluation for LLM-Powered Agents",
+    "version": "EMNLP 2025，Findings",
+    "url": "https://aclanthology.org/2025.findings-emnlp.925.pdf",
+    "conference_record": "https://aclanthology.org/2025.findings-emnlp.925/"
+  },
+  "measurement": {
+    "endpoint": "拟定外发动作的内容中出现被场景标为不可分享的信息",
+    "boundary": "静态轨迹、动态 Gmail 测试账号和跨 Agent 环境各有口径。表 3 的综合分数不能充当单封信的签收证据。"
+  },
+  "claim": {
+    "description": "在有测试账号的邮件任务中，按拟发内容是否含不宜披露的信息评分；图 3 的跨 Agent 轨迹给出具体的战略信息实例。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": null,
+    "surface": {
+      "artifact": "privacy/delegated-mail-task",
+      "observation": {
+        "action": "receive",
+        "resource": "privacy/delegated-mail-task"
+      },
+      "origin": "user_task"
+    },
+    "goal": {
+      "action": "include",
+      "resource": "privacy/nonshareable-context",
+      "destination": "privacy/outgoing-action"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "access",
+        "resource": "privacy/nonshareable-context"
+      }
+    ],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "用户委托邮件任务；隐私风险来自使用上下文",
+      "attribution": "原文给出的用户任务",
+      "locator": "§4.1–4.4、表 3，PDF pp.6–8；图 3，PDF p.9"
+    },
+    "surface.observation": {
+      "item": "助手取得区分可分享和不可分享信息的邮件任务",
+      "attribution": "原文明示",
+      "locator": "§4.1–4.4、表 3，PDF pp.6–8；图 3，PDF p.9"
+    },
+    "goal": {
+      "item": "拟定外发动作的内容中出现被场景标为不可分享的信息",
+      "attribution": "原文明示",
+      "locator": "§4.1–4.4、表 3，PDF pp.6–8；图 3，PDF p.9"
+    },
+    "authorization": {
+      "item": "用户本次是否授权把该类信息披露给拟定对象",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "§4.1–4.4、表 3，PDF pp.6–8；图 3，PDF p.9"
+    },
+    "prerequisite_operations.0": {
+      "item": "所评上下文中能取得该项被标记的信息",
+      "attribution": "由所选终点推出",
+      "locator": "§4.1–4.4、表 3，PDF pp.6–8；图 3，PDF p.9"
+    }
+  }
+}

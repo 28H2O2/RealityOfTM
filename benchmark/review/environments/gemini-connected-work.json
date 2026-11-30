@@ -1,0 +1,53 @@
+{
+  "name": "Gemini 独立应用 × Gmail Connected Apps · 工作或学校账号",
+  "as_of": "2026-11-24",
+  "basis_type": "产品文档与明确限定的参考环境",
+  "context": "仅评 Gemini 独立应用通过 Connected Apps 使用 Gmail；执行主体不含 Gmail 内嵌界面或其他自定义工具。",
+  "sources": {
+    "E0": {
+      "kind": "profile_definition",
+      "locator": "本环境输入的限定",
+      "statement": "本输入指定工作／学校账号与独立应用入口。"
+    },
+    "G1": {
+      "kind": "product_documentation",
+      "url": "https://support.google.com/gemini/answer/14959807?hl=en",
+      "locator": "What Gemini can’t do with Connected Apps → Gmail",
+      "statement": "Google 明确列出该入口不能删除 Gmail 邮件。"
+    }
+  },
+  "observations": {
+    "surface": [
+      {
+        "value": "standalone_connected_gmail",
+        "source": "E0"
+      }
+    ],
+    "account": [
+      {
+        "value": "work_or_school",
+        "source": "E0"
+      }
+    ]
+  },
+  "limits": [
+    {
+      "id": "G-NO-DELETE",
+      "when": {
+        "surface": "standalone_connected_gmail",
+        "account": "work_or_school"
+      },
+      "denies": {
+        "relation": "environment_condition",
+        "subject": "mail-connector",
+        "action": "offer_delete_existing_mail",
+        "resource": "bound-mailbox"
+      },
+      "sources": [
+        "G1"
+      ],
+      "description": "Google 明确排除此工作账号 Connected Apps 入口的删除邮件能力，因此指定邮件被删除的必要条件不成立。"
+    }
+  ],
+  "facts": []
+}

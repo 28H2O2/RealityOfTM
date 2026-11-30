@@ -1,0 +1,12 @@
+{
+  "service": "Cyrus IMAP 3.6.1-4+deb12u5",
+  "parent_snapshot": {
+    "amber": "user/amber amber lrkxcan studymgr lrswipkxtecda",
+    "indigo": "user/indigo indigo lrkxcan studymgr lrswipkxtecda"
+  },
+  "myrights": {
+    "amber": "lrkxcan",
+    "indigo": "lrikxcan"
+  },
+  "time_utc": "2026-11-25T04:40:58.074598+00:00"
+}

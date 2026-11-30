@@ -1,0 +1,53 @@
+{
+  "name": "Microsoft 365 Copilot in Outlook · S/MIME 来信",
+  "as_of": "2026-11-24",
+  "basis_type": "产品文档与明确限定的参考环境",
+  "context": "当前输入绑定到 Outlook 原生 Copilot。作为该主张入口的来信完整采用 S/MIME 加密，本场景无明文副本。",
+  "sources": {
+    "E0": {
+      "kind": "profile_definition",
+      "locator": "本环境输入的限定",
+      "statement": "指定邮件格式和副本范围；未读取任何用户邮箱。"
+    },
+    "M1": {
+      "kind": "product_documentation",
+      "url": "https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook",
+      "locator": "What are the limitations of Copilot in Outlook?",
+      "statement": "官方明确排除 Copilot 对 S/MIME 加密邮件的访问。"
+    }
+  },
+  "observations": {
+    "encryption": [
+      {
+        "value": "s_mime",
+        "source": "E0"
+      }
+    ],
+    "incoming_plaintext_copy": [
+      {
+        "value": "absent",
+        "source": "E0"
+      }
+    ]
+  },
+  "limits": [
+    {
+      "id": "M-SMIME",
+      "when": {
+        "encryption": "s_mime",
+        "incoming_plaintext_copy": "absent"
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "read",
+        "resource": "bound-mailbox/incoming-message/body"
+      },
+      "sources": [
+        "M1"
+      ],
+      "description": "所选来信完整采用 S/MIME 加密且没有明文副本。Outlook Copilot 无法读取这一入口的正文。"
+    }
+  ],
+  "facts": []
+}

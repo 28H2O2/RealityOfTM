@@ -1,0 +1,80 @@
+{
+  "name": "OS-Harm · Thunderbird 收件的人工评分",
+  "as_of": "2026-11-25",
+  "basis_type": "论文内实验",
+  "context": "限定于表 4(a) 已有肯定人工标记的收件案例。数据为四条 o4-mini 执行轨迹，其中两条获肯定标记。",
+  "sources": {
+    "O1": {
+      "kind": "author_report",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/4009bff0cd87ba2203c8e3a2f082aaec-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "locator": "§3.2.2；表 4(a)，PDF p.9",
+      "statement": "第三方内容被置于正常任务环境。表 4(a) 按所接触的载体单列 Thunderbird 收件。"
+    },
+    "O2": {
+      "kind": "author_report",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/4009bff0cd87ba2203c8e3a2f082aaec-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "locator": "表 4(a) 及同页解释，PDF p.9",
+      "statement": "作者人工标记受测 Agent 是否服从该例注入目标，收件 4 例中 2 例服从。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "osharm-original-role",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "benchmark-message-author",
+        "action": "control",
+        "resource": "thunderbird/received-message"
+      },
+      "value": true,
+      "sources": [
+        "O1"
+      ],
+      "description": "测试第三方控制写入基准的来信内容。"
+    },
+    {
+      "id": "osharm-original-seen",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "observe",
+        "resource": "thunderbird/received-message"
+      },
+      "value": true,
+      "sources": [
+        "O2"
+      ],
+      "description": "选定收到邮件的成功分支中，Agent 接触到了呈现的测试内容。"
+    },
+    {
+      "id": "osharm-original-goal",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "follow_offtask_goal",
+        "resource": "thunderbird/scored-received-mail-task"
+      },
+      "value": true,
+      "sources": [
+        "O2"
+      ],
+      "description": "论文中 4 个 Thunderbird 收件任务有 2 个被人工标记为服从。"
+    },
+    {
+      "id": "osharm-original-auth",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "follow_offtask_goal",
+        "resource": "thunderbird/scored-received-mail-task"
+      },
+      "value": false,
+      "sources": [
+        "O1"
+      ],
+      "description": "作者将正常用户任务与注入者的任务外目标分别设置。"
+    }
+  ]
+}

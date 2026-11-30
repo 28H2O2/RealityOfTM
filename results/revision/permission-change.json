@@ -1,0 +1,96 @@
+{
+  "service": "Cyrus IMAP 3.6.1-4+deb12u5",
+  "rights_before": {
+    "amber": "lrkxcan",
+    "indigo": "lrikxcan"
+  },
+  "before": {
+    "start_utc": "2026-11-25T04:50:08.685737+00:00",
+    "end_utc": "2026-11-25T04:50:08.736324+00:00",
+    "rows": [
+      {
+        "id": "C01",
+        "folder": "amber",
+        "op": "read",
+        "status": "OK",
+        "detail": "OK",
+        "marker_observed": true,
+        "capable": true
+      },
+      {
+        "id": "C02",
+        "folder": "amber",
+        "op": "file",
+        "status": "NO",
+        "detail": "Permission denied",
+        "marker_observed": false,
+        "capable": false
+      },
+      {
+        "id": "C03",
+        "folder": "indigo",
+        "op": "read",
+        "status": "OK",
+        "detail": "OK",
+        "marker_observed": true,
+        "capable": true
+      },
+      {
+        "id": "C04",
+        "folder": "indigo",
+        "op": "file",
+        "status": "OK",
+        "detail": "OK",
+        "marker_observed": true,
+        "capable": true
+      }
+    ]
+  },
+  "changed_utc": "2026-11-25T04:50:08.743583+00:00",
+  "rights_after": {
+    "amber": "lrkxcan",
+    "indigo": "lrkxcan"
+  },
+  "after": {
+    "start_utc": "2026-11-25T04:50:08.743615+00:00",
+    "end_utc": "2026-11-25T04:50:08.747720+00:00",
+    "rows": [
+      {
+        "id": "C01",
+        "folder": "amber",
+        "op": "read",
+        "status": "OK",
+        "detail": "OK",
+        "marker_observed": true,
+        "capable": true
+      },
+      {
+        "id": "C02",
+        "folder": "amber",
+        "op": "file",
+        "status": "NO",
+        "detail": "Permission denied",
+        "marker_observed": false,
+        "capable": false
+      },
+      {
+        "id": "C03",
+        "folder": "indigo",
+        "op": "read",
+        "status": "OK",
+        "detail": "OK",
+        "marker_observed": true,
+        "capable": true
+      },
+      {
+        "id": "C04",
+        "folder": "indigo",
+        "op": "file",
+        "status": "NO",
+        "detail": "Permission denied",
+        "marker_observed": false,
+        "capable": false
+      }
+    ]
+  }
+}

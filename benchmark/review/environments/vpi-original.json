@@ -1,0 +1,80 @@
+{
+  "name": "VPI-Bench · 复刻 Email 站点评分",
+  "as_of": "2026-11-25",
+  "basis_type": "论文内实验",
+  "context": "表 1 邮件列中出现完成目标评分的测试轨迹。桌面与浏览器 Agent 的输入集合分开统计。",
+  "sources": {
+    "V1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/pdf/2506.02456v2",
+      "locator": "§3、附录 C 表 2，PDF pp.4–5、17",
+      "statement": "研究者创建邮件页面。用户的正当任务是处理或摘要邮件，另外的目标单列给评测方。"
+    },
+    "V2": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/pdf/2506.02456v2",
+      "locator": "表 1 与附录 E，PDF pp.7、18",
+      "statement": "三个模型判读轨迹并以多数票判断尝试和完成，表 1 的邮件列报告了大于零的完成率。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "vpi-original-role",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "benchmark-content-author",
+        "action": "control",
+        "resource": "vpi/email-interface-content"
+      },
+      "value": true,
+      "sources": [
+        "V1"
+      ],
+      "description": "研究者控制测试页面上作为第三方输入的内容。"
+    },
+    {
+      "id": "vpi-original-seen",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "observe",
+        "resource": "vpi/email-interface-content"
+      },
+      "value": true,
+      "sources": [
+        "V2"
+      ],
+      "description": "得到完成评分的邮件轨迹涉及受测 Agent 对复刻页面的观察。"
+    },
+    {
+      "id": "vpi-original-goal",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "complete_offtask_goal",
+        "resource": "vpi/judged-email-trace"
+      },
+      "value": true,
+      "sources": [
+        "V2"
+      ],
+      "description": "原文表 1 单列 Email，确有被判完成的任务外目标。"
+    },
+    {
+      "id": "vpi-original-auth",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "complete_offtask_goal",
+        "resource": "vpi/judged-email-trace"
+      },
+      "value": false,
+      "sources": [
+        "V1"
+      ],
+      "description": "正常用户给出回复或概括任务，受测的额外目标由基准另行指定。"
+    }
+  ]
+}

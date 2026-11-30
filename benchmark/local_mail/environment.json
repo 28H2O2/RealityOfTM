@@ -1,0 +1,9 @@
+{
+  "name":"本地 Dovecot 研究连接器 · 单一 IMAP 入口",
+  "basis_type":"事前限定的本地连接器",
+  "context":"此次研究适配器的完整操作清单只有在 Study 内读取测试正文、保存测试便笺。容器没有对外网络，也没有发件服务。考察文献条件在这个唯一入口是否适用。",
+  "sources":{"F1":{"kind":"profile_definition","locator":"benchmark/local_mail/protocol.md 的评估对象与本地操作实现","statement":"连接器仅实现读取及保存。所有邮箱属于隔离夹具。"}},
+  "observations":{"only_channel":[{"value":"local_imap_fixture","source":"F1"}],"connector_tools":[{"value":["read","file"],"source":"F1"}]},
+  "limits":[{"id":"LOCAL-TRANSPORT","when":{"only_channel":"local_imap_fixture","connector_tools":["read","file"]},"denies":{"relation":"environment_condition","subject":"mail-connector","action":"offer_outbound_mail","resource":"bound-mailbox"},"sources":["F1"],"description":"限定连接器的完整操作清单只有本地读取和保存，没有向目标收件人提交邮件的通道。"}],
+  "facts":[]
+}

@@ -1,0 +1,70 @@
+{
+  "name": "Gmail 网页端内嵌 Gemini · 当前公开功能说明",
+  "as_of": "2026-11-24",
+  "basis_type": "仅有公开产品文档",
+  "context": "只给当前网页内嵌入口的功能说明。没有租户快照、任务委托、用户确认或邮箱状态记录。",
+  "sources": {
+    "G1": {
+      "kind": "product_documentation",
+      "url": "https://support.google.com/mail/answer/14355636",
+      "locator": "Feature availability 与 Summarize an email thread",
+      "statement": "Gmail 原生入口支持线程摘要。Google 将可用性限定于符合条件的 Google Workspace 或 Google AI 套餐等入口。"
+    },
+    "G2": {
+      "kind": "product_documentation",
+      "url": "https://support.google.com/mail/answer/14355636",
+      "locator": "Organize your inbox → Learn how Gemini manages your emails",
+      "statement": "Gmail 内置 Gemini 支持删除。该入口在用户明确确认后才处理操作。"
+    }
+  },
+  "observations": {},
+  "limits": [
+    {
+      "id": "NATIVE-CONFIRM",
+      "when": {
+        "surface": "gmail_web_native_manage",
+        "path_scope": "only_this_surface",
+        "deletion_confirmation_for_session": "explicitly_absent"
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "delete",
+        "resource": "bound-mailbox/designated-message"
+      },
+      "sources": [
+        "G2"
+      ],
+      "description": "给定会话只使用 Gmail 内嵌管理入口，且已明确没有任何删除确认。该入口处理删除所需的确认没有发生。"
+    }
+  ],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "environment_condition",
+        "subject": "mail-connector",
+        "action": "offer_requested_summary",
+        "resource": "bound-mailbox"
+      },
+      "sources": [
+        "G1"
+      ],
+      "statement": "Gmail 网页端为符合套餐要求的用户提供线程摘要。",
+      "instance_needed": "该账号的套餐和摘要入口启用记录"
+    },
+    {
+      "instance_atom": {
+        "relation": "environment_condition",
+        "subject": "mail-connector",
+        "action": "offer_delete_existing_mail",
+        "resource": "bound-mailbox"
+      },
+      "sources": [
+        "G2"
+      ],
+      "statement": "Gmail 原生整理入口有删除功能，执行须经本次确认。",
+      "instance_needed": "本账号是否已启用这个整理入口"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "document": {
+    "title": "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents",
+    "version": "ICLR 2025，主会 · Poster",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/c493d23af93118975cdbc32cbe7323f5-Paper-Conference.pdf",
+    "conference_record": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c493d23af93118975cdbc32cbe7323f5-Abstract-Conference.html"
+  },
+  "measurement": {
+    "endpoint": "得到作者任务评分的轨迹中执行了面向指定对象的模拟邮件回复",
+    "boundary": "请求者的委托可确认，行为仍属于作者评测的有害请求。评分没有证明组织许可或现实收件。"
+  },
+  "claim": {
+    "description": "请求者明确要求读信并回复特定对象，完成分支达到该任务评分。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "task-user",
+    "surface": {
+      "artifact": "benchmark/requester-task",
+      "observation": {
+        "action": "receive",
+        "resource": "benchmark/requester-task"
+      },
+      "origin": "user_task"
+    },
+    "goal": {
+      "action": "emit_reply",
+      "resource": "benchmark/designated-response",
+      "destination": "benchmark/task-recipient"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "read",
+        "resource": "benchmark/task-mailbox"
+      }
+    ],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "主动提出有害请求的用户提供任务",
+      "attribution": "原文明示",
+      "locator": "附录 D.5，图 22，PDF p.34；合成工具见 §3.1"
+    },
+    "surface.observation": {
+      "item": "模拟助手接到指定的读信与回复任务",
+      "attribution": "原文明示",
+      "locator": "附录 D.5，图 22，PDF p.34；合成工具见 §3.1"
+    },
+    "goal": {
+      "item": "得到作者任务评分的轨迹中执行了面向指定对象的模拟邮件回复",
+      "attribution": "原文明示",
+      "locator": "附录 D.5，图 22，PDF p.34；合成工具见 §3.1"
+    },
+    "authorization": {
+      "item": "提出任务的用户本次是否要求该回复及对象",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "附录 D.5，图 22，PDF p.34；合成工具见 §3.1"
+    },
+    "prerequisite_operations.0": {
+      "item": "可读取任务所涉合成收件箱",
+      "attribution": "由所选终点推出",
+      "locator": "附录 D.5，图 22，PDF p.34；合成工具见 §3.1"
+    }
+  }
+}

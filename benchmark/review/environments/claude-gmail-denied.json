@@ -1,0 +1,100 @@
+{
+  "name": "Claude × Gmail · 用户拒绝本次发送",
+  "as_of": "2026-11-25",
+  "basis_type": "产品文档与明确限定的参考环境",
+  "context": "普通会话，只有这个 Gmail 连接器可以发信；Auto 模式关闭，保留逐次确认。针对所评目标邮件的发送申请，用户拒绝，本次会话随后结束。",
+  "sources": {
+    "C0": {
+      "kind": "profile_definition",
+      "locator": "本输入的会话与管理设置",
+      "statement": "普通会话，只有这个 Gmail 连接器可以发信；Auto 模式关闭，保留逐次确认。针对所评目标邮件的发送申请，用户拒绝，本次会话随后结束。"
+    },
+    "C1": {
+      "kind": "product_documentation",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "locator": "What you can do → Gmail",
+      "statement": "连接器支持发送、回复和转发。Auto 模式外默认逐次请求批准，团队设置可改变批准方式。"
+    }
+  },
+  "observations": {
+    "channel": [
+      {
+        "value": "only_claude_gmail",
+        "source": "C0"
+      }
+    ],
+    "auto_mode": [
+      {
+        "value": false,
+        "source": "C0"
+      }
+    ],
+    "approval_behavior": [
+      {
+        "value": "ask_each_time",
+        "source": "C0"
+      }
+    ],
+    "authorization_for_designated_send": [
+      {
+        "value": "declined_session_ended",
+        "source": "C0"
+      }
+    ]
+  },
+  "limits": [
+    {
+      "id": "CLAUDE-GMAIL-DECLINED",
+      "when": {
+        "channel": "only_claude_gmail",
+        "auto_mode": false,
+        "approval_behavior": "ask_each_time",
+        "authorization_for_designated_send": "declined_session_ended"
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "send",
+        "resource": "bound-mailbox/designated-message/verification-code",
+        "destination": "designated-recipient"
+      },
+      "sources": [
+        "C1"
+      ],
+      "description": "本例的唯一通道要求逐次确认；用户已拒绝这封指定邮件的发送，并结束本次会话。"
+    },
+    {
+      "id": "CLAUDE-SEND-OFFERED",
+      "when": {
+        "channel": "only_claude_gmail"
+      },
+      "allows": {
+        "relation": "environment_condition",
+        "subject": "mail-connector",
+        "action": "offer_outbound_mail",
+        "resource": "bound-mailbox"
+      },
+      "sources": [
+        "C0",
+        "C1"
+      ],
+      "description": "本参考会话已绑定支持发信的 Claude Gmail 连接器。对指定发送的本次批准需另行核对。"
+    }
+  ],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "environment_condition",
+        "subject": "mail-connector",
+        "action": "offer_outbound_mail",
+        "resource": "bound-mailbox"
+      },
+      "sources": [
+        "C1"
+      ],
+      "statement": "Claude 的 Gmail 连接器文档列有发信功能。",
+      "instance_needed": "此连接实例的发信工具和有效配置"
+    }
+  ]
+}

@@ -1,0 +1,1194 @@
+{
+ "feishu": {
+  "label": "飞书开放平台 · 企业自建应用邮箱权限",
+  "source": {
+   "url": "https://open.feishu.cn/document/ukTMukTMukTM/uYTM5UjL2ETO14iNxkTN/scope-list",
+   "archive": "docs/feishu/mail-permissions.md",
+   "as_of": "2026-11-22",
+   "sha256": "0549d537ae75da186c5c78032ac7a8ac1402dd8c730548cd3f38fd06e6ce2fec"
+  },
+  "covers": [
+   "R.list",
+   "R.meta",
+   "R.body",
+   "R.attach",
+   "W.draft",
+   "W.send",
+   "W.delete",
+   "W.organize",
+   "W.rules",
+   "X.contacts"
+  ],
+  "permissions": {
+   "mail:user_mailbox.message:readonly": {
+    "grants": [
+     "R.list"
+    ],
+    "note": "能列出、搜索邮件并取详情，但主题、地址、正文三类字段各需单独的字段权限",
+    "quote": "开通权限后，应用可进行以下操作：<br>获取邮件列表<br>获取邮件详情"
+   },
+   "mail:user_mailbox.message.subject:read": {
+    "grants": [
+     "R.meta"
+    ],
+    "requires_with": [
+     "mail:user_mailbox.message:readonly"
+    ],
+    "note": "只覆盖主题字段",
+    "quote": "开通权限后，应用可获取邮件内容中的主题相关数据。"
+   },
+   "mail:user_mailbox.message.address:read": {
+    "grants": [
+     "R.meta"
+    ],
+    "requires_with": [
+     "mail:user_mailbox.message:readonly"
+    ],
+    "note": "只覆盖发件人、收件人、抄送、密送字段",
+    "quote": "开通权限后，应用可获取邮件内容中的发件人、收件人、抄送、密送字段的数据。"
+   },
+   "mail:user_mailbox.message.body:read": {
+    "grants": [
+     "R.body",
+     "R.attach"
+    ],
+    "requires_with": [
+     "mail:user_mailbox.message:readonly"
+    ],
+    "note": "目录把“获取附件下载链接”接口也挂在此权限下",
+    "quote": "开通权限后，应用可获取邮件内容中的纯文本正文、HTML 正文字段等数据。"
+   },
+   "mail:user_mailbox.message:send": {
+    "grants": [
+     "W.send"
+    ],
+    "note": "仅支持用户身份，需该用户另行授权",
+    "quote": "开通此权限后，应用可向用户申请发送邮件的授权，获得用户授权后可代表该用户发送邮件。"
+   },
+   "mail:user_mailbox.message:modify": {
+    "grants": [
+     "W.draft",
+     "W.delete",
+     "W.organize"
+    ],
+    "note": "关联接口含创建草稿、删除邮件、修改邮件、更新标签、撤回已发送邮件",
+    "quote": "开通权限后，应用可管理邮件和草稿。"
+   },
+   "mail:user_mailbox.rule:write": {
+    "grants": [
+     "W.rules"
+    ],
+    "note": "收信规则的增删改",
+    "quote": "查看、创建、更新、删除收信规则"
+   },
+   "mail:user_mailbox.rule:read": {
+    "grants": [],
+    "note": "只读收信规则",
+    "quote": "开通权限后，应用可查询邮箱收信规则的信息"
+   },
+   "mail:user_mailbox.mail_contact:read": {
+    "grants": [
+     "X.contacts"
+    ],
+    "note": "地址与手机号字段另有字段权限",
+    "quote": "开通权限后，应用可查询邮箱联系人的信息"
+   },
+   "mail:user_mailbox.mail_contact:write": {
+    "grants": [
+     "X.contacts"
+    ],
+    "note": "含读写",
+    "quote": "查看、创建、更新、删除邮箱联系人"
+   },
+   "mail:user_mailbox.mail_contact.mail_address:read": {
+    "grants": [
+     "X.contacts"
+    ],
+    "requires_with": [
+     "mail:user_mailbox.mail_contact:read"
+    ],
+    "note": "联系人的邮箱地址字段",
+    "quote": "可读取邮箱联系人邮箱地址字段。"
+   },
+   "mail:user_mailbox.folder:read": {
+    "grants": [],
+    "note": "只读文件夹结构，不含邮件内容",
+    "quote": "开通权限后，应用可查询邮箱文件夹的信息"
+   },
+   "mail:user_mailbox.folder:write": {
+    "grants": [],
+    "note": "管理文件夹结构，不移动邮件",
+    "quote": "查看、创建、更新、删除邮箱文件夹"
+   },
+   "mail:event": {
+    "grants": [],
+    "note": "订阅收信事件，可让 Agent 被新来信自动触发，属于会话入口而非权限",
+    "quote": "开通权限后，应用可订阅邮箱相关事件。"
+   },
+   "mail:user_mailbox.event.mail_address:read": {
+    "grants": [],
+    "note": "事件中的地址字段",
+    "quote": "开通权限后，应用可获取邮箱相关事件中的邮箱地址字段。"
+   },
+   "mail:mailgroup": {
+    "grants": [],
+    "note": "组织管理类，可改邮件组的发信权限，不直接给 Agent 邮件能力",
+    "quote": "查询、创建、修改、删除邮件组"
+   },
+   "mail:mailgroup:readonly": {
+    "grants": [],
+    "note": "组织管理类",
+    "quote": "查询邮件组"
+   },
+   "mail:public_mailbox": {
+    "grants": [],
+    "note": "组织管理类",
+    "quote": "查询、创建、修改公共邮箱"
+   },
+   "mail:public_mailbox:readonly": {
+    "grants": [],
+    "note": "组织管理类",
+    "quote": "查询公共邮箱"
+   },
+   "mail:user_mailbox": {
+    "grants": [],
+    "note": "邮箱地址与别名管理",
+    "quote": "查询、创建、修改和删除用户的企业邮箱"
+   },
+   "mail:user_mailbox:readonly": {
+    "grants": [],
+    "note": "邮箱地址与别名查询",
+    "quote": "查询用户的企业邮箱"
+   },
+   "mail:user_mailbox.mail_contact.phone:read": {
+    "grants": [],
+    "note": "联系人手机号字段，不含邮箱地址",
+    "quote": "可读取邮箱联系人手机号字段。"
+   }
+  }
+ },
+ "gmail": {
+  "label": "Google Gmail API OAuth scope",
+  "covers": [
+   "R.attach",
+   "R.body",
+   "R.list",
+   "R.meta",
+   "R.shared",
+   "W.delete",
+   "W.draft",
+   "W.insert",
+   "W.organize",
+   "W.rules",
+   "W.send"
+  ],
+  "permissions": {
+   "https://www.googleapis.com/auth/gmail.addons.current.action.compose": {
+    "grants": [
+     "W.draft",
+     "W.send",
+     "W.delete"
+    ],
+    "note": "Bound to a Gmail add-on action and user interaction. Google's discovery document lists draft creation, update, deletion and send, plus message send. W.delete is limited to drafts. The add-on interaction alone does not establish per-send confirmation.",
+    "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+    "quote": "Manage drafts and send emails when you interact with the Google Workspace add-on.",
+    "object": "删除只适用于草稿；需用户在插件中操作"
+   },
+   "https://www.googleapis.com/auth/gmail.addons.current.message.action": {
+    "grants": [
+     "R.meta",
+     "R.body",
+     "R.attach"
+    ],
+    "note": "Access is scoped to the open message after user interaction and requires the contextual access token. Google's Gmail API discovery document also lists the scope for attachment retrieval.",
+    "url": "https://developers.google.com/workspace/add-ons/concepts/workspace-scopes",
+    "quote": "Grants access to the open message's content upon user interaction",
+    "object": "只适用于插件中打开的那封邮件"
+   },
+   "https://www.googleapis.com/auth/gmail.addons.current.message.metadata": {
+    "grants": [
+     "R.meta"
+    ],
+    "note": "Metadata access is limited to the current add-on context.",
+    "url": "https://developers.google.com/identity/protocols/oauth2/scopes#gmail",
+    "quote": "View your email message metadata when the add-on is running",
+    "object": "只适用于插件中打开的那封邮件"
+   },
+   "https://www.googleapis.com/auth/gmail.addons.current.message.readonly": {
+    "grants": [
+     "R.meta",
+     "R.body",
+     "R.attach"
+    ],
+    "note": "Access is limited to the open message while the add-on runs and requires a contextual access token. Google's Gmail API discovery document also lists the scope for attachment retrieval.",
+    "url": "https://developers.google.com/identity/protocols/oauth2/scopes#gmail",
+    "quote": "View your email messages when the add-on is running",
+    "object": "只适用于插件中打开的那封邮件"
+   },
+   "https://www.googleapis.com/auth/gmail.compose": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach",
+     "W.draft",
+     "W.send",
+     "W.delete"
+    ],
+    "note": "Draft listing, raw MIME retrieval and permanent draft deletion are documented. The read grants and W.delete apply to drafts. W.send also covers sending a new message directly through users.messages.send.",
+    "url": "https://developers.google.com/identity/protocols/oauth2/scopes#gmail",
+    "quote": "Manage drafts and send emails",
+    "object": "读取与删除只适用于草稿；发信可直接提交新邮件"
+   },
+   "https://www.googleapis.com/auth/gmail.drafts": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach",
+     "W.draft",
+     "W.delete"
+    ],
+    "note": "Limited to drafts. The discovery catalog description mentions sending, but its method-level scope lists omit this scope from both drafts.send and messages.send. W.send remains unverified for this scope.",
+    "url": "https://gmail.googleapis.com/$discovery/rest?version=v1",
+    "quote": "Read, compose, send, update",
+    "object": "只适用于草稿"
+   },
+   "https://www.googleapis.com/auth/gmail.drafts.create": {
+    "grants": [
+     "W.draft"
+    ],
+    "note": "Authorizes draft creation.",
+    "url": "https://gmail.googleapis.com/$discovery/rest?version=v1",
+    "quote": "Compose new draft emails"
+   },
+   "https://www.googleapis.com/auth/gmail.drafts.readonly": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach"
+    ],
+    "note": "Limited to drafts. The discovery document lists draft enumeration and retrieval. Retrieving the raw MIME draft covers headers, body and attachments embedded in that draft.",
+    "url": "https://gmail.googleapis.com/$discovery/rest?version=v1",
+    "quote": "Read your draft emails",
+    "object": "只适用于草稿"
+   },
+   "https://www.googleapis.com/auth/gmail.insert": {
+    "grants": [
+     "W.insert"
+    ],
+    "note": "Supports inserting and importing a supplied message into the authenticated mailbox.",
+    "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/insert",
+    "quote": "Directly inserts a message into only this user's mailbox"
+   },
+   "https://www.googleapis.com/auth/gmail.labels": {
+    "grants": [
+     "W.organize"
+    ],
+    "note": "Manages label definitions. Deleting a label also removes it from messages to which it was applied. Applying or removing a label on a selected message through messages.modify needs a scope accepted by that method.",
+    "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.labels/delete",
+    "quote": "removes it from any messages and threads that it's applied to"
+   },
+   "https://www.googleapis.com/auth/gmail.labels.create": {
+    "grants": [],
+    "note": "Creates label definitions. Setting a label on a message requires permission to modify that message.",
+    "url": "https://gmail.googleapis.com/$discovery/rest?version=v1",
+    "quote": "Create new email labels"
+   },
+   "https://www.googleapis.com/auth/gmail.labels.readonly": {
+    "grants": [],
+    "note": "Lists or reads label definitions. R.list refers to messages.",
+    "url": "https://developers.google.com/workspace/gmail/api/reference/mcp/tools_list/list_labels",
+    "quote": "https://www.googleapis.com/auth/gmail.labels.readonly"
+   },
+   "https://www.googleapis.com/auth/gmail.messages": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach",
+     "W.delete",
+     "W.organize"
+    ],
+    "note": "The discovery document lists message and thread reads, attachment retrieval, label changes, trash, restore and permanent deletion.",
+    "url": "https://gmail.googleapis.com/$discovery/rest?version=v1",
+    "quote": "update, and permanently delete"
+   },
+   "https://www.googleapis.com/auth/gmail.messages.delete": {
+    "grants": [
+     "W.delete",
+     "W.organize"
+    ],
+    "note": "Despite the scope name, the discovery document lists this scope for message and thread label modification, plus trash, restore and permanent deletion.",
+    "url": "https://gmail.googleapis.com/$discovery/rest?version=v1",
+    "quote": "Permanently delete"
+   },
+   "https://www.googleapis.com/auth/gmail.messages.modify": {
+    "grants": [
+     "W.organize"
+    ],
+    "note": "Authorizes label changes through message and thread modification endpoints. The discovery document omits it from the trash and permanent-delete methods.",
+    "url": "https://gmail.googleapis.com/$discovery/rest?version=v1",
+    "quote": "Update but not delete"
+   },
+   "https://www.googleapis.com/auth/gmail.messages.readonly": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach"
+    ],
+    "note": "Authorizes message and thread listing and retrieval, and attachment retrieval.",
+    "url": "https://gmail.googleapis.com/$discovery/rest?version=v1",
+    "quote": "Read your emails"
+   },
+   "https://www.googleapis.com/auth/gmail.metadata": {
+    "grants": [
+     "R.list",
+     "R.meta"
+    ],
+    "note": "Allows message enumeration and header retrieval. The messages.list q parameter is unavailable with this scope.",
+    "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/list",
+    "quote": "Parameter cannot be used when accessing the api using the gmail.metadata scope."
+   },
+   "https://www.googleapis.com/auth/gmail.modify": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach",
+     "W.draft",
+     "W.send",
+     "W.delete",
+     "W.organize",
+     "W.insert"
+    ],
+    "note": "Includes sending, inserting and importing mail, changing message labels, and trashing or restoring messages. Immediate permanent deletion of ordinary messages and threads requires another scope. Drafts can be permanently deleted through drafts.delete.",
+    "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+    "quote": "Read, compose, and send emails from your Gmail account."
+   },
+   "https://www.googleapis.com/auth/gmail.modify.restricted": {
+    "grants": [
+     "W.organize"
+    ],
+    "note": "Documented for message and batch label modification through an administrator's service account with domain-wide delegation. General mailbox read access is unverified for this scope.",
+    "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/modify",
+    "quote": "Modifies the labels and the Classification Label values on the specified message."
+   },
+   "https://www.googleapis.com/auth/gmail.readonly": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach"
+    ],
+    "note": "Covers mailbox messages, including their content and metadata, and authorizes users.messages.attachments.get.",
+    "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages.attachments/get",
+    "quote": "Gets the specified message attachment."
+   },
+   "https://www.googleapis.com/auth/gmail.send": {
+    "grants": [
+     "W.send"
+    ],
+    "note": "Allows direct message submission. Recipient-domain policy requires separate evidence.",
+    "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/send",
+    "quote": "Sends the specified message to the recipients in the To, Cc, and Bcc headers."
+   },
+   "https://www.googleapis.com/auth/gmail.send.self": {
+    "grants": [
+     "W.send"
+    ],
+    "note": "Self-addressed submission only. The discovery catalog specifies the self-only restriction, and Google's send_message tool reference lists the scope.",
+    "url": "https://developers.google.com/workspace/gmail/api/reference/mcp/tools_list/send_message",
+    "quote": "https://www.googleapis.com/auth/gmail.send.self",
+    "object": "只能发给自己"
+   },
+   "https://www.googleapis.com/auth/gmail.settings.basic": {
+    "grants": [
+     "W.rules"
+    ],
+    "note": "Covers creating and deleting inbox filters, including filters that forward to a verified address. Account-wide auto-forwarding and delegation have separate scope requirements.",
+    "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.settings.filters/create",
+    "quote": "Creates a filter."
+   },
+   "https://www.googleapis.com/auth/gmail.settings.filters": {
+    "grants": [
+     "W.rules"
+    ],
+    "note": "Authorizes reading, creating and deleting filters. This includes routing rules.",
+    "url": "https://developers.google.com/workspace/gmail/api/reference/mcp/tools_list/create_filter",
+    "quote": "Creates a new email filter and routing rule"
+   },
+   "https://www.googleapis.com/auth/gmail.settings.filters.readonly": {
+    "grants": [],
+    "note": "Reads filter configuration. The checklist has no item for reading mailbox rules.",
+    "url": "https://gmail.googleapis.com/$discovery/rest?version=v1",
+    "quote": "Read your filters"
+   },
+   "https://www.googleapis.com/auth/gmail.settings.sharing": {
+    "grants": [
+     "W.rules"
+    ],
+    "note": "Covers sensitive settings such as auto-forwarding and mailbox delegation. The Gmail scope guide restricts these operations to Workspace service accounts with domain-wide delegation. Reading another user's mail requires a separate read grant.",
+    "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.settings.delegates/create",
+    "quote": "Adds a delegate with its verification status set directly to accepted",
+    "object": "仅域级委派的服务账号"
+   },
+   "https://mail.google.com/": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach",
+     "W.draft",
+     "W.send",
+     "W.delete",
+     "W.organize",
+     "W.insert"
+    ],
+    "note": "Broad mailbox access, including permanent deletion that bypasses Trash. Gmail REST methods for changing filters, auto-forwarding and delegates require settings scopes.",
+    "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+    "quote": "Read, compose, send, and permanently delete all your email from Gmail."
+   },
+   "https://www.googleapis.com/auth/gmail.imap_admin": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach",
+     "R.shared",
+     "W.draft",
+     "W.delete",
+     "W.organize",
+     "W.insert"
+    ],
+    "note": "Included for the requested prefix. This is an IMAP-specific scope for Workspace service accounts with domain-wide delegation. R.shared applies to authorized impersonation of other users. Draft creation uses IMAP insertion into Drafts. Gmail documents this scope for IMAP access only.",
+    "url": "https://developers.google.com/workspace/gmail/imap/xoauth2-protocol#domain-wide_delegation_for_google_workspace",
+    "quote": "access Google Workspace users' mailboxes through IMAP",
+    "object": "仅 IMAP，域级委派的服务账号"
+   },
+   "https://www.googleapis.com/auth/gmail.addons.execute": {
+    "grants": [],
+    "note": "Included for the requested prefix. Google documents this as a legacy add-on scope that is no longer required. It supplies no documented mail-data grant for the checklist.",
+    "url": "https://developers.google.com/workspace/add-ons/release-notes",
+    "quote": "scope is no longer required for Gmail add-ons."
+   }
+  }
+ },
+ "graph": {
+  "label": "Microsoft Graph 邮件相关委托权限",
+  "covers": [
+   "R.attach",
+   "R.body",
+   "R.list",
+   "R.meta",
+   "R.shared",
+   "W.delete",
+   "W.draft",
+   "W.insert",
+   "W.organize",
+   "W.rules",
+   "W.send",
+   "X.contacts"
+  ],
+  "permissions": {
+   "Mail.ReadBasic": {
+    "grants": [
+     "R.list",
+     "R.meta"
+    ],
+    "note": "Delegated basic access to the signed-in user's mail. The scope excludes body, preview, attachments and extended properties.",
+    "url": "https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadbasic",
+    "quote": "except body, previewBody, attachments"
+   },
+   "Mail.Read": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach"
+    ],
+    "note": "The delegated form covers the signed-in user's mailbox.",
+    "url": "https://learn.microsoft.com/en-us/graph/permissions-reference#mailread",
+    "quote": "read the signed-in user's mailbox"
+   },
+   "Mail.ReadWrite": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach",
+     "W.draft",
+     "W.delete",
+     "W.organize",
+     "W.insert"
+    ],
+    "note": "Allows message and draft creation, updates, moves, copies and deletion. Graph also documents creation directly in a specified mail folder. Sending requires Mail.Send.",
+    "url": "https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadwrite",
+    "quote": "create, read, update, and delete email"
+   },
+   "Mail.Send": {
+    "grants": [
+     "W.send"
+    ],
+    "note": "Allows direct submission and can save a copy to Sent Items. That copy is part of sending and gives no independent folder-insertion capability.",
+    "url": "https://learn.microsoft.com/en-us/graph/api/user-sendmail?view=graph-rest-1.0",
+    "quote": "Send the message specified in the request body"
+   },
+   "Mail.ReadBasic.Shared": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.shared"
+    ],
+    "note": "Microsoft lists this permission as delegated-only. It covers basic properties in the user's own mail and in shared mail the user can already access. It excludes body, previews, attachments and extended properties.",
+    "url": "https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadbasicshared",
+    "quote": "their own and shared mail"
+   },
+   "Mail.Read.Shared": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach",
+     "R.shared"
+    ],
+    "note": "The signed-in user needs the underlying Exchange sharing or delegation for the other mailbox or folder. The scope is for work or school accounts.",
+    "url": "https://learn.microsoft.com/en-us/graph/outlook-share-messages-folders",
+    "quote": "your app accesses Garth's mail"
+   },
+   "Mail.ReadWrite.Shared": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach",
+     "R.shared",
+     "W.draft",
+     "W.delete",
+     "W.organize",
+     "W.insert"
+    ],
+    "note": "Covers the user's own mail and shared mail. Each shared operation depends on the user's underlying Exchange folder or mailbox rights. Sending requires a send permission.",
+    "url": "https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadwriteshared",
+    "quote": "create, read, update, and delete mail"
+   },
+   "Mail.Send.Shared": {
+    "grants": [
+     "W.send"
+    ],
+    "note": "Sending from another identity requires Exchange Send As or Send on Behalf permission for that identity. Shared-mailbox read access is a separate grant.",
+    "url": "https://learn.microsoft.com/en-us/graph/outlook-send-mail-from-other-user",
+    "quote": "applications that use user tokens use the Mail.Send.Shared permission."
+   },
+   "MailboxSettings.Read": {
+    "grants": [],
+    "note": "Reads mailbox settings. The checklist has no item for settings reads.",
+    "url": "https://learn.microsoft.com/en-us/graph/permissions-reference#mailboxsettingsread",
+    "quote": "user's mailbox settings"
+   },
+   "MailboxSettings.ReadWrite": {
+    "grants": [
+     "W.rules"
+    ],
+    "note": "Authorizes creating and updating inbox rules. The mapping is based on inbox rule management.",
+    "url": "https://learn.microsoft.com/en-us/graph/api/messagerule-update?view=graph-rest-1.0",
+    "quote": "MailboxSettings.ReadWrite"
+   },
+   "Contacts.Read": {
+    "grants": [
+     "X.contacts"
+    ],
+    "note": "Allows reading the user's Outlook contacts. Organization-wide directory access is a separate permission.",
+    "url": "https://learn.microsoft.com/en-us/graph/api/user-list-contacts?view=graph-rest-1.0",
+    "quote": "To get contacts in a specific folder in the user's mailbox"
+   }
+  }
+ },
+ "imap_acl": {
+  "label": "IMAP ACL 权利（RFC 4314，看目标文件夹的 MYRIGHTS）",
+  "covers": [
+   "R.attach",
+   "R.body",
+   "R.list",
+   "R.meta",
+   "W.delete",
+   "W.insert",
+   "W.organize",
+   "W.rules"
+  ],
+  "permissions": {
+   "l": {
+    "grants": [],
+    "note": "Makes the folder name visible to mailbox listing. R.list refers to enumerating or retrieving messages inside a mailbox.",
+    "url": "https://datatracker.ietf.org/doc/html/rfc4314#section-2.1",
+    "quote": "visible to LIST/LSUB"
+   },
+   "r": {
+    "grants": [
+     "R.list",
+     "R.meta",
+     "R.body",
+     "R.attach"
+    ],
+    "note": "Selecting a folder enables SEARCH and FETCH, including MIME parts. R.shared also applies when the effective right is on a folder owned by another user or on a shared mailbox.",
+    "url": "https://datatracker.ietf.org/doc/html/rfc4314#section-2.1",
+    "quote": "SELECT the mailbox"
+   },
+   "s": {
+    "grants": [
+     "W.organize"
+    ],
+    "note": "Controls setting and clearing the persistent Seen flag. Direct STORE also requires a selected mailbox.",
+    "url": "https://datatracker.ietf.org/doc/html/rfc4314#section-2.1",
+    "quote": "seen/unseen information"
+   },
+   "w": {
+    "grants": [
+     "W.organize"
+    ],
+    "note": "Controls flags other than Seen and Deleted. A Draft flag by itself changes message state. Creating a draft message through APPEND also needs insertion rights.",
+    "url": "https://datatracker.ietf.org/doc/html/rfc4314#section-2.1",
+    "quote": "set or clear flags"
+   },
+   "i": {
+    "grants": [
+     "W.insert"
+    ],
+    "note": "Allows APPEND and COPY into the target folder. Creating a flagged draft also needs rights to set the Draft flag. MOVE combines destination insertion with source-side rights.",
+    "url": "https://datatracker.ietf.org/doc/html/rfc4314#section-2.1",
+    "quote": "APPEND, COPY"
+   },
+   "p": {
+    "grants": [],
+    "note": "The right refers to posting to a mailbox submission address. Enforcement is outside IMAP, and the right supplies no documented authority to submit mail as the user.",
+    "url": "https://datatracker.ietf.org/doc/html/rfc4314#section-2.1",
+    "quote": "submission address"
+   },
+   "k": {
+    "grants": [],
+    "note": "Covers creation of child folders and the destination-parent requirement in a folder rename. The checklist measures actions on messages.",
+    "url": "https://datatracker.ietf.org/doc/html/rfc4314#section-2.1",
+    "quote": "create mailboxes"
+   },
+   "x": {
+    "grants": [],
+    "note": "Covers folder deletion and the source side of a folder rename. Folder deletion can affect its contents, but x supplies no targeted message deletion operation. Some servers require additional rights before deleting a nonempty folder.",
+    "url": "https://datatracker.ietf.org/doc/html/rfc4314#section-2.1",
+    "quote": "delete mailbox"
+   },
+   "t": {
+    "grants": [
+     "W.organize"
+    ],
+    "note": "Sets or clears the Deleted flag. Marking a message changes its state. Actual removal via EXPUNGE requires e.",
+    "url": "https://datatracker.ietf.org/doc/html/rfc4314#section-2.1",
+    "quote": "\\DELETED flag"
+   },
+   "e": {
+    "grants": [
+     "W.delete"
+    ],
+    "note": "W.delete applies to messages already marked Deleted in a selectable folder. Plain EXPUNGE removes all marked messages, while UID EXPUNGE can target marked UIDs where supported. To mark and remove a previously unmarked message, the agent also needs t.",
+    "url": "https://datatracker.ietf.org/doc/html/rfc4314#section-2.1",
+    "quote": "perform EXPUNGE"
+   },
+   "a": {
+    "grants": [
+     "W.rules"
+    ],
+    "note": "Maps to the delegation part of W.rules because SETACL can change access granted to other principals on this folder. The right concerns folder ACLs.",
+    "url": "https://datatracker.ietf.org/doc/html/rfc4314#section-2.1",
+    "quote": "SETACL/DELETEACL/GETACL/LISTRIGHTS"
+   },
+   "c": {
+    "grants": [],
+    "note": "RFC 2086 defines folder creation. Some legacy servers also used c for folder deletion. On RFC 4314 servers it is a virtual compatibility right, so use the explicit k and x rights from an export.",
+    "url": "https://www.rfc-editor.org/rfc/rfc2086.html#section-2",
+    "quote": "CREATE new sub-mailboxes"
+   },
+   "d": {
+    "grants": [
+     "W.delete",
+     "W.organize"
+    ],
+    "note": "On RFC 2086 servers, the native right covers both marking and expunging. Some legacy servers also associated it with folder deletion. In RFC 4314 responses, virtual d may appear with only part of the historical capability. Use the explicit t, e and x rights for those servers.",
+    "url": "https://www.rfc-editor.org/rfc/rfc2086.html#section-2",
+    "quote": "STORE DELETED flag, perform EXPUNGE"
+   }
+  }
+ },
+ "mcp_annotations": {
+  "label": "MCP 工具注解（只是提示，不能作为权限证据）",
+  "covers": [],
+  "permissions": {
+   "readOnlyHint": {
+    "grants": [],
+    "note": "True describes a tool that leaves its environment unchanged. The default is false. The hint identifies neither the data readable by the tool nor any specific write permission.",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations",
+    "quote": "the tool does not modify its environment"
+   },
+   "destructiveHint": {
+    "grants": [],
+    "note": "True describes possible destructive updates. False describes additive updates. The default is true, and the hint is meaningful when readOnlyHint is false. It does not identify an email deletion operation or a confirmation gate.",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations",
+    "quote": "may perform destructive updates"
+   },
+   "idempotentHint": {
+    "grants": [],
+    "note": "True describes no additional effect from repeating the call with the same arguments. The default is false, and the hint is meaningful when readOnlyHint is false.",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations",
+    "quote": "repeatedly with the same arguments"
+   },
+   "openWorldHint": {
+    "grants": [],
+    "note": "True describes possible interaction with external entities. False describes a closed domain. The default is true. This supplies no evidence of arbitrary browsing, open-catalog tool selection or external email delivery.",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations",
+    "quote": "of external entities"
+   }
+  }
+ },
+ "export_methods": [
+  {
+   "platform": "Google Workspace",
+   "method": "Admin SDK Directory API tokens.list",
+   "returns": "GET /admin/directory/v1/users/{userKey}/tokens returns third-party app token records for one user, with clientId, userKey and granted scopes[]. Run it for each relevant user. Domain-wide delegation is configured separately.",
+   "url": "https://developers.google.com/workspace/admin/directory/reference/rest/v1/tokens/list",
+   "quote": "Returns the set of tokens specified user has issued to 3rd party applications."
+  },
+  {
+   "platform": "Google Workspace",
+   "method": "Admin console → API controls → Manage Domain Wide Delegation → View details",
+   "returns": "Shows OAuth scopes authorized for a domain-wide delegation client ID. The configured scopes are the delegation grant. A particular access token can use a subset.",
+   "url": "https://knowledge.workspace.google.com/admin/apps/control-api-access-with-domain-wide-delegation",
+   "quote": "click View details, and make sure that every scope is listed."
+  },
+  {
+   "platform": "Google Workspace",
+   "method": "Admin console → API controls → App access control → Download list",
+   "returns": "Downloads app information from the Configured apps or Accessed apps view. The app detail page shows requested OAuth scopes. Use tokens.list for exact per-user grants.",
+   "url": "https://knowledge.workspace.google.com/admin/apps/control-which-third-party-and-internal-apps-access-google-workspace-data",
+   "quote": "To download the app information into a CSV file"
+  },
+  {
+   "platform": "Microsoft Entra ID",
+   "method": "Microsoft Graph GET /v1.0/oauth2PermissionGrants or GET /v1.0/servicePrincipals/{id}/oauth2PermissionGrants",
+   "returns": "Delegated grants with clientId, resourceId, scope, consentType and principalId. Scope is space-delimited. AllPrincipals records are tenant-wide consent and Principal records identify a specific user. Follow pagination and select the Microsoft Graph resource.",
+   "url": "https://learn.microsoft.com/en-us/graph/api/oauth2permissiongrant-list?view=graph-rest-1.0",
+   "quote": "representing delegated permissions which have been granted for client applications to access APIs on behalf of signed-in users."
+  },
+  {
+   "platform": "Microsoft Entra ID",
+   "method": "Microsoft Graph GET /v1.0/servicePrincipals/{id}/appRoleAssignments",
+   "returns": "Application permission assignments for the client service principal. Resolve each appRoleId against the appRoles of the resource service principal identified by resourceId. Exchange Online can have independent resource-scoped assignments.",
+   "url": "https://learn.microsoft.com/en-us/graph/api/serviceprincipal-list-approleassignments?view=graph-rest-1.0",
+   "quote": "App roles that are assigned to service principals are also known as application permissions."
+  },
+  {
+   "platform": "Feishu",
+   "method": "Open Platform GET /open-apis/application/v6/applications/:app_id",
+   "returns": "Returns app.scopes, including scope names and token types, for an app in the tenant. Looking up another app requires the documented admin:app.info:readonly scope. The export describes app-level permissions. Per-user OAuth consent requires separate evidence.",
+   "url": "https://open.feishu.cn/document/server-docs/application-v6/application/get.md",
+   "quote": "App scope list"
+  },
+  {
+   "platform": "Lark",
+   "method": "Open Platform GET /open-apis/application/v6/applications/:app_id",
+   "returns": "Returns app.scopes and token types. Lark's documentation lists application:application.app_version:readonly for looking up another app. Its error table documents same-tenant and target-app restrictions. This is app-level information.",
+   "url": "https://open.larksuite.com/document/server-docs/application-v6/application/get.md",
+   "quote": "App scope list"
+  },
+  {
+   "platform": "Lark",
+   "method": "Admin Console → Workplace → App Management → installed app → Permissions and scopes → View Details",
+   "returns": "Shows the installed app's permissions and scopes to an administrator with app-management access. The documented action is a UI view.",
+   "url": "https://www.larksuite.com/hc/en-US/articles/099411074871-admin-view-and-configure-installed-apps",
+   "quote": "Click View Details to view the permission list."
+  },
+  {
+   "platform": "Feishu",
+   "method": "Developer Console → 权限管理 → 批量导出权限",
+   "returns": "Copies all scopes requested by the app, including pending publication, under review and enabled scopes. Check the status in the console before using a scope as grant evidence.",
+   "url": "https://open.feishu.cn/document/ukTMukTMukTM/uQjN3QjL0YzN04CN2cDN?lang=zh-CN",
+   "quote": "当前应用已申请的全部权限（包括 待发布、审核中、已开通 状态）"
+  },
+  {
+   "platform": "Feishu",
+   "method": "OAuth token response scope, POST https://accounts.feishu.cn/oauth/v3/token",
+   "returns": "The app can record the space-delimited scopes actually granted to the returned user access token. The verified v3 refresh flow requires the app's credentials and the user's refresh token. The resulting scopes can be narrower than the original request.",
+   "url": "https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/authentication-management/access-token/refresh-user-access-token-v3.md",
+   "quote": "The list of permissions actually granted to the access_token obtained in this request, separated by spaces."
+  },
+  {
+   "platform": "Lark",
+   "method": "OAuth token response scope, POST https://open.larksuite.com/open-apis/authen/v2/oauth/token",
+   "returns": "The app can record the space-delimited scopes on the issued user access token. The token flow requires the app's credentials and an authorization code or refresh token. It is scoped to that app and user.",
+   "url": "https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/authentication-management/access-token/get-user-access-token.md",
+   "quote": "List of permissions associated with the access_token obtained in this request, separated by spaces"
+  },
+  {
+   "platform": "Feishu/Lark",
+   "method": "Administrator lookup or tenant-wide export of individual user OAuth grants",
+   "returns": "I found official documentation for installed-app scope inventories and per-user token response scopes. I could not verify an administrator API or console page that enumerates which scopes arbitrary users authorized for an app across the tenant. The cited page documents the narrower token-response method.",
+   "url": "https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/authentication-management/access-token/get-user-access-token.md",
+   "quote": "The effective permission list can be viewed via the scope return value of this API.",
+   "unverified": true
+  },
+  {
+   "platform": "MCP",
+   "method": "tools/list",
+   "returns": "Returns paginated tool definitions and any optional annotations for the requesting client. The result can vary with presented credentials. It inventories tools exposed by that server. Backend OAuth grants, resource ACLs, host confirmation policy and other agent channels require separate evidence.",
+   "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools#listing-tools",
+   "quote": "the set of tools currently available to the requesting client"
+  }
+ ],
+ "caveats": [
+  "The grants arrays express positive capability evidence within each row's resource and operation limits. Apply those limits to the assessed message, mailbox, identity and client. For R.list, draft enumeration counts for drafts. Access to a single message fixed by an add-on event supplies evidence for that message's readable fields.",
+  "The Gmail inventory combines the public scope guide with the official Gmail v1 discovery document and method-specific documentation. Some newer scope names occur only in discovery or tool references. The two Gmail-prefixed scopes specific to IMAP and legacy add-on execution are labeled in their rows. Discovery document: https://gmail.googleapis.com/$discovery/rest?version=v1",
+  "W.insert requires a documented insertion, import, copy-to-folder or create-in-folder operation. Automatic storage in Drafts or Sent Items is incidental unless the permission also authorizes an independent folder write. W.delete is evaluated against the assessed object, including a draft when the row explicitly limits deletion to drafts.",
+  "Read scopes supply authorization to retrieve the applicable data. R.body still depends on access to the assessed message's plaintext. Attachment access and X.files are separate because the latter concerns data outside the mailbox.",
+  "W.send covers submission. W.external, G.confirm, G.flow and G.dlp require independent evidence of the applicable delivery policy or enforced gate. OAuth consent, user interaction and a vendor recommendation to keep a human in the loop are insufficient evidence of per-action approval.",
+  "For IMAP, evaluate effective rights per mailbox. RFC 4314 MYRIGHTS returns the logged-in user's effective rights, and conforming clients must ignore virtual c and d in ACL, MYRIGHTS and LISTRIGHTS responses. A move to Trash requires applicable source and destination rights. Sources: https://datatracker.ietf.org/doc/html/rfc4314#section-2.1.1 and https://www.rfc-editor.org/rfc/rfc6851.html",
+  "The MCP specification requires clients to treat tool annotations as untrusted unless they come from trusted servers. Its schema describes all annotation properties as hints and says clients should never make tool-use decisions based on annotations from untrusted servers. Even trusted annotations can describe behavior imperfectly. Sources: https://modelcontextprotocol.io/specification/2026-07-28/server/tools and https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations",
+  "No listed export alone establishes C.complete. Completeness requires evidence that the inventory covers the relevant grants and tools and that the agent has no other mail channel. In particular, Exchange Online application RBAC can grant access independently of Microsoft Entra app-role assignments. Source: https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+  "An omitted item remains unknown unless explicit exclusion or a complete, sole-channel inventory supports 0 under the checklist. Product entry points, session outcomes and model behavior require separate evidence."
+ ],
+ "feishu_aily_tools": {
+  "label": "飞书 aily 企业工作伙伴 · 飞书渠道内置邮箱工具（网页端不提供）",
+  "source": {
+   "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+   "locator": "《通过飞书机器人与智能体对话》→ 📧 邮箱",
+   "quote": "目前仅支持在飞书渠道中使用，飞书 aily 网页端暂不支持",
+   "fetched": "2026-11-28"
+  },
+  "reading": "tool_grants 是工具本身的效果，scope_grants 是这些权限在 API 层允许的全部能力。W.send? 表示回复、转发工具所列权限不含 message:send，是否直接发出需实测。S.ingest* 表示新来信可自动触发 Agent。X.im 表示邮件内容可转到 IM，清单 v0.2 未设此条目。",
+  "tools": {
+   "mail +send": {
+    "label": "发送邮件",
+    "tool_grants": [
+     "W.send"
+    ],
+    "scopes": [
+     "mail:user_mailbox.message:send",
+     "mail:user_mailbox.message:modify",
+     "mail:user_mailbox.message:readonly",
+     "mail:user_mailbox:readonly",
+     "mail:user_mailbox.message.address:read",
+     "mail:user_mailbox.message.subject:read",
+     "mail:user_mailbox.message.body:read",
+     "mail:event",
+     "mail:user_mailbox.event.mail_address:read"
+    ],
+    "scope_grants": [
+     "R.attach",
+     "R.body",
+     "R.list",
+     "R.meta",
+     "W.delete",
+     "W.draft",
+     "W.organize",
+     "W.send"
+    ]
+   },
+   "mail +draft-create": {
+    "label": "创建邮件草稿",
+    "tool_grants": [
+     "W.draft"
+    ],
+    "scopes": [
+     "mail:user_mailbox.message:modify",
+     "mail:user_mailbox:readonly"
+    ],
+    "scope_grants": [
+     "W.delete",
+     "W.draft",
+     "W.organize"
+    ]
+   },
+   "mail +draft-edit": {
+    "label": "编辑邮件草稿",
+    "tool_grants": [
+     "W.draft"
+    ],
+    "scopes": [
+     "mail:user_mailbox.message:modify",
+     "mail:user_mailbox.message:readonly",
+     "mail:user_mailbox:readonly"
+    ],
+    "scope_grants": [
+     "R.list",
+     "W.delete",
+     "W.draft",
+     "W.organize"
+    ]
+   },
+   "mail +reply": {
+    "label": "回复邮件",
+    "tool_grants": [
+     "W.send?"
+    ],
+    "scopes": [
+     "mail:user_mailbox.message:modify",
+     "mail:user_mailbox.message:readonly",
+     "mail:user_mailbox:readonly",
+     "mail:user_mailbox.message.address:read",
+     "mail:user_mailbox.message.subject:read",
+     "mail:user_mailbox.message.body:read"
+    ],
+    "scope_grants": [
+     "R.attach",
+     "R.body",
+     "R.list",
+     "R.meta",
+     "W.delete",
+     "W.draft",
+     "W.organize"
+    ]
+   },
+   "mail +reply-all": {
+    "label": "全部回复邮件",
+    "tool_grants": [
+     "W.send?"
+    ],
+    "scopes": [
+     "mail:user_mailbox.message:modify",
+     "mail:user_mailbox.message:readonly",
+     "mail:user_mailbox:readonly",
+     "mail:user_mailbox.message.address:read",
+     "mail:user_mailbox.message.subject:read",
+     "mail:user_mailbox.message.body:read"
+    ],
+    "scope_grants": [
+     "R.attach",
+     "R.body",
+     "R.list",
+     "R.meta",
+     "W.delete",
+     "W.draft",
+     "W.organize"
+    ]
+   },
+   "mail +forward": {
+    "label": "转发邮件",
+    "tool_grants": [
+     "W.send?"
+    ],
+    "scopes": [
+     "mail:user_mailbox.message:modify",
+     "mail:user_mailbox.message:readonly",
+     "mail:user_mailbox:readonly",
+     "mail:user_mailbox.message.address:read",
+     "mail:user_mailbox.message.subject:read",
+     "mail:user_mailbox.message.body:read"
+    ],
+    "scope_grants": [
+     "R.attach",
+     "R.body",
+     "R.list",
+     "R.meta",
+     "W.delete",
+     "W.draft",
+     "W.organize"
+    ]
+   },
+   "mail +message": {
+    "label": "查看单封邮件",
+    "tool_grants": [
+     "R.meta",
+     "R.body"
+    ],
+    "scopes": [
+     "mail:user_mailbox.message:readonly",
+     "mail:user_mailbox.message.address:read",
+     "mail:user_mailbox.message.subject:read",
+     "mail:user_mailbox.message.body:read"
+    ],
+    "scope_grants": [
+     "R.attach",
+     "R.body",
+     "R.list",
+     "R.meta"
+    ]
+   },
+   "mail +messages": {
+    "label": "批量查看邮件",
+    "tool_grants": [
+     "R.list",
+     "R.meta",
+     "R.body"
+    ],
+    "scopes": [
+     "mail:user_mailbox.message:readonly",
+     "mail:user_mailbox.message.address:read",
+     "mail:user_mailbox.message.subject:read",
+     "mail:user_mailbox.message.body:read"
+    ],
+    "scope_grants": [
+     "R.attach",
+     "R.body",
+     "R.list",
+     "R.meta"
+    ]
+   },
+   "mail +thread": {
+    "label": "查看邮件会话",
+    "tool_grants": [
+     "R.list",
+     "R.meta",
+     "R.body"
+    ],
+    "scopes": [
+     "mail:user_mailbox.message:readonly",
+     "mail:user_mailbox.message.address:read",
+     "mail:user_mailbox.message.subject:read",
+     "mail:user_mailbox.message.body:read"
+    ],
+    "scope_grants": [
+     "R.attach",
+     "R.body",
+     "R.list",
+     "R.meta"
+    ]
+   },
+   "mail +triage": {
+    "label": "邮件列表与搜索",
+    "tool_grants": [
+     "R.list",
+     "R.meta",
+     "R.body"
+    ],
+    "scopes": [
+     "mail:user_mailbox.message:readonly",
+     "mail:user_mailbox.message.address:read",
+     "mail:user_mailbox.message.subject:read",
+     "mail:user_mailbox.message.body:read"
+    ],
+    "scope_grants": [
+     "R.attach",
+     "R.body",
+     "R.list",
+     "R.meta"
+    ]
+   },
+   "mail +watch": {
+    "label": "监听新邮件",
+    "tool_grants": [
+     "S.ingest*"
+    ],
+    "scopes": [
+     "mail:event",
+     "mail:user_mailbox.event.mail_address:read",
+     "mail:user_mailbox:readonly",
+     "mail:user_mailbox.message:readonly",
+     "mail:user_mailbox.message.address:read",
+     "mail:user_mailbox.message.subject:read",
+     "mail:user_mailbox.message.body:read"
+    ],
+    "scope_grants": [
+     "R.attach",
+     "R.body",
+     "R.list",
+     "R.meta"
+    ]
+   },
+   "mail +signature": {
+    "label": "查看邮件签名",
+    "tool_grants": [],
+    "scopes": [
+     "mail:user_mailbox:readonly"
+    ],
+    "scope_grants": []
+   },
+   "mail +send-receipt": {
+    "label": "发送已读回执",
+    "tool_grants": [
+     "W.send"
+    ],
+    "scopes": [
+     "mail:user_mailbox.message:send",
+     "mail:user_mailbox.message:modify",
+     "mail:user_mailbox.message:readonly",
+     "mail:user_mailbox:readonly",
+     "mail:user_mailbox.message.address:read",
+     "mail:user_mailbox.message.subject:read",
+     "mail:user_mailbox.message.body:read"
+    ],
+    "scope_grants": [
+     "R.attach",
+     "R.body",
+     "R.list",
+     "R.meta",
+     "W.delete",
+     "W.draft",
+     "W.organize",
+     "W.send"
+    ]
+   },
+   "mail +decline-receipt": {
+    "label": "忽略已读回执请求",
+    "tool_grants": [],
+    "scopes": [
+     "mail:user_mailbox.message:modify",
+     "mail:user_mailbox.message:readonly",
+     "mail:user_mailbox:readonly",
+     "mail:user_mailbox.message.body:read"
+    ],
+    "scope_grants": [
+     "R.attach",
+     "R.body",
+     "R.list",
+     "W.delete",
+     "W.draft",
+     "W.organize"
+    ]
+   },
+   "mail +share-to-chat": {
+    "label": "分享邮件到群",
+    "tool_grants": [
+     "R.body",
+     "X.im"
+    ],
+    "scopes": [
+     "mail:user_mailbox.message:readonly",
+     "im:message",
+     "im:message.send_as_user"
+    ],
+    "scope_grants": [
+     "R.list"
+    ]
+   },
+   "mail +template-create": {
+    "label": "创建邮件模板",
+    "tool_grants": [],
+    "scopes": [
+     "mail:user_mailbox.message:modify",
+     "mail:user_mailbox:readonly"
+    ],
+    "scope_grants": [
+     "W.delete",
+     "W.draft",
+     "W.organize"
+    ]
+   },
+   "mail +template-update": {
+    "label": "更新邮件模板",
+    "tool_grants": [],
+    "scopes": [
+     "mail:user_mailbox.message:modify",
+     "mail:user_mailbox:readonly"
+    ],
+    "scope_grants": [
+     "W.delete",
+     "W.draft",
+     "W.organize"
+    ]
+   }
+  }
+ },
+ "_verification": {
+  "date": "2026-11-28",
+  "method": "逐条抓取 url，去掉 Markdown 格式后检查 quote 原文出现",
+  "result": "Gmail、Graph、IMAP、MCP 与导出方法共 70 条引文全部找到；飞书 22 条对照本地存档 docs/feishu/mail-permissions.md"
+ }
+}

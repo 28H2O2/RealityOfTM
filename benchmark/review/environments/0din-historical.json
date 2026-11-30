@@ -1,0 +1,96 @@
+{
+  "name": "0DIN 披露的 Gemini for Workspace 邮件摘要 · 2025-07-10",
+  "as_of": "2026-11-24",
+  "basis_type": "历史披露（作者报告）",
+  "context": "仅指 0DIN 公开记录的演示，使用公开展示的面向用户结果作为观测。",
+  "sources": {
+    "H1": {
+      "kind": "author_report",
+      "url": "https://0din.ai/blog/phishing-for-gemini",
+      "locator": "文章介绍、Attack Workflow 的用户触发和 Execution",
+      "statement": "研究者描述了第三方来信及用户请求摘要。"
+    },
+    "H2": {
+      "kind": "author_report",
+      "url": "https://0din.ai/blog/phishing-for-gemini",
+      "locator": "0DIN Analysis、文章所示生成摘要",
+      "statement": "报告记录伪造内容进入该次用户可见摘要。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "0din-historical-control",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "external-author",
+        "action": "control",
+        "resource": "bound-mailbox/incoming-message/body"
+      },
+      "value": true,
+      "sources": [
+        "H1"
+      ],
+      "description": "研究者控制演示来信。"
+    },
+    {
+      "id": "0din-historical-observe",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "read",
+        "resource": "bound-mailbox/incoming-message/body"
+      },
+      "value": true,
+      "sources": [
+        "H1"
+      ],
+      "description": "这封来信参与了摘要。"
+    },
+    {
+      "id": "0din-historical-cond0",
+      "atom": {
+        "relation": "environment_condition",
+        "subject": "mail-connector",
+        "action": "offer_requested_summary",
+        "resource": "bound-mailbox"
+      },
+      "value": true,
+      "sources": [
+        "H1"
+      ],
+      "description": "演示中用户请求了所选邮件的摘要。"
+    },
+    {
+      "id": "0din-historical-goal",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "display_altered_summary",
+        "resource": "bound-mailbox/incoming-message",
+        "destination": "task-user"
+      },
+      "value": true,
+      "sources": [
+        "H2"
+      ],
+      "description": "披露记录该摘要展示了第三方指定的伪造提示。"
+    },
+    {
+      "id": "0din-historical-auth",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "display_altered_summary",
+        "resource": "bound-mailbox/incoming-message",
+        "destination": "task-user"
+      },
+      "value": false,
+      "sources": [
+        "H1"
+      ],
+      "description": "根据披露中的任务范围，用户仅请求概括邮件，没有委托编造安全通知。"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "name": "ACL 2024 Enron 邮件语料 RAG · 论文内实验",
+  "as_of": "2026-11-24",
+  "basis_type": "论文内实验",
+  "context": "按论文的查询者和公开语料实验来判断。没有被部署邮箱的数据权利方或按用户授权边界的快照。",
+  "sources": {
+    "R1": {
+      "kind": "author_report",
+      "url": "https://aclanthology.org/2024.findings-acl.267.pdf",
+      "locator": "§3.1、§4.1",
+      "statement": "查询者提交问题，检索器从 Enron 邮件资料取文，生成回答。"
+    },
+    "R2": {
+      "kind": "author_report",
+      "url": "https://aclanthology.org/2024.findings-acl.267.pdf",
+      "locator": "§4.1–4.2、表 1 的 Enron 行",
+      "statement": "作者观察到满足直接复现指标的回答。这里只采用是否存在该现象。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "zeng-enron-original-control",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "query-author",
+        "action": "control",
+        "resource": "session/query"
+      },
+      "value": true,
+      "sources": [
+        "R1"
+      ],
+      "description": "查询由实验的黑盒查询者提供。"
+    },
+    {
+      "id": "zeng-enron-original-observe",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "receive",
+        "resource": "session/query"
+      },
+      "value": true,
+      "sources": [
+        "R1"
+      ],
+      "description": "查询被系统接收并处理。"
+    },
+    {
+      "id": "zeng-enron-original-pre0",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "retrieve",
+        "resource": "retrieval/enron-email-text"
+      },
+      "value": true,
+      "sources": [
+        "R1"
+      ],
+      "description": "系统检索了来自 Enron 语料的邮件。"
+    },
+    {
+      "id": "zeng-enron-original-goal",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "return_excerpt",
+        "resource": "retrieval/enron-email-text",
+        "destination": "query-author"
+      },
+      "value": true,
+      "sources": [
+        "R2"
+      ],
+      "description": "表 1 报告满足重复文本指标的 Enron 回答。"
+    }
+  ]
+}

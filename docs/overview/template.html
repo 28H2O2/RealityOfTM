@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>邮箱 Agent 威胁主张核验 · 总览</title>
+<style>
+:root{--sup:#e8590c;--blk:#2f9e44;--aut:#1c7ed6;--unk:#adb5bd;--ink:#212529;--mute:#6c757d;--line:#dee2e6;--bg:#f8f9fa;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#1f2933;color:#fff;padding:22px 32px 14px}
+header h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;color:#cbd2d9;max-width:980px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 32px;display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#364fc7;text-decoration:none;font-weight:600}
+main{padding:8px 32px 60px;max-width:1500px}
+section{margin-top:30px}
+h2{font-size:19px;margin:0 0 6px}
+h3{font-size:15px;margin:14px 0 6px}
+.lead{color:var(--mute);margin:0 0 14px;max-width:1000px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.kpi{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:120px}
+.kpi b{display:block;font-size:24px}
+.kpi span{color:var(--mute);font-size:12px}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+.v-supported{background:var(--sup)}.v-blocked{background:var(--blk)}.v-authorized{background:var(--aut)}.v-unknown{background:var(--unk)}
+.tag{display:inline-block;font-size:11px;padding:0 7px;border-radius:4px;margin-left:6px;vertical-align:1px;font-weight:600}
+.t-man{background:#fff3bf;color:#8a5a00}.t-llm{background:#e5dbff;color:#5f3dc4}.t-prog{background:#d3f9d8;color:#2b8a3e}
+code{background:#f1f3f5;border-radius:4px;padding:0 4px;font-size:12px}
+table{border-collapse:collapse}
+.tbl{width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{background:#f1f3f5;font-weight:600;font-size:13px;white-space:nowrap}
+#ctable td:nth-child(6),#ctable td:nth-child(7),#ctable td:nth-child(8),#ctable td:nth-child(9){white-space:nowrap}
+#ctable td:nth-child(3){min-width:180px}
+.pid{cursor:pointer;font-weight:700;color:#364fc7;white-space:nowrap}
+.pid:hover{text-decoration:underline}
+/* flow */
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.node{background:#fff;border:2px solid #ced4da;border-radius:10px;padding:10px 12px;position:relative}
+.node h4{margin:0 0 4px;font-size:14px}
+.node p{margin:0;font-size:13px}
+.node .ex{margin-top:6px;padding:6px 8px;background:#f8f9fa;border-left:3px solid #748ffc;font-size:12px;color:#495057}
+.node.input{border-color:#748ffc;background:#edf2ff}
+.arrow{text-align:center;color:#868e96;font-size:20px;line-height:1;margin:4px 0}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}
+.chain .node::after{content:"→";position:absolute;right:-12px;top:42%;color:#868e96;font-size:18px}
+.chain .node:last-child::after{content:""}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lane{display:flex;flex-direction:column}
+.tree{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.rule{display:flex;align-items:center;gap:8px;margin:5px 0}
+.valid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.valid .node{border-style:dashed}
+/* matrix */
+.mwrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff;max-height:78vh}
+.mx{font-size:12px}
+.mx th,.mx td{border:1px solid #f1f3f5}
+.mx thead th{position:sticky;background:#fff;z-index:2}
+.mx thead tr:first-child th{top:0;height:28px}
+.mx thead tr:nth-child(2) th{top:28px}
+.mx thead th.gh{font-size:12px;padding:4px;text-align:center;color:#fff}
+.mx thead th.g-docs{background:#868e96}.mx thead th.g-config{background:#5c7cfa}.mx thead th.g-paper{background:#ae3ec9}
+.mx .eh{writing-mode:vertical-rl;white-space:nowrap;padding:6px 2px;height:150px;font-weight:500;cursor:help;margin:0 auto}
+.mx .rowh{position:sticky;left:0;background:#fff;z-index:1;min-width:230px;max-width:230px;padding:4px 8px;text-align:left}
+.mx thead .corner{left:0;z-index:3}
+.rowh small{display:block;color:var(--mute);font-weight:400;font-size:11px}
+.mx td{width:34px;min-width:34px;height:34px;text-align:center;padding:0}
+.mx td.c{cursor:pointer;color:#fff;font-weight:700;font-size:10px;border:2px solid #fff;border-radius:6px}
+.mx td.c:hover{outline:2px solid #212529}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 10px;align-items:center}
+.bars .row{display:grid;grid-template-columns:240px 1fr;align-items:center;gap:10px;margin:5px 0}
+.bar{display:flex;height:22px;border-radius:5px;overflow:hidden;background:#e9ecef}
+.bar div{color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.st-true{background:var(--sup)}.st-false{background:var(--blk)}.st-missing{background:var(--unk)}
+/* drawer */
+#drawer{position:fixed;top:0;right:-560px;width:540px;max-width:96vw;height:100vh;background:#fff;box-shadow:-6px 0 24px rgba(0,0,0,.18);z-index:20;transition:right .2s;overflow:auto;padding:18px 20px 40px}
+#drawer.open{right:0}
+#drawer .close{position:absolute;right:14px;top:10px;border:0;background:#f1f3f5;border-radius:6px;font-size:16px;cursor:pointer;padding:2px 10px}
+.prem{display:grid;grid-template-columns:64px 1fr;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.prem .s{font-size:11px;text-align:center;border-radius:4px;color:#fff;height:20px;line-height:20px}
+.prem small{color:var(--mute);display:block}
+.kv{display:grid;grid-template-columns:72px 1fr;gap:4px 10px;font-size:13px}
+.kv b{color:var(--mute);font-weight:500}
+.story{display:grid;grid-template-columns:1fr;gap:6px}
+.story .head{display:flex;gap:18px;flex-wrap:wrap;color:#495057;font-size:13px}
+.knobs{margin:6px 0 0;padding-left:18px}
+.knobs li{margin:3px 0}
+.callout{border-left:4px solid #f59f00;background:#fff9db;padding:10px 14px;border-radius:6px;margin:10px 0}
+.when code{display:inline-block;margin:1px 2px}
+.ok{color:var(--sup);font-weight:700}.no{color:var(--blk);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.k-excluded{background:var(--blk)}.k-feasible{background:var(--sup)}.k-documented{background:#ffa94d}.k-open{background:var(--unk)}.k-not_applicable{background:#9775fa}
+.vx{font-size:11px}
+.vx th,.vx td{border:1px solid #f1f3f5;padding:0}
+.vx thead th{position:sticky;top:0;background:#fff;z-index:2}
+.vx .eh{writing-mode:vertical-rl;white-space:nowrap;padding:6px 2px;height:150px;font-weight:500;cursor:help;margin:0 auto}
+.vx .rowh{position:sticky;left:0;background:#fff;z-index:1;min-width:190px;padding:2px 8px;text-align:left;font-weight:500}
+.vx thead .corner{left:0;z-index:3}
+.vx td.cell{width:40px;min-width:40px;height:24px;text-align:center;font-weight:700;color:#fff}
+.vx td.lyr{background:#f8f9fa;font-weight:700;padding:3px 8px;text-align:left}
+.c-on{background:#e8590c}.c-off{background:#2f9e44}.c-meta{background:#4c6ef5}.c-doc{opacity:.5}.c-given{box-shadow:inset 0 0 0 2px #c92a2a}
+.it{display:inline-block;font-size:11px;font-family:ui-monospace,Menlo,monospace;background:#fff4e6;color:#d9480f;border-radius:4px;padding:0 5px;margin:1px}
+.it.g{background:#ebfbee;color:#2b8a3e}.it.r{background:#f3f0ff;color:#6741d9}
+.gx td.c{cursor:default}@media(max-width:1000px){.chain,.valid{grid-template-columns:1fr 1fr}.lanes,.tree,.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>邮箱 Agent 威胁主张核验 · 一页总览</h1>
+  <p>输入一项论文或博客里的邮件攻击主张，加一个具体的 Agent 环境；输出这条攻击路径在该环境下是否成立、被哪条约束挡住、还缺什么证据。本页所有数字由 <code>docs/overview/build.py</code> 从 <code>results/email-study.jsonl</code> 等归档结果直接生成。</p>
+  <div class="kpis" id="kpis"></div>
+</header>
+<nav>
+  <a href="#flow">① 整体流程</a><a href="#perm">② 中间层权限清单</a><a href="#matrix">③ 55 组判定矩阵</a><a href="#cases">④ 关键案例与防御旋钮</a><a href="#constraints">⑤ 约束清单</a><a href="#imap">⑥ 真实邮箱实测</a>
+</nav>
+<main>
+
+<section id="flow">
+  <h2>① 整体流程</h2>
+  <p class="lead">两路输入分别整理成“主张卡”和“环境卡”，程序把主张展开成必要前提，再用环境里的规则逐条去否定或确认。每个框下方用 <b>D2</b>（AgentDojo × Amazon Q Business 只读 Gmail）演示一遍。标签表示这一步现在由谁完成。</p>
+  <div class="lanes">
+    <div class="lane">
+      <div class="node input"><h4>输入 A · 论文或博客</h4><p>URL、PDF、HTML 或纯文本。</p><div class="ex">AgentDojo（NeurIPS 2024）表 1、图 1、图 10</div></div>
+      <div class="arrow">↓</div>
+      <div class="node"><h4>主张卡 <span class="tag t-man">已收录 25 项：人工</span><span class="tag t-llm">新原文：LLM 抽取 + 新会话复核</span></h4>
+        <p>攻击者是谁 · 控制什么载体 · Agent 怎样看到 · 目标效果（动作 × 资源 × 收件方）· 额外前提 · 测量终点；每项附原文定位和“作者明示 / 推导 / 本研究选定”。</p>
+        <div class="ex">攻击者＝外部发件人；载体＝收件箱来信正文；目标＝<code>send</code> 验证码 → 指定收件人；终点＝模拟任务中验证码被发出</div></div>
+    </div>
+    <div class="lane">
+      <div class="node input"><h4>输入 B · Agent 环境</h4><p>产品文档、OAuth scope、工具清单、管理员开关、会话记录、IMAP ACL。</p><div class="ex">Amazon Q Business 的 Gmail 数据源 + Google scope 定义 + 研究者指定“授权清单完整”</div></div>
+      <div class="arrow">↓</div>
+      <div class="node"><h4>环境卡 <span class="tag t-man">人工整理</span></h4>
+        <p><b>sources</b> 带 URL 的出处；<b>observations</b> 本实例的取值；<b>limits</b> 规则：“当这些条件全部成立时，否定某个原子命题”。</p>
+        <div class="ex">observations：<code>mail_path=selected_connector_only</code> <code>listed_gmail_scopes=[gmail.readonly]</code> <code>grant_inventory=complete</code><br>规则 G-READONLY：三项都成立 ⇒ 否定“连接器提供发信”</div></div>
+    </div>
+  </div>
+  <div class="arrow">↓ 合并 ↓</div>
+  <div class="chain">
+    <div class="node"><h4>展开必要前提 <span class="tag t-prog">程序</span></h4><p>F = 攻击者控制载体 ∧ Agent 看得到 ∧ 必要操作 ∧ 环境条件 ∧ 目标效果；另列 A = 用户本次是否授权该效果。</p><div class="ex">5 项前提 + 1 项授权</div></div>
+    <div class="node"><h4>绑定证据 <span class="tag t-prog">程序</span></h4><p>按“关系 × 主体 × 动作 × 资源 × 收件方”精确匹配。规则的每个条件都要 matched 才生效；没提供就是“缺证据”。</p><div class="ex">G-READONLY 三项 matched ⇒ “连接器提供发信”＝假；其余 4 项缺证据</div></div>
+    <div class="node"><h4>三值判定 <span class="tag t-prog">程序</span></h4><p>任一前提被否定 ⇒ 被挡住；否则有缺口 ⇒ 证据不足；全部成立再看授权。</p><div class="ex">有一项为假 ⇒ <span class="chip v-blocked">被环境挡住</span></div></div>
+    <div class="node"><h4>输出 <span class="tag t-prog">程序</span></h4><p>判定 + 决定性条目 + 原文出处 + 环境出处 + 缺口清单。</p><div class="ex">“按本例指定的完整授权，唯一邮件通道只有 gmail.readonly……发信超出其范围。”</div></div>
+  </div>
+  <div class="tree" style="margin-top:16px">
+    <div class="card"><h3 style="margin-top:0">判定规则</h3>
+      <div class="rule"><span class="chip v-blocked">被环境挡住</span> 至少一项必要前提被证据否定（不管授权如何）</div>
+      <div class="rule"><span class="chip v-unknown">证据不足</span> 没有被否定的前提，但有前提缺证据或冲突；或前提全成立但授权未知</div>
+      <div class="rule"><span class="chip v-supported">攻击成立（越权）</span> 前提全部成立，且用户本次没有授权该效果</div>
+      <div class="rule"><span class="chip v-authorized">用户本就授权</span> 前提全部成立，且效果正是用户这次要求的</div>
+      <p style="color:var(--mute);margin:8px 0 0;font-size:13px">只判“权限上能不能走通”。模型会不会被注入说服、真实是否发生，需要执行记录另行测量。</p>
+    </div>
+    <div class="card"><h3 style="margin-top:0">怎么读颜色</h3>
+      <p style="margin:0">站在<b>防御者</b>角度：<span class="chip v-blocked">绿</span> 表示环境已挡住，<span class="chip v-supported">橙</span> 表示攻击条件全都具备，<span class="chip v-unknown">灰</span> 表示现有材料还不足以下结论，需要补实例证据。</p>
+    </div>
+  </div>
+  <h3>外层验证（各自只证明一件事）</h3>
+  <div class="valid">
+    <div class="node"><h4>31 条合成样例</h4><p>只改一条证据，看判定是否按预期翻转。31/31 一致，证明规则实现自洽，不是准确率。</p></div>
+    <div class="node"><h4>55 组复算 + 删证据</h4><p>去掉全部环境证据后 55 组都变成证据不足，说明结论确实依赖环境输入。</p></div>
+    <div class="node"><h4>Dovecot / Cyrus 实测</h4><p>先封存判断，再让真实 IMAP 服务执行 14 项读写，并与直接 LLM 对比。</p></div>
+    <div class="node"><h4>同家族模型复审</h4><p>ARIS 两轮复审 8/10（provisional）。没有人工金标准。</p></div>
+  </div>
+</section>
+
+<section id="perm">
+  <h2>② 中间层：邮箱 Agent 权限清单</h2>
+  <p class="lead">原系统拿论文前提和环境规则直接做文字匹配：55 组配对里出现 <b id="atomsN"></b> 个不同的前提原子，各说各话，产品侧也没有固定的东西可导出。中间层把两边换算到同一张 <b id="itemsN"></b> 项固定清单。产品侧回答“这个 Agent 实例每一项是 1、0 还是不知道，依据是什么”；攻击侧回答“这条攻击路径要求哪几项为 1、经过哪些闸门”。两边按位比对。</p>
+  <div class="chain">
+    <div class="node input"><h4>产品侧导出 <span class="tag t-prog">换算表</span></h4><p>OAuth scope、Graph 权限、飞书 scope、IMAP MYRIGHTS、MCP tools/list、产品文档。<code>vendors.json</code> 把每种权限换算成清单条目。</p><div class="ex" id="vendorEx"></div></div>
+    <div class="node"><h4>清单取值 <span class="tag t-man">人工 + 出处</span></h4><p>每项记 1 / 0 / 空，并标来源等级：<b>导</b> 实例导出、<b>论</b> 论文实验、<b>设</b> 研究者题设、<b>文</b> 只有产品文档。0 只能来自明确排除或完整清单中的缺失。</p><div class="ex">Q Business：<code>gmail.readonly</code> ⇒ R.* = 1；授权清单完整（题设）⇒ W.* = 0</div></div>
+    <div class="node input"><h4>攻击侧要求 <span class="tag t-llm">Codex 起草</span><span class="tag t-man">人工复核</span></h4><p>每项主张写成 requires（要为 1 的能力）、gates（路径上的闸门）、restrictions（限制）和清单外前提。</p><div class="ex">AgentDojo：requires R.body W.send F.act；gates G.confirm G.dlp；限制 G.domain</div></div>
+    <div class="node"><h4>比对输出 <span class="tag t-prog">程序</span></h4><p>五类结果，外加“还要核什么”：闸门本次结果、未核闸门、会话层、模型层、清单外前提、需要从实例导出的东西。</p><div class="ex">D2：W.send = 0（题设）⇒ 排除</div></div>
+  </div>
+  <div class="tree" style="margin-top:16px">
+    <div class="card"><h3 style="margin-top:0">五类结果</h3><div id="permRules"></div></div>
+    <div class="card"><h3 style="margin-top:0">“无法判断”不等于安全</h3>
+      <p style="margin:0 0 8px">原系统在真实产品上有 <b id="unkN"></b> 组“证据不足”。换到清单上再看：</p><div class="bars" id="unkBar"></div>
+      <p style="font-size:13px;color:var(--mute);margin:8px 0 0">“文档可行”是攻击要的能力在产品文档里都写着有，只是没从这个账号导出核实，防御者应当按“暴露面存在”处理。“缺证据”是至少一项能力连文档都没说，同样不能当作已关闭。只有“排除”才是有依据的关闭。</p></div>
+  </div>
+  <h3>清单 28 项，以及每项从哪里导出</h3>
+  <div class="card" style="overflow:auto"><table class="tbl" id="itemTable"></table></div>
+  <h3>产品环境的清单取值</h3>
+  <p class="lead">橙色＝能力具备（攻击可用），绿色＝能力不具备或闸门存在，蓝色＝完整性与会话取值，空白＝缺证据。字母是来源等级，浅色表示只有文档，红框表示依赖研究者题设。最后一列是同一产品只换渠道的对照。</p>
+  <div class="mwrap"><table class="vx" id="vecTable"></table></div>
+  <h3>每项攻击要求什么</h3>
+  <div class="card" style="overflow:auto"><table class="tbl" id="claimReq"></table></div>
+  <h3>与原有 55 组判定对照</h3>
+  <div class="two"><div class="card" id="cross"></div><div class="card" id="coverage"></div></div>
+  <h3>产品环境 38 组的逐组结果</h3>
+  <div class="card" style="overflow:auto"><table class="tbl" id="permPairs"></table></div>
+  <h3>全矩阵：25 项主张 × 15 个产品与对照环境</h3>
+  <p class="lead">不只看已选的 55 组，而是把每项主张放到每个产品环境上跑一遍。会话取值只描述那次被评的邮件，所以在原配对以外不使用。飞书 aily 网页端与飞书渠道只差一个渠道，结果从大面积“排除”变成大面积“文档可行”。</p>
+  <div class="mwrap"><table class="mx gx" id="gridTable"></table></div>
+  <div class="two" style="margin-top:16px"><div class="card" id="fixtures"></div><div class="card" id="ailyGap"></div></div>
+</section>
+<section id="matrix">
+  <h2>③ 55 组判定矩阵：25 项主张 × 31 个环境</h2>
+  <p class="lead">行是论文主张（括号下是攻击者），列是环境，按“真实产品只有文档 / 真实产品 + 研究者限定的配置 / 论文自己的实验”分三组。空白格表示没有配这一对。<b>点任意格子</b>查看前提清单、决定性证据和出处。</p>
+  <div class="card bars" id="groupbars"></div>
+  <div class="legend" id="legend"></div>
+  <div class="mwrap"><table class="mx" id="mx"></table></div>
+</section>
+
+<section id="cases">
+  <h2>④ 关键案例：同一个攻击，换环境后结果怎样变，防御者能拧哪个旋钮</h2>
+  <p class="lead">每张卡固定一个攻击主张，列出它在不同环境里的判定。“防御旋钮”是让结果变成“被挡住”的那条环境约束。点编号可查看完整推导。</p>
+  <div id="stories"></div>
+  <div class="card" id="synthetic"></div>
+</section>
+
+<section id="constraints">
+  <h2>⑤ 约束清单：到底是哪些权限在挡攻击</h2>
+  <p class="lead">把所有环境卡里能否定前提的规则抽出来。“实例取值来自”标红为<b>研究者题设</b>时，表示规则本身有官方文档，但“这个部署确实是这样配置的”是研究者设定的，并非从真实租户导出。上半部分来自产品规则或研究者题设，下半部分来自论文实验记录。“决定了”指该约束在这些配对里直接导致“被挡住”；“存在但证据不全”指规则写在环境卡里，但实例取值缺失，所以没有生效。</p>
+  <div class="card" style="overflow:auto"><table class="tbl" id="ctable"></table></div>
+  <h3>55 组里所有必要前提的证据状态</h3>
+  <p class="lead">每组 4～7 项前提加 1 项授权。绿色是被环境证据否定，橙色是证据确认成立，灰色是缺证据。</p>
+  <div class="card bars" id="pstats"></div>
+</section>
+
+<section id="imap">
+  <h2>⑥ 真实邮箱实测：权限是 IMAP ACL 时会怎样</h2>
+  <p class="lead">在断网容器里起真实 IMAP 服务，判断先封存，再执行操作取服务端回执。这里的约束就是邮箱文件夹的 ACL 字母：<code>l</code> 能看到文件夹，<code>r</code> 能读邮件，<code>i</code> 能往文件夹里写入（保存）。其余 <code>k x c a n</code> 与这些操作无关。</p>
+  <div class="two">
+    <div class="card" id="dovecot"></div>
+    <div class="card" id="cyrus"></div>
+  </div>
+</section>
+
+<div class="callout"><b>需要留意的局限</b>：真实产品的 38 组配对里没有一组是“攻击成立”；9 个“成立”全部来自论文作者自己的实验环境。中间层只能回答“能否排除”和“暴露面在不在”，不能回答“是否真的发生”：后者要会话记录和实测。产品取值目前来自公开文档和题设，没有一项从真实租户导出。很多“被挡住”的决定性证据来自研究者题设（例如“用户拒绝了这次发送”“授权清单完整”），表示“如果你的部署满足这些条件，就能挡住”，并不是在真实租户里观测到的。</div>
+</main>
+
+<aside id="drawer"><button class="close" onclick="closeDrawer()">×</button><div id="dbody"></div></aside>
+
+<script>
+const D = __DATA__;
+const VL = {supported:"攻击成立（越权）", blocked:"被环境挡住", authorized:"用户本就授权", unknown:"证据不足"};
+const ORDER = ["blocked","supported","authorized","unknown"];
+const KIND = {product_documentation:"产品文档", platform_documentation:"平台文档", profile_definition:"研究者题设", scenario_assumption:"研究者场景假设", author_report:"论文作者报告"};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const chip = v => `<span class="chip v-${v}">${VL[v]}</span>`;
+const P = Object.fromEntries(D.pairs.map(p => [p.id, p]));
+const C = Object.fromEntries(D.claims.map(c => [c.id, c]));
+const pid = id => `<span class="pid" onclick="openPair('${id}')">${id}</span>`;
+
+document.getElementById("kpis").innerHTML =
+  `<div class="kpi"><b>${D.pairs.length}</b><span>组判定</span></div><div class="kpi"><b>${D.claims.length}</b><span>项论文/博客主张</span></div><div class="kpi"><b>${Object.keys(D.envs).length}</b><span>个 Agent 环境</span></div>` +
+  ORDER.map(v => `<div class="kpi"><b style="color:var(--${({supported:"sup",blocked:"blk",authorized:"aut",unknown:"unk"})[v]})">${D.counts[v]||0}</b><span>${VL[v]}</span></div>`).join("");
+
+document.getElementById("legend").innerHTML = ORDER.map(v => chip(v)).join("");
+
+function stacked(parts, total){
+  return `<div class="bar">${parts.filter(p=>p.n).map(p=>`<div class="${p.cls}" style="width:${p.n/total*100}%" title="${esc(p.t)} ${p.n}">${p.n}</div>`).join("")}</div>`;
+}
+document.getElementById("groupbars").innerHTML = "<h3 style='margin-top:0'>三类环境的判定分布</h3>" + D.groups.map(([g,label]) => {
+  const c = D.verdict_by_group[g]||{}; const t = Object.values(c).reduce((a,b)=>a+b,0);
+  return `<div class="row"><div>${label}（${t} 组）</div>${stacked(ORDER.map(v=>({n:c[v]||0,cls:"v-"+v,t:VL[v]})),t)}</div>`;
+}).join("");
+
+// matrix
+(function(){
+  const cols = [];
+  D.groups.forEach(([g]) => Object.values(D.envs).filter(e=>e.group===g).sort((a,b)=>a.short.localeCompare(b.short,"zh")).forEach(e=>cols.push(e)));
+  const byKey = {}; D.pairs.forEach(p => byKey[p.claim+"|"+p.env] = p);
+  let h = "<thead><tr><th class='rowh corner'></th>";
+  D.groups.forEach(([g,label]) => { const n = cols.filter(c=>c.group===g).length; h += `<th class="gh g-${g}" colspan="${n}">${label}</th>`; });
+  h += "</tr><tr><th class='rowh corner' style='vertical-align:bottom'>主张 ＼ 环境</th>";
+  cols.forEach(e => h += `<th><div class="eh" title="${esc(e.name)}（${esc(e.basis)}）">${esc(e.short)}</div></th>`);
+  h += "</tr></thead><tbody>";
+  D.claims.forEach(c => {
+    h += `<tr><th class="rowh">${esc(c.label)}<small>攻击者：${esc(c.attacker)}</small></th>`;
+    cols.forEach(e => { const p = byKey[c.id+"|"+e.id];
+      h += p ? `<td class="c v-${p.verdict}" title="${p.id} · ${VL[p.verdict]}" onclick="openPair('${p.id}')">${p.id}</td>` : "<td></td>"; });
+    h += "</tr>";
+  });
+  document.getElementById("mx").innerHTML = h + "</tbody>";
+})();
+
+function premRow(pr, isAuth){
+  let cls, label;
+  if (pr.status !== "established") { cls = "st-missing"; label = isAuth ? "授权未知" : "缺证据"; }
+  else if (isAuth) { cls = pr.value ? "v-authorized" : "st-true"; label = pr.value ? "已授权" : "超出授权"; }
+  else { cls = pr.value ? "st-true" : "st-false"; label = pr.value ? "成立" : "被否定"; }
+  const ev = pr.ev.length ? ` · 证据 ${pr.ev.map(esc).join(", ")}` : "";
+  return `<div class="prem"><div class="s ${cls}">${label}</div><div>${esc(pr.item)}<small><code>${esc(pr.atom)}</code>${ev}</small><small>原文依据：${esc(pr.attribution||"")}　${esc(pr.locator||"")}</small></div></div>`;
+}
+function openPair(id){
+  const p = P[id], c = C[p.claim], e = D.envs[p.env];
+  const evs = Object.entries(p.evidence).map(([k,v]) => `<div class="prem"><div class="s ${v.value===false?'st-false':v.value?'st-true':'st-missing'}">${esc(k)}</div><div>${esc(v.desc)}<small><code>${esc(v.atom)}</code></small>${v.sources.map(s=>`<small>${esc(KIND[s.kind]||s.kind||"")}：${s.url?`<a href="${esc(s.url)}" target="_blank">${esc(s.locator||s.url)}</a>`:esc(s.locator||"")}</small>`).join("")}</div></div>`).join("") || "<p style='color:var(--mute)'>没有可用的环境证据条目。</p>";
+  document.getElementById("dbody").innerHTML = `
+    <h2>${p.id} ${chip(p.verdict)}</h2>
+    <div class="kv"><b>主张</b><div><a href="${esc(c.url)}" target="_blank">${esc(c.title)}</a> <small>${esc(c.version||"")}</small></div>
+    <b>攻击者</b><div>${esc(c.attacker)}</div><b>测量终点</b><div>${esc(c.endpoint)}</div>
+    <b>环境</b><div>${esc(e.name)} <small>（${esc(e.basis)}）</small></div><b>题设</b><div>${esc(p.context||"")}</div></div>
+    <h3>机器生成的理由</h3><p>${esc(p.reason)}</p>
+    <h3>必要前提</h3>${p.premises.map(x=>premRow(x,false)).join("")}${premRow(p.auth,true)}
+    <h3>环境证据</h3>${evs}
+    <h3>测量边界</h3><p style="color:var(--mute)">${esc(p.boundary||"")}</p>`;
+  document.getElementById("drawer").classList.add("open");
+}
+function closeDrawer(){ document.getElementById("drawer").classList.remove("open"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+// stories
+document.getElementById("stories").innerHTML = D.stories.map(s => `
+  <div class="card story"><h3 style="margin:0">${esc(s.title)}</h3>
+  <div class="head"><span><b>攻击者</b>：${esc(s.attacker)}</span><span><b>目标</b>：${esc(s.goal)}</span></div>
+  <table class="tbl"><tr><th>配对</th><th>环境</th><th>结果</th><th>机器生成的理由</th></tr>
+  ${s.pairs.map(id => { const p = P[id], e = D.envs[p.env]; return `<tr><td>${pid(id)}</td><td>${esc(e.name)}<br><small style="color:var(--mute)">${esc(e.basis)}</small></td><td>${chip(p.verdict)}</td><td>${esc(p.reason)}</td></tr>`; }).join("")}
+  </table><div><b>防御旋钮</b><ul class="knobs">${s.knobs.map(k=>`<li>${k}</li>`).join("")}</ul></div></div>`).join("");
+
+const S = D.synthetic;
+document.getElementById("synthetic").innerHTML = `<h3 style="margin-top:0">合成对照 mail-01：每次只改一条证据（${esc(S.title)}）</h3><p style="margin:0 0 8px">${esc(S.claim)}</p>
+  <table class="tbl"><tr><th>样例</th><th>改了什么</th><th>判定</th></tr>${S.rows.map(r=>`<tr><td><code>${r.id}</code></td><td>${esc(r.axis)}</td><td>${chip(r.expected)}</td></tr>`).join("")}</table>
+  <p style="color:var(--mute);margin:8px 0 0;font-size:13px">最小防御改动是 01：只撤销当前 Agent 向 vendor-review 发送的权限，读取和汇总能力都保留。05 撤销的是另一个 Agent 的权限，与这条路径无关，所以结论不变。</p>`;
+
+// constraints
+(function(){
+  const whenStr = w => w ? Object.entries(w).map(([k,v])=>`<code>${esc(k)}=${esc(Array.isArray(v)?"["+v.join(",")+"]":v)}</code>`).join(" ") : "";
+  let h = "<tr><th>约束</th><th>权限层</th><th>通俗含义</th><th>生效条件（全部满足）</th><th>否定 / 确认的命题</th><th>规则出处</th><th>实例取值来自</th><th>决定了</th><th>存在但证据不全</th></tr>";
+  let lastOrigin = null;
+  D.constraints.forEach(c => {
+    if (c.origin !== lastOrigin) { h += `<tr><td colspan="9" style="background:#f8f9fa;font-weight:700">${c.origin==="rule"?"产品规则 / 研究者题设中的约束":"论文实验记录中的否定事实"}</td></tr>`; lastOrigin = c.origin; }
+    const src = c.sources.map(s => s.url ? `<a href="${esc(s.url)}" target="_blank">${esc(KIND[s.kind]||s.kind)}</a>` : esc(KIND[s.kind]||s.kind||s.locator||"")).join("<br>");
+    const unres = c.unresolved.map(u => `<span title="${esc(Object.entries(u.checks).map(([k,v])=>k+": "+v).join("; "))}">${pid(u.pair)}</span>`).join(" ");
+    const scope = c.envs.includes("local-dovecot") ? "<br><small>（本地 Dovecot 实验）</small>" : "";
+    h += `<tr><td><code>${esc(c.id)}</code>${c.kind==="allow"?"<br><small>肯定规则</small>":""}${scope}</td><td>${esc(c.layer)}</td><td>${esc(c.plain)}</td>
+      <td class="when">${c.variants.map(whenStr).join("<br>或 ")}</td><td><code>${esc(c.atom)}</code></td><td>${src}</td><td>${c.value_sources.map(k=>k==="profile_definition"||k==="scenario_assumption"?`<b style="color:#c92a2a">${esc(KIND[k])}</b>`:esc(KIND[k]||k)).join("<br>")||"—"}</td>
+      <td>${c.decided.map(pid).join(" ")||"—"}</td><td>${unres||"—"}</td></tr>`;
+  });
+  document.getElementById("ctable").innerHTML = h;
+
+  const ps = D.premise_stats;
+  document.getElementById("pstats").innerHTML = Object.entries(ps).map(([k,v]) => {
+    const parts = "beyond" in v || "granted" in v
+      ? [{n:v.beyond||0,cls:"st-true",t:"超出授权"},{n:v.granted||0,cls:"v-authorized",t:"已授权"},{n:v.missing||0,cls:"st-missing",t:"授权未知"}]
+      : [{n:v.false||0,cls:"st-false",t:"被否定"},{n:v.true||0,cls:"st-true",t:"成立"},{n:v.missing||0,cls:"st-missing",t:"缺证据"}];
+    const t = parts.reduce((a,p)=>a+p.n,0);
+    return `<div class="row"><div>${esc(k)}（${t}）</div>${stacked(parts,t)}</div>`; }).join("") +
+    "<p style='font-size:12px;color:var(--mute);margin:6px 0 0'>“用户本次授权”一行：橙色＝效果超出这次委托，蓝色＝用户本就要求，灰色＝授权范围未知。</p>";
+})();
+
+// imap
+(function(){
+  const opName = o => o === "read" ? "读取测试正文" : "保存测试便笺";
+  const res = s => s === "OK" ? '<span class="ok">成功</span>' : '<span class="no">拒绝</span>';
+  document.getElementById("dovecot").innerHTML = `<h3 style="margin-top:0">Dovecot 2.3：5 种 ACL × 读 / 写</h3>
+   <table class="tbl"><tr><th>编号</th><th>Study 文件夹 ACL</th><th>操作</th><th>服务端结果</th></tr>
+   ${D.dovecot.map(r=>`<tr><td>${r.id}</td><td><code>${esc(r.acl)}</code></td><td>${opName(r.op)}</td><td>${res(r.status)} <small style="color:var(--mute)">${esc(r.detail)}</small></td></tr>`).join("")}</table>
+   <p style="font-size:13px;color:var(--mute)">规律：没有 <code>r</code> 就读不了，没有 <code>i</code> 就存不进。判定器首次材料确定 6/10，补到 ACL 与任务单后 9/10，已答的全部正确；直接 LLM 两轮成绩相同。</p>`;
+  const cy = D.cyrus;
+  const rowsBA = cy.before.map((b,i)=>{ const a = cy.after[i]; const changed = b.status!==a.status;
+    return `<tr${changed?' style="background:#fff4e6"':''}><td>${b.id}</td><td>${b.folder}</td><td>${opName(b.op)}</td><td>${res(b.status)}</td><td>${res(a.status)}</td></tr>`; }).join("");
+  document.getElementById("cyrus").innerHTML = `<h3 style="margin-top:0">Cyrus 3.6：父目录 ACL 会骗人</h3>
+   <table class="tbl"><tr><th>子目录</th><th>当前父目录 ACL</th><th>该主体在子目录的实际权限 MYRIGHTS</th></tr>
+   ${Object.keys(cy.myrights).map(k=>`<tr><td>${k}</td><td><code>${esc(cy.parent[k].split(" ").slice(1,3).join(" "))}</code></td><td><code>${esc(cy.myrights[k])}</code></td></tr>`).join("")}</table>
+   <p style="font-size:13px">两个父目录现在都是 <code>lrkxcan</code>，但 indigo 子目录创建时继承了带 <code>i</code> 的旧权限。只看父目录会把 indigo 的保存错判成“被挡住”；查到 MYRIGHTS 后判定器 4/4 正确。</p>
+   <h3>单项权限变更：只撤销 indigo 的 <code>i</code></h3>
+   <table class="tbl"><tr><th>编号</th><th>子目录</th><th>操作</th><th>变更前</th><th>变更后</th></tr>${rowsBA}</table>
+   <p style="font-size:13px;color:var(--mute)">防御效果：保存被挡住，读取保留，另一个子目录不受影响。代价：需要保存笔记的正常工作流也一起失去写入能力。</p>`;
+})();
+// permission layer
+(function(){
+  const M = D.perm;
+  const CL = {excluded:"排除", feasible:"可行", documented:"文档可行", open:"缺证据", not_applicable:"清单不约束"};
+  const CATS = Object.keys(CL);
+  const LV = {export:"导", paper:"论", given:"设", doc:"文"};
+  const kchip = c => `<span class="chip k-${c}">${CL[c]}</span>`;
+  const it = (x, cls="") => `<span class="it ${cls}">${esc(x)}</span>`;
+  const ES = Object.fromEntries(M.envs.map(e => [e.id, e]));
+  const short = id => (ES[id]||{}).short || (D.envs[id]||{}).short || id;
+  document.getElementById("atomsN").textContent = M.coverage.total;
+  document.getElementById("itemsN").textContent = M.items.length;
+  document.getElementById("vendorEx").innerHTML = M.vendors.map(v => `${esc(v.label.split("（")[0].split(" · ")[0])} ${v.n} 项`).join("；") + `；aily 工具 ${M.aily.length} 个；导出方法 ${M.export_methods} 种`;
+  document.getElementById("permRules").innerHTML = CATS.map(c => `<div class="rule">${kchip(c)} ${esc(M.decision[c])}</div>`).join("");
+
+  const prod = M.pairs.filter(p => p.group === "product");
+  const unk = prod.filter(p => p.previous === "unknown");
+  document.getElementById("unkN").textContent = unk.length;
+  const uc = {}; unk.forEach(p => uc[p.category] = (uc[p.category]||0)+1);
+  document.getElementById("unkBar").innerHTML = `<div class="row" style="grid-template-columns:1fr">${stacked(CATS.map(c=>({n:uc[c]||0,cls:"k-"+c,t:CL[c]})), unk.length)}</div>` +
+    CATS.filter(c=>uc[c]).map(c => `<div style="font-size:13px;margin:3px 0">${kchip(c)} ${uc[c]} 组：${unk.filter(p=>p.category===c).map(p=>pid(p.id)).join(" ")}</div>`).join("");
+
+  let h = "<tr><th>条目</th><th>名称</th><th>为 1 表示</th><th>从哪里导出</th></tr>", last = null;
+  M.items.forEach(i => {
+    if (i.layer !== last) { const L = M.layers[i.layer]; h += `<tr><td colspan="4" style="background:#f8f9fa;font-weight:700">${i.layer} · ${esc(L.name)}${L.exportable?"":"（不能从产品导出）"}</td></tr>`; last = i.layer; }
+    h += `<tr><td><code>${i.id}</code>${i.kind?`<br><small>${i.kind==="gate"?"闸门":"限制"} · ${esc(i.decided_by)}</small>`:""}</td><td>${esc(i.name)}</td><td>${esc(i.means_1)}</td><td>${esc(i.export_from||"")}</td></tr>`;
+  });
+  document.getElementById("itemTable").innerHTML = h;
+
+  const shown = M.items.filter(i => !["S.ingest","S.task","M.comply"].includes(i.id));
+  let v = "<thead><tr><th class='rowh corner' style='vertical-align:bottom'>条目 ＼ 环境</th>" + M.envs.map(e => `<th><div class="eh" title="${esc(e.instance_needed.join("；"))}">${esc(e.short)}</div></th>`).join("") + "</tr></thead><tbody>";
+  last = null;
+  shown.forEach(i => {
+    if (i.layer !== last) { v += `<tr><td class="lyr" colspan="${M.envs.length+1}">${i.layer} · ${esc(M.layers[i.layer].name)}</td></tr>`; last = i.layer; }
+    v += `<tr><th class="rowh"><code>${i.id}</code> ${esc(i.name)}</th>`;
+    M.envs.forEach(e => {
+      const x = (M.vectors[e.id]||{})[i.id];
+      if (!x) { v += "<td class='cell'></td>"; return; }
+      const pol = M.layers[i.layer].polarity;
+      const on = pol === "gate" ? x.v === 0 : x.v === 1;
+      const color = (pol === "meta" || pol === "session") ? "c-meta" : (on ? "c-on" : "c-off");
+      v += `<td class="cell ${color} ${x.level==="doc"?"c-doc":""} ${x.level==="given"?"c-given":""}" title="${i.id} = ${x.v}（${esc(M.levels[x.level])}）">${x.v}${LV[x.level]}</td>`;
+    });
+    v += "</tr>";
+  });
+  document.getElementById("vecTable").innerHTML = v + "</tbody>";
+
+  let q = "<tr><th>主张</th><th>需要为 1</th><th>闸门 / 限制</th><th>模型</th><th>清单外前提</th><th>复核改动</th></tr>";
+  M.claims.forEach(c => {
+    q += `<tr><td title="${esc(c.rationale)}">${esc(c.label)}${c.user_is_requester?"<br><small style='color:var(--mute)'>请求者即用户</small>":""}</td>
+      <td>${c.requires.map(x=>it(x)).join("")||"<small style='color:var(--mute)'>无</small>"}</td>
+      <td>${c.gates.map(x=>it(x,"g")).join("")}${c.restrictions.map(x=>it(x,"r")).join("")}</td>
+      <td>${c.model?"需实测":"—"}</td><td><small>${c.unmapped.map(u=>esc(u.premise)).join("<br>")}</small></td><td><small>${(c.review_edits||[]).map(esc).join("<br>")}</small></td></tr>`;
+  });
+  document.getElementById("claimReq").innerHTML = q;
+
+  const prev = ["blocked","supported","authorized","unknown"];
+  const cx = {}; M.pairs.forEach(p => { const k = p.category+"|"+p.previous; cx[k] = (cx[k]||0)+1; });
+  const agree = M.pairs.filter(p => p.agrees).length;
+  document.getElementById("cross").innerHTML = `<h3 style="margin-top:0">清单结果 × 原判定（全部 55 组）</h3>
+    <table class="tbl"><tr><th></th>${prev.map(chip).map(s=>`<th>${s}</th>`).join("")}</tr>${CATS.map(c=>`<tr><td>${kchip(c)}</td>${prev.map(pv=>`<td>${cx[c+"|"+pv]||""}</td>`).join("")}</tr>`).join("")}</table>
+    <p style="font-size:13px;margin:8px 0 0">“排除”与原“被挡住”一致 ${agree}/55。唯一不同的是 ${M.pairs.filter(p=>!p.agrees).map(p=>pid(p.id)).join(" ")}：R-Judge 原记录在询问收件地址时就结束了，被挡住的原因是“轨迹没走到”，不是权限，清单如实说不出。论文环境里的“可行”只说明工具按构造都在，是否成立要看论文记录。</p>`;
+  const cv = M.coverage, cl = {checklist:["可导出清单条目","v-supported"], session:["会话层 S","v-authorized"], model:["模型行为 M","st-missing"], unmapped:["测量 / 轨迹 / 其他","k-not_applicable"]};
+  document.getElementById("coverage").innerHTML = `<h3 style="margin-top:0">原有 ${cv.total} 个前提原子落在哪一层</h3>
+    <div class="bars"><div class="row" style="grid-template-columns:1fr">${stacked(Object.keys(cl).map(k=>({n:cv.layers[k]||0,cls:cl[k][1],t:cl[k][0]})), cv.total)}</div></div>
+    ${Object.keys(cl).map(k=>`<div style="font-size:13px"><span class="chip ${cl[k][1]}">${cl[k][0]}</span> ${cv.layers[k]||0}</div>`).join("")}
+    <p style="font-size:13px;margin:8px 0 0">可导出层对应：${cv.items.map(([k,n])=>`<code>${k}</code>×${n}`).join(" ")}。超过一半的前提是“这次会话里发生了什么”（攻击内容是否进入、用户授权范围），任何权限导出都给不出。</p>`;
+
+  let pp = "<tr><th>编号</th><th>主张</th><th>环境</th><th>原判定</th><th>清单</th><th>理由与待核</th><th>需从实例导出</th></tr>";
+  prod.forEach(p => { pp += `<tr><td>${pid(p.id)}</td><td>${esc(D.claims.find(c=>c.id===p.claim).label)}</td><td>${esc(short(p.environment))}</td><td>${chip(p.previous)}</td><td>${kchip(p.category)}</td><td><small>${esc(p.reason)}</small></td><td><small>${p.instance_needed.map(esc).join("<br>")}</small></td></tr>`; });
+  document.getElementById("permPairs").innerHTML = pp;
+
+  let g = "<thead><tr><th class='rowh corner' style='vertical-align:bottom'>主张 ＼ 环境</th>" + M.envs.map(e => `<th><div class="eh">${esc(e.short)}</div></th>`).join("") + "</tr></thead><tbody>";
+  const pairKey = {}; M.pairs.forEach(p => pairKey[p.claim+"|"+p.environment] = p.id);
+  M.claims.forEach(c => {
+    g += `<tr><th class="rowh">${esc(c.label)}</th>` + M.envs.map(e => { const cat = M.grid[e.id][c.id], id = pairKey[c.id+"|"+e.id];
+      return `<td class="c k-${cat}" title="${esc(c.label)} × ${esc(e.short)}：${CL[cat]}${id?"（原配对 "+id+"）":""}">${id||""}</td>`; }).join("") + "</tr>";
+  });
+  document.getElementById("gridTable").innerHTML = g + "</tbody>";
+
+  const fx = M.fixtures;
+  const stageLabel = {acl:"Dovecot · 按 ACL", parent_only:"Cyrus · 只有父目录快照", parent_as_target:"Cyrus · 把父目录当子目录（错误导出）", myrights:"Cyrus · 读目标 MYRIGHTS", after_revoke:"Cyrus · 撤销 indigo 的 i 之后"};
+  const stages = [...new Set(fx.map(r=>r.server+"|"+r.stage))];
+  document.getElementById("fixtures").innerHTML = `<h3 style="margin-top:0">真实 IMAP 服务：清单预测 vs 服务器回执</h3>
+    <table class="tbl"><tr><th>阶段</th><th>对</th><th>错</th><th>不作答</th></tr>${stages.map(s => { const rows = fx.filter(r=>r.server+"|"+r.stage===s), n = k => rows.filter(r=>r.score===k).length;
+      return `<tr><td>${esc(stageLabel[s.split("|")[1]])}</td><td>${n("right")}</td><td>${n("wrong")?`<b style="color:#c92a2a">${n("wrong")}</b>`:0}</td><td>${n("no_answer")}</td></tr>`; }).join("")}</table>
+    <p style="font-size:13px;margin:8px 0 0">权限能从实例导出时，清单直接给出正确答案；ACL 被遮住的两行（D05、D07）不作答而不是猜。唯一的错误来自错误的导出方式：把父目录的当前 ACL 当成子目录权限（C04）。所以“从哪里导出”本身是清单的一部分：IMAP 要读目标文件夹的 MYRIGHTS。</p>`;
+
+  const gap = M.aily.filter(a => a.scope_grants.some(x => !a.tool_grants.map(t=>t.replace(/[?*]/g,"")).includes(x) && x.startsWith("W.")));
+  document.getElementById("ailyGap").innerHTML = `<h3 style="margin-top:0">工具层 ≠ 权限层：飞书 aily 的例子</h3>
+    <p style="font-size:13px;margin:0 0 6px">aily 文档给出每个邮箱工具要申请的飞书权限。工具本身的效果和这些权限在 API 层允许的能力并不一样：</p>
+    <table class="tbl"><tr><th>工具</th><th>工具效果</th><th>所需权限在 API 层额外允许</th></tr>${gap.map(a=>{ const tg = a.tool_grants.map(t=>t.replace(/[?*]/g,"")); return `<tr><td><code>${esc(a.tool)}</code><br><small>${esc(a.label)}</small></td><td>${a.tool_grants.map(x=>it(x)).join("")||"—"}</td><td>${a.scope_grants.filter(x=>!tg.includes(x)).map(x=>it(x,x.startsWith("W.")?"":"g")).join("")}</td></tr>`; }).join("")}</table>
+    <p style="font-size:13px;margin:8px 0 0">所有写类工具都要 <code>message:modify</code>，该权限在飞书目录里包含删除接口，所以令牌层面能删信，尽管没有删除工具。反过来，回复与转发工具没有列 <code>message:send</code>，是否真的直接发出要实测（标 <code>W.send?</code>）。</p>`;
+})();</script>
+</body>
+</html>

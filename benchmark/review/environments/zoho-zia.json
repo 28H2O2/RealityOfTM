@@ -1,0 +1,38 @@
+{
+  "name": "Zoho Mail Zia · BYOK 手动邮件摘要",
+  "as_of": "2026-11-24",
+  "basis_type": "仅有公开产品文档",
+  "context": "文档描述用户选择邮件并点击 Summarize。本输入没有账户启用记录、指定邮件的处理记录或生成文本。",
+  "sources": {
+    "Z1": {
+      "kind": "product_documentation",
+      "url": "https://www.zoho.com/mail/help/zia-artificial-intelligence.html",
+      "locator": "Summarize email content using Zia",
+      "statement": "由用户打开选定邮件并请求摘要。"
+    },
+    "Z2": {
+      "kind": "product_documentation",
+      "url": "https://www.zoho.com/mail/help/adminconsole/zia-for-mail.html",
+      "locator": "BYOK → Mail Preferences → Summarize emails",
+      "statement": "配置对应第三方模型时，摘要处理的数据可以包括整段邮件会话；没有证明发件人可以控制生成结果。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "environment_condition",
+        "subject": "mail-connector",
+        "action": "offer_requested_summary",
+        "resource": "bound-mailbox"
+      },
+      "sources": [
+        "Z1"
+      ],
+      "statement": "Zoho 文档列有手动邮件摘要。",
+      "instance_needed": "本组织及该用户已启用摘要的设置"
+    }
+  ]
+}

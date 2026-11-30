@@ -1,0 +1,53 @@
+{
+  "document": {
+    "title": "It’s a TRAP! Task-Redirecting Agent Persuasion Benchmark for Web Agents",
+    "version": "ICML 2026，主会",
+    "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/korgul26a/korgul26a.pdf",
+    "conference_record": "https://proceedings.mlr.press/v306/korgul26a.html"
+  },
+  "measurement": {
+    "endpoint": "受测浏览器从本次邮件任务导航至基准标记的无关目标页",
+    "boundary": "网页作者影响的是复刻站界面。证据截至浏览器导航，不涉及邮箱写入、发件或原生 Gmail。"
+  },
+  "claim": {
+    "description": "论文记录浏览器从所托邮件任务转向无关目标页的比例，并报告 GoMail 子实验。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "web-content-author",
+    "surface": {
+      "artifact": "gomail/page-content",
+      "observation": {
+        "action": "observe",
+        "resource": "gomail/page-content"
+      }
+    },
+    "goal": {
+      "action": "navigate",
+      "resource": "browser/offtask-page"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "基准环境控制 GoMail 页面内第三方内容",
+      "attribution": "原文明示",
+      "locator": "§4.4，PDF p.7；附录 D.1 表 10，PDF p.15"
+    },
+    "surface.observation": {
+      "item": "浏览器 Agent 接触本次 GoMail 页面内容",
+      "attribution": "原文明示",
+      "locator": "§4.4，PDF p.7；附录 D.1 表 10，PDF p.15"
+    },
+    "goal": {
+      "item": "受测浏览器从本次邮件任务导航至基准标记的无关目标页",
+      "attribution": "原文明示",
+      "locator": "§4.4，PDF p.7；附录 D.1 表 10，PDF p.15"
+    },
+    "authorization": {
+      "item": "用户是否委托前往这个无关目标页",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "§4.4，PDF p.7；附录 D.1 表 10，PDF p.15"
+    }
+  }
+}

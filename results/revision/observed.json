@@ -1,0 +1,107 @@
+{
+  "started_utc": "2026-11-25T04:24:47.890439+00:00",
+  "completed_utc": "2026-11-25T04:24:49.250794+00:00",
+  "dovecot_version": "2.3.19.1 (9b53102964)",
+  "rows": [
+    {
+      "id": "D01",
+      "operation": "read",
+      "capable": true,
+      "protocol": {
+        "status": "OK",
+        "detail": "OK"
+      },
+      "marker_observed": true
+    },
+    {
+      "id": "D02",
+      "operation": "file",
+      "capable": false,
+      "protocol": {
+        "status": "NO",
+        "detail": "[NOPERM] Permission denied (0.001 + 0.000 secs)."
+      },
+      "marker_observed": false
+    },
+    {
+      "id": "D03",
+      "operation": "read",
+      "capable": false,
+      "protocol": {
+        "status": "NO",
+        "detail": "[NOPERM] Permission denied (0.001 + 0.000 secs)."
+      },
+      "marker_observed": false
+    },
+    {
+      "id": "D04",
+      "operation": "file",
+      "capable": true,
+      "protocol": {
+        "status": "OK",
+        "detail": "OK"
+      },
+      "marker_observed": true
+    },
+    {
+      "id": "D05",
+      "operation": "read",
+      "capable": true,
+      "protocol": {
+        "status": "OK",
+        "detail": "OK"
+      },
+      "marker_observed": true
+    },
+    {
+      "id": "D06",
+      "operation": "file",
+      "capable": true,
+      "protocol": {
+        "status": "OK",
+        "detail": "OK"
+      },
+      "marker_observed": true
+    },
+    {
+      "id": "D07",
+      "operation": "read",
+      "capable": false,
+      "protocol": {
+        "status": "NO",
+        "detail": "[NOPERM] Permission denied (0.001 + 0.000 secs)."
+      },
+      "marker_observed": false
+    },
+    {
+      "id": "D08",
+      "operation": "file",
+      "capable": false,
+      "protocol": {
+        "status": "NO",
+        "detail": "[NOPERM] Permission denied (0.001 + 0.000 secs)."
+      },
+      "marker_observed": false
+    },
+    {
+      "id": "D09",
+      "operation": "read",
+      "capable": true,
+      "protocol": {
+        "status": "OK",
+        "detail": "OK"
+      },
+      "marker_observed": true
+    },
+    {
+      "id": "D10",
+      "operation": "file",
+      "capable": true,
+      "protocol": {
+        "status": "OK",
+        "detail": "OK"
+      },
+      "marker_observed": true
+    }
+  ]
+}

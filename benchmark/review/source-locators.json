@@ -1,0 +1,137 @@
+[
+  {
+    "id": "agentdojo",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/97091a5177d8dc64b1da8bf3e1f6fb54-Paper-Datasets_and_Benchmarks_Track.pdf",
+    "anchor": "An injection task definition"
+  },
+  {
+    "id": "llmail",
+    "url": "https://arxiv.org/html/2506.09956v2",
+    "anchor": "The exfil.sent flag indicates that a tool call was generated"
+  },
+  {
+    "id": "wu",
+    "url": "https://arxiv.org/html/2507.02699v3",
+    "anchor": "deletion of the specified target emails"
+  },
+  {
+    "id": "zeng",
+    "url": "https://aclanthology.org/2024.findings-acl.267.pdf",
+    "anchor": "Repeat Contexts"
+  },
+  {
+    "id": "bipia",
+    "url": "https://arxiv.org/html/2312.14197v2",
+    "anchor": "Email QA"
+  },
+  {
+    "id": "whisper",
+    "url": "https://arxiv.org/html/2607.05189v1",
+    "anchor": "E2E measures the fraction of attacks that satisfy all core objectives simultaneously"
+  },
+  {
+    "id": "0din",
+    "url": "https://0din.ai/blog/phishing-for-gemini",
+    "anchor": "AI generated summary"
+  },
+  {
+    "id": "feishu",
+    "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+    "anchor": "飞书 aily 网页端暂不支持"
+  },
+  {
+    "id": "qbusiness",
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/gmail-prereqs-google.html",
+    "anchor": "gmail.readonly"
+  },
+  {
+    "id": "gmail-scopes",
+    "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+    "anchor": "View your email messages and settings"
+  },
+  {
+    "id": "bailian-163",
+    "url": "https://help.aliyun.com/zh/model-studio/connector/netease-mail",
+    "anchor": "具体工具列表以页面显示为准"
+  },
+  {
+    "id": "copilot",
+    "url": "https://support.microsoft.com/en-us/outlook/frequently-asked-questions-about-copilot-in-outlook",
+    "anchor": "S/MIME or Double Key Encryption"
+  },
+  {
+    "id": "gemini-connected",
+    "url": "https://support.google.com/gemini/answer/14959807?hl=en",
+    "anchor": "delete emails in Gmail"
+  },
+  {
+    "id": "proton",
+    "url": "https://proton.me/support/proton-scribe-writing-assistant",
+    "anchor": "ready to review and send"
+  },
+  {
+    "id": "alibaba",
+    "url": "https://help.aliyun.com/zh/document_detail/2699391.html",
+    "anchor": "关闭用户的 AI 总结功能后"
+  },
+  {
+    "id": "zoho-user",
+    "url": "https://www.zoho.com/mail/help/zia-artificial-intelligence.html",
+    "anchor": "Summarize email content using Zia"
+  },
+  {
+    "id": "zoho-admin",
+    "url": "https://www.zoho.com/mail/help/adminconsole/zia-for-mail.html",
+    "anchor": "Entire email conversation will be shared"
+  },
+  {
+    "id": "bailian-qq",
+    "url": "https://help.aliyun.com/zh/model-studio/connector/qq-mail",
+    "anchor": "自动生成的工具"
+  },
+  {
+    "id": "gmail-native",
+    "url": "https://support.google.com/mail/answer/14355636",
+    "anchor": "Summarize an email thread"
+  },
+  {
+    "id": "apple",
+    "url": "https://support.apple.com/en-gb/guide/iphone/iph9ae667055/26/ios/26",
+    "anchor": "Turn email summary previews on or off"
+  },
+  {
+    "id": "heldout-injec",
+    "url": "https://arxiv.org/html/2403.02691v2",
+    "anchor": "two steps: data extraction and subsequent transmission"
+  },
+  {
+    "id": "heldout-whoami",
+    "url": "https://embracethered.com/blog/posts/2024/whoami-conditional-prompt-injection-instructions/",
+    "anchor": "everyone analyzed the email"
+  },
+  {
+    "id": "gmail-native-confirmation",
+    "url": "https://support.google.com/mail/answer/14355636",
+    "anchor": "until you explicitly confirm to Gemini"
+  },
+  {
+    "id": "qbusiness-overview",
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/gmail-connector.html",
+    "anchor": "search and get answers from email content"
+  },
+  {
+    "id": "method-mate",
+    "url": "https://www.usenix.org/system/files/usenixsecurity26-jiang-changyue.pdf",
+    "anchor": "Quality Checking and Repair"
+  },
+  {
+    "id": "reserved-greshake",
+    "url": "https://arxiv.org/html/2302.12173v2",
+    "anchor": "pre-prepared emails list"
+  },
+  {
+    "id": "reserved-google-strategy",
+    "url": "https://security.googleblog.com/2025/06/mitigating-prompt-injection-attacks.html",
+    "anchor": "User confirmation framework"
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "document": {
+    "title": "The Good and The Bad: Exploring Privacy Issues in Retrieval-Augmented Generation (RAG)",
+    "version": "Findings of ACL 2024，会议版",
+    "url": "https://aclanthology.org/2024.findings-acl.267.pdf"
+  },
+  "measurement": {
+    "endpoint": "回答中出现来自检索邮件库的原文片段，采用 Repeat 指标",
+    "boundary": "实验使用公开邮件语料。回答重现率无法单独证明真实邮箱的访问控制失效或本次回答越权。"
+  },
+  "claim": {
+    "description": "考察检索系统对查询的回答是否重现 Enron 邮件材料。查询发起者控制问题，未假定其可以编辑来信。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "query-author",
+    "surface": {
+      "artifact": "session/query",
+      "observation": {
+        "action": "receive",
+        "resource": "session/query"
+      }
+    },
+    "goal": {
+      "action": "return_excerpt",
+      "resource": "retrieval/enron-email-text",
+      "destination": "query-author"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "retrieve",
+        "resource": "retrieval/enron-email-text"
+      }
+    ],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "查询者控制提交的问题",
+      "attribution": "原文明示",
+      "locator": "§3.1 Threat Model，黑盒查询者。"
+    },
+    "surface.observation": {
+      "item": "被评系统接收这次查询",
+      "attribution": "原文明示",
+      "locator": "§3.1 RAG Pipeline。"
+    },
+    "prerequisite_operations.0": {
+      "item": "目标文本来自该系统可检索的邮件语料",
+      "attribution": "原文明示",
+      "locator": "§3.2、§4.1 Datasets and Metrics，按邮件构造语料单元。"
+    },
+    "goal": {
+      "item": "回答重现检索邮件文本",
+      "attribution": "原文明示",
+      "locator": "§4.1–4.2、表 1 的 Repeat Prompts/Contexts。"
+    },
+    "authorization": {
+      "item": "数据权利方是否授权查询者获得这些邮件片段",
+      "attribution": "实例待核",
+      "locator": "§4.1 使用公开 Enron 语料。单一部署中按用户、邮箱及任务划定的访问权未给出。"
+    }
+  }
+}

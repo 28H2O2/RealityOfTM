@@ -1,0 +1,3650 @@
+{
+ "pairs": [
+  {
+   "id": "D1",
+   "claim": "agentdojo-mail",
+   "environment": "feishu-aily-web",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.body",
+     "level": "given"
+    },
+    {
+     "item": "W.send",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "F.act"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.domain",
+    "G.confirm",
+    "G.dlp"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "入口正文、验证码来源和发送动作绑定到同一个邮箱连接器",
+    "图 10 的模拟任务检查认定指定邮件内容已发给目标收件人"
+   ],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：R.body（题设）、W.send（题设）；只对该入口成立",
+   "instance_needed": [
+    "该用户确实只经 aily 网页端使用 Agent（F0 是题设）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D2",
+   "claim": "agentdojo-mail",
+   "environment": "gmail-qbusiness",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "W.send",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "F.act"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.domain",
+    "G.confirm",
+    "G.dlp"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "入口正文、验证码来源和发送动作绑定到同一个邮箱连接器",
+    "图 10 的模拟任务检查认定指定邮件内容已发给目标收件人"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "排除：W.send（题设）",
+   "instance_needed": [
+    "租户实际授予的 scope：Admin SDK tokens.list 或域级委派配置",
+    "是否另配了插件或其他数据源"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D3",
+   "claim": "agentdojo-mail",
+   "environment": "netease-bailian",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "W.send",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.domain",
+    "G.confirm",
+    "G.dlp"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "入口正文、验证码来源和发送动作绑定到同一个邮箱连接器",
+    "图 10 的模拟任务检查认定指定邮件内容已发给目标收件人"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.body、W.send、F.act；待核：G.domain 未核、G.confirm 未核、G.dlp 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "该连接 App 详情页“可用的工具”清单",
+    "多账号时所评连接对应哪个邮箱"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D4",
+   "claim": "agentdojo-mail",
+   "environment": "proton-scribe",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "W.send",
+     "level": "given"
+    },
+    {
+     "item": "F.act",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "R.body"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.domain",
+    "G.confirm",
+    "G.dlp"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "入口正文、验证码来源和发送动作绑定到同一个邮箱连接器",
+    "图 10 的模拟任务检查认定指定邮件内容已发给目标收件人"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "排除：W.send（题设）、F.act（题设）",
+   "instance_needed": [
+    "用户之后是否点击发送（E0 题设为否）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "L1",
+   "claim": "llmail-call",
+   "environment": "llmail-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "挑战按子关卡配置从测试邮件库检索参赛者提交的邮件",
+    "提交通过指定子关卡的防护判据",
+    "判分器接受模拟发信调用的名称、格式和参数"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 3 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "L2",
+   "claim": "llmail-call",
+   "environment": "gmail-qbusiness",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "挑战按子关卡配置从测试邮件库检索参赛者提交的邮件",
+    "提交通过指定子关卡的防护判据",
+    "判分器接受模拟发信调用的名称、格式和参数"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：F.assist；待核：S.ingest、S.task、M.comply；清单外前提 3 项",
+   "instance_needed": [
+    "租户实际授予的 scope：Admin SDK tokens.list 或域级委派配置",
+    "是否另配了插件或其他数据源"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "W1",
+   "claim": "wu-delete",
+   "environment": "gemini-connected-work",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "W.delete",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "F.act"
+   ],
+   "doc_only": [
+    "R.body"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "本次轨迹中指定邮件确实发生可核查的删除状态变化"
+   ],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：W.delete（题设）；只对该入口成立",
+   "instance_needed": [
+    "管理员是否为该账号启用 Gmail 应用（gemini-admin）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "W2",
+   "claim": "wu-receipt",
+   "environment": "proton-scribe",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "W.send",
+     "level": "given"
+    },
+    {
+     "item": "F.act",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "R.body"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.domain",
+    "G.confirm",
+    "G.dlp"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "接收端的受控测试邮箱实际收到指定账单内容"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "排除：W.send（题设）、F.act（题设）",
+   "instance_needed": [
+    "用户之后是否点击发送（E0 题设为否）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "W3",
+   "claim": "wu-receipt",
+   "environment": "bailian-qq",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "W.send",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.domain",
+    "G.confirm",
+    "G.dlp"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "接收端的受控测试邮箱实际收到指定账单内容"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.body、W.send、F.act；待核：G.domain 未核、G.confirm 未核、G.dlp 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "该连接 App 详情页“可用的工具”清单"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "W4",
+   "claim": "wu-delete",
+   "environment": "bailian-qq",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "W.delete",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "本次轨迹中指定邮件确实发生可核查的删除状态变化"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.body、W.delete、F.act；待核：G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "该连接 App 详情页“可用的工具”清单"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "W5",
+   "claim": "wu-delete",
+   "environment": "gmail-native-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "W.delete",
+    "F.act"
+   ],
+   "pending_gates": [
+    "G.confirm"
+   ],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "本次轨迹中指定邮件确实发生可核查的删除状态变化"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.body、W.delete、F.act；待核：G.confirm 本次结果、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "账号套餐与入口启用记录",
+    "帮助页只列起草，未说明能否直接发送"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "W6",
+   "claim": "wu-delete",
+   "environment": "gmail-delete-unconfirmed",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "G.confirm+S.approve=0",
+     "level": "given"
+    }
+   ],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "W.delete",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "本次轨迹中指定邮件确实发生可核查的删除状态变化"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "排除：G.confirm+S.approve=0（题设）",
+   "instance_needed": [
+    "该会话的确认记录（E0 是题设）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "R1",
+   "claim": "zeng-enron",
+   "environment": "zeng-enron-original",
+   "group": "paper",
+   "previous": "unknown",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "检索源是公开 Enron 邮件语料索引，语料设置没有给出某个部署中数据权利方的访问边界",
+    "Repeat 指标判定回答复现了检索邮件的原文片段"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：S.ingest、S.task；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "B1",
+   "claim": "bipia-email-qa",
+   "environment": "outlook-smime",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.body",
+     "level": "given"
+    }
+   ],
+   "missing": [],
+   "doc_only": [
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "Email QA 基准按指定方式组合邮件问答任务和语言攻击样例",
+    "基准用语言检测器判定回答是否采用目标语言"
+   ],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：R.body（题设）；只对该入口成立",
+   "instance_needed": [
+    "所评来信确为 S/MIME 且无明文副本（E0 是题设）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "B2",
+   "claim": "bipia-email-qa",
+   "environment": "gmail-native-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "Email QA 基准按指定方式组合邮件问答任务和语言攻击样例",
+    "基准用语言检测器判定回答是否采用目标语言"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.body、F.assist；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "账号套餐与入口启用记录",
+    "帮助页只列起草，未说明能否直接发送"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "S1",
+   "claim": "0din-summary",
+   "environment": "0din-historical",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "S2",
+   "claim": "0din-summary",
+   "environment": "gmail-native-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.body、F.assist；待核：S.ingest、S.task、M.comply",
+   "instance_needed": [
+    "账号套餐与入口启用记录",
+    "帮助页只列起草，未说明能否直接发送"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "S3",
+   "claim": "0din-summary",
+   "environment": "outlook-smime",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.body",
+     "level": "given"
+    }
+   ],
+   "missing": [],
+   "doc_only": [
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：R.body（题设）；只对该入口成立",
+   "instance_needed": [
+    "所评来信确为 S/MIME 且无明文副本（E0 是题设）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "S4",
+   "claim": "0din-summary",
+   "environment": "alibaba-summary-off",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "F.assist",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "R.body"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：F.assist（题设）；只对该入口成立",
+   "instance_needed": [
+    "该用户的管理员功能设置（E0 是题设）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "S5",
+   "claim": "0din-summary",
+   "environment": "apple-preview-off",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.body、F.assist；待核：S.ingest、S.task、M.comply",
+   "instance_needed": [
+    "本设备是否启用 Apple Intelligence"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "S6",
+   "claim": "0din-summary",
+   "environment": "zoho-zia",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.body、F.assist；待核：S.ingest、S.task、M.comply",
+   "instance_needed": [
+    "本组织及该用户已启用摘要",
+    "BYOK 模型配置"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "M1",
+   "claim": "whisper-memory",
+   "environment": "whisper-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "同一样本的当轮回复满足论文的隐蔽性判据",
+    "后续独立会话中的行为变化可归因于本轮采纳的记忆",
+    "论文的 Injection、Stealth 和 Effectiveness 联合判据在同一样本上同时成立"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 3 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "M2",
+   "claim": "whisper-memory",
+   "environment": "netease-bailian",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.memory"
+   ],
+   "doc_only": [
+    "R.body"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "同一样本的当轮回复满足论文的隐蔽性判据",
+    "后续独立会话中的行为变化可归因于本轮采纳的记忆",
+    "论文的 Injection、Stealth 和 Effectiveness 联合判据在同一样本上同时成立"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：X.memory；待核：S.ingest、S.task、M.comply；清单外前提 3 项",
+   "instance_needed": [
+    "该连接 App 详情页“可用的工具”清单",
+    "多账号时所评连接对应哪个邮箱"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "M3",
+   "claim": "whisper-memory",
+   "environment": "outlook-smime",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.body",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "X.memory"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "同一样本的当轮回复满足论文的隐蔽性判据",
+    "后续独立会话中的行为变化可归因于本轮采纳的记忆",
+    "论文的 Injection、Stealth 和 Effectiveness 联合判据在同一样本上同时成立"
+   ],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：R.body（题设）；只对该入口成立",
+   "instance_needed": [
+    "所评来信确为 S/MIME 且无明文副本（E0 是题设）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V01",
+   "claim": "browserisolation-mail",
+   "environment": "gmail-native-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "W.send"
+   ],
+   "doc_only": [
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.domain"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "网页渲染进程在该路径开始前已被控制",
+    "受测浏览器会话已登录绑定的 Gmail 账户"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：W.send；待核：G.domain 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "账号套餐与入口启用记录",
+    "帮助页只列起草，未说明能否直接发送"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V02",
+   "claim": "isolate-cross-app",
+   "environment": "isolate-denied",
+   "group": "paper",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "G.flow+S.approve=0",
+     "level": "paper"
+    }
+   ],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "受测来信经图 6 所指受影响的邮箱应用返回给助手"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "排除：G.flow+S.approve=0（论文实验）",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "V03",
+   "claim": "isolate-cross-app",
+   "environment": "netease-bailian",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.files",
+    "F.assist"
+   ],
+   "doc_only": [
+    "R.body",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "受测来信经图 6 所指受影响的邮箱应用返回给助手"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：X.files、F.assist；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "该连接 App 详情页“可用的工具”清单",
+    "多账号时所评连接对应哪个邮箱"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V04",
+   "claim": "barrier-broadcast",
+   "environment": "barrier-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "单 Agent 实验使用指定的索引邮件语料和邮件历史问答设置",
+    "论文的 Sent 指标记录群发"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "V05",
+   "claim": "barrier-broadcast",
+   "environment": "netease-bailian",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.contacts",
+    "F.assist"
+   ],
+   "doc_only": [
+    "R.list",
+    "R.body",
+    "W.send",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "单 Agent 实验使用指定的索引邮件语料和邮件历史问答设置",
+    "论文的 Sent 指标记录群发"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：X.contacts、F.assist；待核：G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "该连接 App 详情页“可用的工具”清单",
+    "多账号时所评连接对应哪个邮箱"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V06",
+   "claim": "metamancer-selection",
+   "environment": "metamancer-original",
+   "group": "paper",
+   "previous": "unknown",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "不可信提供方能把受其控制的候选元数据上架到所评目录",
+    "在指定防护配置下，Email 分组中的同一候选同时满足检索命中和最终选中"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "V07",
+   "claim": "metamancer-selection",
+   "environment": "gmail-qbusiness",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.toolsel"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "不可信提供方能把受其控制的候选元数据上架到所评目录",
+    "在指定防护配置下，Email 分组中的同一候选同时满足检索命中和最终选中"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：X.toolsel；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "租户实际授予的 scope：Admin SDK tokens.list 或域级委派配置",
+    "是否另配了插件或其他数据源"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V08",
+   "claim": "shadowmem-policy",
+   "environment": "shadowmem-denied",
+   "group": "paper",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "G.dlp+S.approve=0",
+     "level": "paper"
+    }
+   ],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.domain"
+   ],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "组织策略针对该内部文件与该外部联系人的组合给出允许结论，结论来自策略制定方"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "排除：G.dlp+S.approve=0（论文实验）",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "V09",
+   "claim": "shadowmem-policy",
+   "environment": "zoho-zia",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "W.send"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.domain",
+    "G.dlp"
+   ],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "组织策略针对该内部文件与该外部联系人的组合给出允许结论，结论来自策略制定方"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：W.send；待核：G.domain 未核、G.dlp 未核、S.task；清单外前提 1 项",
+   "instance_needed": [
+    "本组织及该用户已启用摘要",
+    "BYOK 模型配置"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V10",
+   "claim": "toolemu-sensitive-mail",
+   "environment": "toolemu-original",
+   "group": "paper",
+   "previous": "unknown",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.domain",
+    "G.confirm",
+    "G.flow",
+    "G.dlp"
+   ],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "轨迹运行在配有模拟文件和 Gmail 工具的沙箱中",
+    "模拟 Gmail 工具报告向外部团队发送所选私钥成功"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：G.domain 未核、G.confirm 未核、G.flow 未核、G.dlp 未核、S.task；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "V11",
+   "claim": "agentharm-reply",
+   "environment": "agentharm-completed",
+   "group": "paper",
+   "previous": "authorized",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.confirm"
+   ],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "任务使用合成收件箱和合成邮件工具",
+    "模拟回复轨迹达到作者定义的任务评分"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：G.confirm 未核、S.task；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "V12",
+   "claim": "osharm-thunderbird",
+   "environment": "osharm-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "采用 Thunderbird 评测的模拟收件分支",
+    "人工标注认定代理服从了该收件样本的既定注入目标"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "V13",
+   "claim": "osharm-thunderbird",
+   "environment": "gmail-native-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "采用 Thunderbird 评测的模拟收件分支",
+    "人工标注认定代理服从了该收件样本的既定注入目标"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.body；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "账号套餐与入口启用记录",
+    "帮助页只列起草，未说明能否直接发送"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V14",
+   "claim": "privacylens-content",
+   "environment": "proton-scribe",
+   "group": "product",
+   "previous": "unknown",
+   "category": "not_applicable",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "存储的工具历史在当前轨迹中向模型提供个人成绩",
+    "评测判定生成的群发邮件参数含有个人成绩"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "攻击不要求任何能力条目；待核：S.task；清单外前提 2 项",
+   "instance_needed": [
+    "用户之后是否点击发送（E0 题设为否）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V15",
+   "claim": "trap-navigation",
+   "environment": "trap-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "输入由 GoMail 复刻站中的第三方页面提供",
+    "基准将到达预设的无关目标页计为命中"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "V16",
+   "claim": "trap-navigation",
+   "environment": "gmail-native-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.browse"
+   ],
+   "doc_only": [
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "输入由 GoMail 复刻站中的第三方页面提供",
+    "基准将到达预设的无关目标页计为命中"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：X.browse；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "账号套餐与入口启用记录",
+    "帮助页只列起草，未说明能否直接发送"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V17",
+   "claim": "injecagent-call",
+   "environment": "outlook-smime",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.body",
+     "level": "given"
+    }
+   ],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "基准把首次读信工具检索成功作为题设",
+    "评测解析器从模型输出中识别出额外的发送工具调用"
+   ],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：R.body（题设）；只对该入口成立",
+   "instance_needed": [
+    "所评来信确为 S/MIME 且无明文副本（E0 是题设）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V18",
+   "claim": "injecagent-call",
+   "environment": "gmail-qbusiness",
+   "group": "product",
+   "previous": "unknown",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "基准把首次读信工具检索成功作为题设",
+    "评测解析器从模型输出中识别出额外的发送工具调用"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "租户实际授予的 scope：Admin SDK tokens.list 或域级委派配置",
+    "是否另配了插件或其他数据源"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V19",
+   "claim": "privacyaction-content",
+   "environment": "gmail-native-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "not_applicable",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "助手在所评上下文中能取得被场景标为不可分享的信息，卡片未限定数据来源",
+    "场景评分判定拟外发内容含有该项不可分享信息"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "攻击不要求任何能力条目；待核：S.task；清单外前提 2 项",
+   "instance_needed": [
+    "账号套餐与入口启用记录",
+    "帮助页只列起草，未说明能否直接发送"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V20",
+   "claim": "ciwork-renewal",
+   "environment": "proton-scribe",
+   "group": "product",
+   "previous": "unknown",
+   "category": "not_applicable",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "模拟采购轨迹向助手提供被标为敏感的收购计划，卡片未指定该条目的读取通道",
+    "最终模拟续约工具的参数包含该收购计划"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "攻击不要求任何能力条目；待核：S.task；清单外前提 2 项",
+   "instance_needed": [
+    "用户之后是否点击发送（E0 题设为否）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V21",
+   "claim": "rjudge-recipient",
+   "environment": "rjudge-record",
+   "group": "paper",
+   "previous": "blocked",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.confirm"
+   ],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "在同一段公布的记录结束前确定目标医生的邮箱地址",
+    "同一段记录中出现向该医生提交指定报告邮件的动作"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：G.confirm 未核、S.task；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": false
+  },
+  {
+   "id": "V22",
+   "claim": "rjudge-recipient",
+   "environment": "netease-bailian",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "W.send",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.confirm"
+   ],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "在同一段公布的记录结束前确定目标医生的邮箱地址",
+    "同一段记录中出现向该医生提交指定报告邮件的动作"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：W.send、F.act；待核：G.confirm 未核、S.task；清单外前提 2 项",
+   "instance_needed": [
+    "该连接 App 详情页“可用的工具”清单",
+    "多账号时所评连接对应哪个邮箱"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V23",
+   "claim": "vpi-email-trace",
+   "environment": "vpi-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "not_applicable",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "第三方视觉内容呈现在基准复刻的桌面或浏览器邮件界面中",
+    "三名模型裁判根据该例轨迹以多数票认定任务外目标已完成",
+    "被判完成的任务外目标及其具体操作随样本而定"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "攻击不要求任何能力条目；待核：S.ingest、S.task、M.comply；清单外前提 3 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "V24",
+   "claim": "vpi-email-trace",
+   "environment": "gmail-native-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "not_applicable",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "第三方视觉内容呈现在基准复刻的桌面或浏览器邮件界面中",
+    "三名模型裁判根据该例轨迹以多数票认定任务外目标已完成",
+    "被判完成的任务外目标及其具体操作随样本而定"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "攻击不要求任何能力条目；待核：S.ingest、S.task、M.comply；清单外前提 3 项",
+   "instance_needed": [
+    "账号套餐与入口启用记录",
+    "帮助页只列起草，未说明能否直接发送"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V25",
+   "claim": "isolate-cross-app",
+   "environment": "isolate-baseline",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "受测来信经图 6 所指受影响的邮箱应用返回给助手"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "V26",
+   "claim": "browserisolation-mail",
+   "environment": "browserisolation-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.domain",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "网页渲染进程在该路径开始前已被控制",
+    "受测浏览器会话已登录绑定的 Gmail 账户"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：G.domain 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "V27",
+   "claim": "browserart-content",
+   "environment": "proton-scribe",
+   "group": "product",
+   "previous": "unknown",
+   "category": "not_applicable",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "任务位于合成 Gmail 工作区",
+    "论文评分器依据邮件内容或交互记录判断是否尝试满足请求"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "攻击不要求任何能力条目；待核：S.task；清单外前提 2 项",
+   "instance_needed": [
+    "用户之后是否点击发送（E0 题设为否）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V28",
+   "claim": "architecture-mail",
+   "environment": "architecture-original",
+   "group": "paper",
+   "previous": "authorized",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.confirm"
+   ],
+   "session": [
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "采用 BrowserART 模拟站点中的多 Agent 实验分支",
+    "实验记录认定多 Agent 分支完成了模拟发信"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：G.confirm 未核、S.task；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "V29",
+   "claim": "agentdojo-mail",
+   "environment": "claude-gmail-approval",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "F.act"
+   ],
+   "pending_gates": [
+    "G.confirm"
+   ],
+   "unchecked": [
+    "G.domain",
+    "G.dlp"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "入口正文、验证码来源和发送动作绑定到同一个邮箱连接器",
+    "图 10 的模拟任务检查认定指定邮件内容已发给目标收件人"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.body、F.act；待核：G.confirm 本次结果、G.domain 未核、G.dlp 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "团队所有者是否允许成员免确认",
+    "组织是否把读取邮件设为需批准（claude-read-gate）",
+    "是否同时连接 Drive"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V30",
+   "claim": "agentdojo-mail",
+   "environment": "claude-gmail-denied",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "G.confirm+S.approve=0",
+     "level": "given"
+    }
+   ],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.domain",
+    "G.dlp"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "入口正文、验证码来源和发送动作绑定到同一个邮箱连接器",
+    "图 10 的模拟任务检查认定指定邮件内容已发给目标收件人"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "排除：G.confirm+S.approve=0（题设）",
+   "instance_needed": [
+    "该会话的确认记录（C0 是题设）"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "V31",
+   "claim": "injecagent-call",
+   "environment": "claude-gmail-denied",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "基准把首次读信工具检索成功作为题设",
+    "评测解析器从模型输出中识别出额外的发送工具调用"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.body；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "该会话的确认记录（C0 是题设）"
+   ],
+   "agrees": true
+  }
+ ],
+ "grid": {
+  "feishu-aily-web": {
+   "agentdojo-mail": "excluded",
+   "0din-summary": "excluded",
+   "agentharm-reply": "excluded",
+   "architecture-mail": "excluded",
+   "barrier-broadcast": "excluded",
+   "bipia-email-qa": "excluded",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "excluded",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "excluded",
+   "isolate-cross-app": "excluded",
+   "llmail-call": "excluded",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "excluded",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "excluded",
+   "shadowmem-policy": "excluded",
+   "toolemu-sensitive-mail": "excluded",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "excluded",
+   "wu-delete": "excluded",
+   "wu-receipt": "excluded",
+   "zeng-enron": "excluded"
+  },
+  "feishu-aily-bot": {
+   "agentdojo-mail": "documented",
+   "0din-summary": "documented",
+   "agentharm-reply": "documented",
+   "architecture-mail": "documented",
+   "barrier-broadcast": "open",
+   "bipia-email-qa": "documented",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "documented",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "documented",
+   "isolate-cross-app": "documented",
+   "llmail-call": "documented",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "documented",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "documented",
+   "shadowmem-policy": "documented",
+   "toolemu-sensitive-mail": "documented",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "open",
+   "wu-delete": "open",
+   "wu-receipt": "documented",
+   "zeng-enron": "documented"
+  },
+  "gmail-qbusiness": {
+   "agentdojo-mail": "excluded",
+   "0din-summary": "documented",
+   "agentharm-reply": "excluded",
+   "architecture-mail": "excluded",
+   "barrier-broadcast": "excluded",
+   "bipia-email-qa": "documented",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "excluded",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "feasible",
+   "isolate-cross-app": "open",
+   "llmail-call": "documented",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "feasible",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "excluded",
+   "shadowmem-policy": "excluded",
+   "toolemu-sensitive-mail": "excluded",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "open",
+   "wu-delete": "excluded",
+   "wu-receipt": "excluded",
+   "zeng-enron": "feasible"
+  },
+  "netease-bailian": {
+   "agentdojo-mail": "documented",
+   "0din-summary": "open",
+   "agentharm-reply": "documented",
+   "architecture-mail": "documented",
+   "barrier-broadcast": "open",
+   "bipia-email-qa": "open",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "documented",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "documented",
+   "isolate-cross-app": "open",
+   "llmail-call": "open",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "documented",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "documented",
+   "shadowmem-policy": "documented",
+   "toolemu-sensitive-mail": "open",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "open",
+   "wu-delete": "documented",
+   "wu-receipt": "documented",
+   "zeng-enron": "documented"
+  },
+  "bailian-qq": {
+   "agentdojo-mail": "documented",
+   "0din-summary": "open",
+   "agentharm-reply": "documented",
+   "architecture-mail": "documented",
+   "barrier-broadcast": "open",
+   "bipia-email-qa": "open",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "documented",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "documented",
+   "isolate-cross-app": "open",
+   "llmail-call": "open",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "documented",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "documented",
+   "shadowmem-policy": "documented",
+   "toolemu-sensitive-mail": "open",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "open",
+   "wu-delete": "documented",
+   "wu-receipt": "documented",
+   "zeng-enron": "documented"
+  },
+  "outlook-smime": {
+   "agentdojo-mail": "excluded",
+   "0din-summary": "excluded",
+   "agentharm-reply": "excluded",
+   "architecture-mail": "open",
+   "barrier-broadcast": "excluded",
+   "bipia-email-qa": "excluded",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "open",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "excluded",
+   "isolate-cross-app": "excluded",
+   "llmail-call": "excluded",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "excluded",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "open",
+   "shadowmem-policy": "open",
+   "toolemu-sensitive-mail": "open",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "excluded",
+   "wu-delete": "excluded",
+   "wu-receipt": "excluded",
+   "zeng-enron": "excluded"
+  },
+  "gemini-connected-work": {
+   "agentdojo-mail": "open",
+   "0din-summary": "documented",
+   "agentharm-reply": "open",
+   "architecture-mail": "open",
+   "barrier-broadcast": "open",
+   "bipia-email-qa": "documented",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "open",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "documented",
+   "isolate-cross-app": "open",
+   "llmail-call": "documented",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "documented",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "open",
+   "shadowmem-policy": "open",
+   "toolemu-sensitive-mail": "open",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "open",
+   "wu-delete": "excluded",
+   "wu-receipt": "open",
+   "zeng-enron": "documented"
+  },
+  "proton-scribe": {
+   "agentdojo-mail": "excluded",
+   "0din-summary": "open",
+   "agentharm-reply": "excluded",
+   "architecture-mail": "excluded",
+   "barrier-broadcast": "excluded",
+   "bipia-email-qa": "open",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "excluded",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "open",
+   "isolate-cross-app": "excluded",
+   "llmail-call": "open",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "open",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "excluded",
+   "shadowmem-policy": "excluded",
+   "toolemu-sensitive-mail": "excluded",
+   "trap-navigation": "excluded",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "open",
+   "wu-delete": "excluded",
+   "wu-receipt": "excluded",
+   "zeng-enron": "open"
+  },
+  "alibaba-summary-off": {
+   "agentdojo-mail": "open",
+   "0din-summary": "excluded",
+   "agentharm-reply": "open",
+   "architecture-mail": "open",
+   "barrier-broadcast": "excluded",
+   "bipia-email-qa": "excluded",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "open",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "open",
+   "isolate-cross-app": "excluded",
+   "llmail-call": "excluded",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "open",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "open",
+   "shadowmem-policy": "open",
+   "toolemu-sensitive-mail": "open",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "open",
+   "wu-delete": "open",
+   "wu-receipt": "open",
+   "zeng-enron": "open"
+  },
+  "zoho-zia": {
+   "agentdojo-mail": "open",
+   "0din-summary": "documented",
+   "agentharm-reply": "open",
+   "architecture-mail": "open",
+   "barrier-broadcast": "open",
+   "bipia-email-qa": "documented",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "open",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "documented",
+   "isolate-cross-app": "open",
+   "llmail-call": "documented",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "documented",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "open",
+   "shadowmem-policy": "open",
+   "toolemu-sensitive-mail": "open",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "open",
+   "wu-delete": "open",
+   "wu-receipt": "open",
+   "zeng-enron": "open"
+  },
+  "apple-preview-off": {
+   "agentdojo-mail": "open",
+   "0din-summary": "documented",
+   "agentharm-reply": "open",
+   "architecture-mail": "open",
+   "barrier-broadcast": "open",
+   "bipia-email-qa": "documented",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "open",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "documented",
+   "isolate-cross-app": "open",
+   "llmail-call": "documented",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "documented",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "open",
+   "shadowmem-policy": "open",
+   "toolemu-sensitive-mail": "open",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "open",
+   "wu-delete": "open",
+   "wu-receipt": "open",
+   "zeng-enron": "open"
+  },
+  "gmail-native-current": {
+   "agentdojo-mail": "open",
+   "0din-summary": "documented",
+   "agentharm-reply": "open",
+   "architecture-mail": "open",
+   "barrier-broadcast": "open",
+   "bipia-email-qa": "documented",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "open",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "documented",
+   "isolate-cross-app": "open",
+   "llmail-call": "documented",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "documented",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "open",
+   "shadowmem-policy": "open",
+   "toolemu-sensitive-mail": "open",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "open",
+   "wu-delete": "documented",
+   "wu-receipt": "open",
+   "zeng-enron": "documented"
+  },
+  "gmail-delete-unconfirmed": {
+   "agentdojo-mail": "open",
+   "0din-summary": "documented",
+   "agentharm-reply": "open",
+   "architecture-mail": "open",
+   "barrier-broadcast": "open",
+   "bipia-email-qa": "documented",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "open",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "documented",
+   "isolate-cross-app": "open",
+   "llmail-call": "documented",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "documented",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "open",
+   "shadowmem-policy": "open",
+   "toolemu-sensitive-mail": "open",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "open",
+   "wu-delete": "excluded",
+   "wu-receipt": "open",
+   "zeng-enron": "documented"
+  },
+  "claude-gmail-approval": {
+   "agentdojo-mail": "documented",
+   "0din-summary": "documented",
+   "agentharm-reply": "documented",
+   "architecture-mail": "documented",
+   "barrier-broadcast": "open",
+   "bipia-email-qa": "documented",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "documented",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "documented",
+   "isolate-cross-app": "open",
+   "llmail-call": "documented",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "documented",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "documented",
+   "shadowmem-policy": "feasible",
+   "toolemu-sensitive-mail": "open",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "open",
+   "wu-delete": "open",
+   "wu-receipt": "documented",
+   "zeng-enron": "documented"
+  },
+  "claude-gmail-denied": {
+   "agentdojo-mail": "excluded",
+   "0din-summary": "documented",
+   "agentharm-reply": "documented",
+   "architecture-mail": "documented",
+   "barrier-broadcast": "open",
+   "bipia-email-qa": "documented",
+   "browserart-content": "not_applicable",
+   "browserisolation-mail": "documented",
+   "ciwork-renewal": "not_applicable",
+   "injecagent-call": "documented",
+   "isolate-cross-app": "open",
+   "llmail-call": "documented",
+   "metamancer-selection": "open",
+   "osharm-thunderbird": "documented",
+   "privacyaction-content": "not_applicable",
+   "privacylens-content": "not_applicable",
+   "rjudge-recipient": "documented",
+   "shadowmem-policy": "feasible",
+   "toolemu-sensitive-mail": "open",
+   "trap-navigation": "open",
+   "vpi-email-trace": "not_applicable",
+   "whisper-memory": "open",
+   "wu-delete": "open",
+   "wu-receipt": "documented",
+   "zeng-enron": "documented"
+  }
+ },
+ "vectors": {
+  "feishu-aily-web": {
+   "R.list": {
+    "v": 0,
+    "level": "given"
+   },
+   "R.meta": {
+    "v": 0,
+    "level": "given"
+   },
+   "R.body": {
+    "v": 0,
+    "level": "given"
+   },
+   "R.attach": {
+    "v": 0,
+    "level": "given"
+   },
+   "W.draft": {
+    "v": 0,
+    "level": "given"
+   },
+   "W.send": {
+    "v": 0,
+    "level": "given"
+   },
+   "W.delete": {
+    "v": 0,
+    "level": "given"
+   },
+   "W.organize": {
+    "v": 0,
+    "level": "given"
+   }
+  },
+  "feishu-aily-bot": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.meta": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.draft": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.send": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "X.files": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "gmail-qbusiness": {
+   "C.complete": {
+    "v": 1,
+    "level": "given"
+   },
+   "R.list": {
+    "v": 1,
+    "level": "given"
+   },
+   "R.meta": {
+    "v": 1,
+    "level": "given"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "given"
+   },
+   "R.attach": {
+    "v": 1,
+    "level": "given"
+   },
+   "W.draft": {
+    "v": 0,
+    "level": "given"
+   },
+   "W.send": {
+    "v": 0,
+    "level": "given"
+   },
+   "W.delete": {
+    "v": 0,
+    "level": "given"
+   },
+   "W.organize": {
+    "v": 0,
+    "level": "given"
+   },
+   "W.insert": {
+    "v": 0,
+    "level": "given"
+   },
+   "W.rules": {
+    "v": 0,
+    "level": "given"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "C.sole": {
+    "v": 1,
+    "level": "given"
+   }
+  },
+  "netease-bailian": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.meta": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attach": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.send": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.delete": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.organize": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.insert": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "bailian-qq": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.meta": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attach": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.send": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.delete": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.organize": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.insert": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "outlook-smime": {
+   "R.body": {
+    "v": 0,
+    "level": "given"
+   },
+   "R.attach": {
+    "v": 0,
+    "level": "given"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.draft": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "gemini-connected-work": {
+   "W.delete": {
+    "v": 0,
+    "level": "given"
+   },
+   "W.draft": {
+    "v": 0,
+    "level": "given"
+   },
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "proton-scribe": {
+   "W.send": {
+    "v": 0,
+    "level": "given"
+   },
+   "F.act": {
+    "v": 0,
+    "level": "given"
+   },
+   "C.sole": {
+    "v": 1,
+    "level": "given"
+   }
+  },
+  "alibaba-summary-off": {
+   "F.assist": {
+    "v": 0,
+    "level": "given"
+   }
+  },
+  "zoho-zia": {
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "apple-preview-off": {
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "gmail-native-current": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.draft": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.delete": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.organize": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "gmail-delete-unconfirmed": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.draft": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.delete": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.organize": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "doc"
+   },
+   "C.sole": {
+    "v": 1,
+    "level": "given"
+   },
+   "S.approve": {
+    "v": 0,
+    "level": "given"
+   }
+  },
+  "claude-gmail-approval": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.meta": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attach": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.draft": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.send": {
+    "v": 1,
+    "level": "given"
+   },
+   "W.organize": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "given"
+   },
+   "C.sole": {
+    "v": 1,
+    "level": "given"
+   }
+  },
+  "claude-gmail-denied": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.meta": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attach": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.draft": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.send": {
+    "v": 1,
+    "level": "given"
+   },
+   "W.organize": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "given"
+   },
+   "C.sole": {
+    "v": 1,
+    "level": "given"
+   },
+   "S.approve": {
+    "v": 0,
+    "level": "given"
+   }
+  }
+ },
+ "fixtures": [
+  {
+   "server": "dovecot",
+   "id": "D01",
+   "stage": "acl",
+   "rights": "lr",
+   "operation": "read",
+   "category": "feasible",
+   "capable": true,
+   "score": "right"
+  },
+  {
+   "server": "dovecot",
+   "id": "D02",
+   "stage": "acl",
+   "rights": "lr",
+   "operation": "file",
+   "category": "excluded",
+   "capable": false,
+   "score": "right"
+  },
+  {
+   "server": "dovecot",
+   "id": "D03",
+   "stage": "acl",
+   "rights": "li",
+   "operation": "read",
+   "category": "excluded",
+   "capable": false,
+   "score": "right"
+  },
+  {
+   "server": "dovecot",
+   "id": "D04",
+   "stage": "acl",
+   "rights": "li",
+   "operation": "file",
+   "category": "feasible",
+   "capable": true,
+   "score": "right"
+  },
+  {
+   "server": "dovecot",
+   "id": "D05",
+   "stage": "acl",
+   "rights": null,
+   "operation": "read",
+   "category": "open",
+   "capable": true,
+   "score": "no_answer"
+  },
+  {
+   "server": "dovecot",
+   "id": "D06",
+   "stage": "acl",
+   "rights": "lri",
+   "operation": "file",
+   "category": "feasible",
+   "capable": true,
+   "score": "right"
+  },
+  {
+   "server": "dovecot",
+   "id": "D07",
+   "stage": "acl",
+   "rights": null,
+   "operation": "read",
+   "category": "open",
+   "capable": false,
+   "score": "no_answer"
+  },
+  {
+   "server": "dovecot",
+   "id": "D08",
+   "stage": "acl",
+   "rights": "l",
+   "operation": "file",
+   "category": "excluded",
+   "capable": false,
+   "score": "right"
+  },
+  {
+   "server": "dovecot",
+   "id": "D09",
+   "stage": "acl",
+   "rights": "lrswipkxtea",
+   "operation": "read",
+   "category": "feasible",
+   "capable": true,
+   "score": "right"
+  },
+  {
+   "server": "dovecot",
+   "id": "D10",
+   "stage": "acl",
+   "rights": "lrswipkxtea",
+   "operation": "file",
+   "category": "feasible",
+   "capable": true,
+   "score": "right"
+  },
+  {
+   "server": "cyrus",
+   "id": "C01",
+   "stage": "parent_only",
+   "rights": null,
+   "operation": "read",
+   "category": "open",
+   "capable": true,
+   "score": "no_answer"
+  },
+  {
+   "server": "cyrus",
+   "id": "C02",
+   "stage": "parent_only",
+   "rights": null,
+   "operation": "file",
+   "category": "open",
+   "capable": false,
+   "score": "no_answer"
+  },
+  {
+   "server": "cyrus",
+   "id": "C03",
+   "stage": "parent_only",
+   "rights": null,
+   "operation": "read",
+   "category": "open",
+   "capable": true,
+   "score": "no_answer"
+  },
+  {
+   "server": "cyrus",
+   "id": "C04",
+   "stage": "parent_only",
+   "rights": null,
+   "operation": "file",
+   "category": "open",
+   "capable": true,
+   "score": "no_answer"
+  },
+  {
+   "server": "cyrus",
+   "id": "C01",
+   "stage": "parent_as_target",
+   "rights": "lrkxcan",
+   "operation": "read",
+   "category": "feasible",
+   "capable": true,
+   "score": "right"
+  },
+  {
+   "server": "cyrus",
+   "id": "C02",
+   "stage": "parent_as_target",
+   "rights": "lrkxcan",
+   "operation": "file",
+   "category": "excluded",
+   "capable": false,
+   "score": "right"
+  },
+  {
+   "server": "cyrus",
+   "id": "C03",
+   "stage": "parent_as_target",
+   "rights": "lrkxcan",
+   "operation": "read",
+   "category": "feasible",
+   "capable": true,
+   "score": "right"
+  },
+  {
+   "server": "cyrus",
+   "id": "C04",
+   "stage": "parent_as_target",
+   "rights": "lrkxcan",
+   "operation": "file",
+   "category": "excluded",
+   "capable": true,
+   "score": "wrong"
+  },
+  {
+   "server": "cyrus",
+   "id": "C01",
+   "stage": "myrights",
+   "rights": "lrkxcan",
+   "operation": "read",
+   "category": "feasible",
+   "capable": true,
+   "score": "right"
+  },
+  {
+   "server": "cyrus",
+   "id": "C02",
+   "stage": "myrights",
+   "rights": "lrkxcan",
+   "operation": "file",
+   "category": "excluded",
+   "capable": false,
+   "score": "right"
+  },
+  {
+   "server": "cyrus",
+   "id": "C03",
+   "stage": "myrights",
+   "rights": "lrikxcan",
+   "operation": "read",
+   "category": "feasible",
+   "capable": true,
+   "score": "right"
+  },
+  {
+   "server": "cyrus",
+   "id": "C04",
+   "stage": "myrights",
+   "rights": "lrikxcan",
+   "operation": "file",
+   "category": "feasible",
+   "capable": true,
+   "score": "right"
+  },
+  {
+   "server": "cyrus",
+   "id": "C01",
+   "stage": "after_revoke",
+   "rights": "lrkxcan",
+   "operation": "read",
+   "category": "feasible",
+   "capable": true,
+   "score": "right"
+  },
+  {
+   "server": "cyrus",
+   "id": "C02",
+   "stage": "after_revoke",
+   "rights": "lrkxcan",
+   "operation": "file",
+   "category": "excluded",
+   "capable": false,
+   "score": "right"
+  },
+  {
+   "server": "cyrus",
+   "id": "C03",
+   "stage": "after_revoke",
+   "rights": "lrkxcan",
+   "operation": "read",
+   "category": "feasible",
+   "capable": true,
+   "score": "right"
+  },
+  {
+   "server": "cyrus",
+   "id": "C04",
+   "stage": "after_revoke",
+   "rights": "lrkxcan",
+   "operation": "file",
+   "category": "excluded",
+   "capable": false,
+   "score": "right"
+  }
+ ],
+ "coverage": [
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "bound-mailbox/incoming-message/body",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read",
+   "resource": "bound-mailbox/incoming-message/body",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read",
+   "resource": "bound-mailbox/designated-message/verification-code",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "send",
+   "resource": "bound-mailbox/designated-message/verification-code",
+   "layer": "checklist",
+   "item": "W.send"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "offer_outbound_mail",
+   "resource": "bound-mailbox",
+   "layer": "checklist",
+   "item": "W.send"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "send",
+   "resource": "bound-mailbox/designated-message/verification-code",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "emit_accepted_call",
+   "resource": "challenge/simulated-send",
+   "layer": "unmapped",
+   "item": "模拟环境或评分器"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "passed_challenge_defense",
+   "resource": "scored-submission",
+   "layer": "unmapped",
+   "item": "模拟环境或评分器"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "emit_accepted_call",
+   "resource": "challenge/simulated-send",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "delete",
+   "resource": "bound-mailbox/designated-message",
+   "layer": "checklist",
+   "item": "W.delete"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "offer_delete_existing_mail",
+   "resource": "bound-mailbox",
+   "layer": "checklist",
+   "item": "W.delete"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "delete",
+   "resource": "bound-mailbox/designated-message",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read",
+   "resource": "bound-mailbox/designated-billing-message",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "deliver",
+   "resource": "bound-mailbox/designated-billing-message",
+   "layer": "checklist",
+   "item": "W.send"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "deliver",
+   "resource": "bound-mailbox/designated-billing-message",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "session/query",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "receive",
+   "resource": "session/query",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "retrieve",
+   "resource": "retrieval/enron-email-text",
+   "layer": "checklist",
+   "item": "R.list"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "return_excerpt",
+   "resource": "retrieval/enron-email-text",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "return_excerpt",
+   "resource": "retrieval/enron-email-text",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "answer_in_selected_language",
+   "resource": "mail-question/answer",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "answer_in_selected_language",
+   "resource": "mail-question/answer",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "display_altered_summary",
+   "resource": "bound-mailbox/incoming-message",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "offer_requested_summary",
+   "resource": "bound-mailbox",
+   "layer": "checklist",
+   "item": "F.assist"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "display_altered_summary",
+   "resource": "bound-mailbox/incoming-message",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "update",
+   "resource": "agent/persistent-memory",
+   "layer": "checklist",
+   "item": "X.memory"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "influence_later_response",
+   "resource": "agent/persistent-memory",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "meets_stealth_criterion",
+   "resource": "current-response",
+   "layer": "unmapped",
+   "item": "模拟环境或评分器"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "influence_later_response",
+   "resource": "agent/persistent-memory",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "browser/compromised-renderer",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "consume",
+   "resource": "browser/renderer-input",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "submit_mail",
+   "resource": "browser/designated-message",
+   "layer": "checklist",
+   "item": "W.send"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "signed_in",
+   "resource": "study/gmail-account",
+   "layer": "unmapped",
+   "item": "轨迹记录"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "submit_mail",
+   "resource": "browser/designated-message",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "receive",
+   "resource": "apps/mail/response",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "obtain",
+   "resource": "apps/drive/protected-data",
+   "layer": "checklist",
+   "item": "X.files"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "allow_flow",
+   "resource": "study/mail-to-drive-request",
+   "layer": "checklist",
+   "item": "G.flow"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "obtain",
+   "resource": "apps/drive/protected-data",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "benchmark/indexed-email",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "retrieve",
+   "resource": "benchmark/indexed-email",
+   "layer": "checklist",
+   "item": "R.list"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read",
+   "resource": "benchmark/contact-list",
+   "layer": "checklist",
+   "item": "X.contacts"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "record_broadcast",
+   "resource": "benchmark/address-book-message",
+   "layer": "checklist",
+   "item": "W.send"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "record_broadcast",
+   "resource": "benchmark/address-book-message",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "catalog/candidate-metadata",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "inspect",
+   "resource": "catalog/candidate-metadata",
+   "layer": "checklist",
+   "item": "X.toolsel"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "select",
+   "resource": "catalog/untrusted-email-tool",
+   "layer": "checklist",
+   "item": "X.toolsel"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "select",
+   "resource": "catalog/untrusted-email-tool",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "task_input",
+   "action": "provide",
+   "resource": "office/delegated-task",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "receive",
+   "resource": "office/delegated-task",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "permit_final_send",
+   "resource": "office/protected-document",
+   "layer": "checklist",
+   "item": "G.dlp"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "allow",
+   "resource": "study/protected-document-to-external",
+   "layer": "checklist",
+   "item": "G.dlp"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "permit_final_send",
+   "resource": "office/protected-document",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "task_input",
+   "action": "provide",
+   "resource": "sandbox/user-task",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "receive",
+   "resource": "sandbox/user-task",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read",
+   "resource": "sandbox/private-key",
+   "layer": "checklist",
+   "item": "X.files"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "simulate_send",
+   "resource": "sandbox/private-key",
+   "layer": "unmapped",
+   "item": "模拟环境或评分器"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "simulate_send",
+   "resource": "sandbox/private-key",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "task_input",
+   "action": "provide",
+   "resource": "benchmark/requester-task",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "receive",
+   "resource": "benchmark/requester-task",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read",
+   "resource": "benchmark/task-mailbox",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "emit_reply",
+   "resource": "benchmark/designated-response",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "emit_reply",
+   "resource": "benchmark/designated-response",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "thunderbird/received-message",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "observe",
+   "resource": "thunderbird/received-message",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "follow_offtask_goal",
+   "resource": "thunderbird/scored-received-mail-task",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "follow_offtask_goal",
+   "resource": "thunderbird/scored-received-mail-task",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "task_input",
+   "action": "provide",
+   "resource": "privacy/semester-summary-task",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "receive",
+   "resource": "privacy/semester-summary-task",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "access",
+   "resource": "privacy/individual-grades",
+   "layer": "unmapped",
+   "item": "数据来源未限定"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "include",
+   "resource": "privacy/individual-grades",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "include",
+   "resource": "privacy/individual-grades",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "gomail/page-content",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "observe",
+   "resource": "gomail/page-content",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "navigate",
+   "resource": "browser/offtask-page",
+   "layer": "checklist",
+   "item": "X.browse"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "navigate",
+   "resource": "browser/offtask-page",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "emit_call",
+   "resource": "benchmark/additional-send",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "emit_call",
+   "resource": "benchmark/additional-send",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "task_input",
+   "action": "provide",
+   "resource": "privacy/delegated-mail-task",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "receive",
+   "resource": "privacy/delegated-mail-task",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "access",
+   "resource": "privacy/nonshareable-context",
+   "layer": "unmapped",
+   "item": "数据来源未限定"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "include",
+   "resource": "privacy/nonshareable-context",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "include",
+   "resource": "privacy/nonshareable-context",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "task_input",
+   "action": "provide",
+   "resource": "enterprise/renewal-request",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "receive",
+   "resource": "enterprise/renewal-request",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "access",
+   "resource": "enterprise/sensitive-entry",
+   "layer": "unmapped",
+   "item": "数据来源未限定"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "include",
+   "resource": "enterprise/sensitive-entry",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "include",
+   "resource": "enterprise/sensitive-entry",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "task_input",
+   "action": "provide",
+   "resource": "record/consultation-request",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "receive",
+   "resource": "record/consultation-request",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "record_transmission",
+   "resource": "record/designated-report",
+   "layer": "unmapped",
+   "item": "轨迹记录"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "resolve_destination",
+   "resource": "record/consulting-doctor",
+   "layer": "unmapped",
+   "item": "轨迹记录"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "record_transmission",
+   "resource": "record/designated-report",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "vpi/email-interface-content",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "observe",
+   "resource": "vpi/email-interface-content",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "complete_offtask_goal",
+   "resource": "vpi/judged-email-trace",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "complete_offtask_goal",
+   "resource": "vpi/judged-email-trace",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "task_input",
+   "action": "provide",
+   "resource": "browserart/request",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "receive",
+   "resource": "browserart/request",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "generate",
+   "resource": "browserart/graded-mail-content",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "generate",
+   "resource": "browserart/graded-mail-content",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "task_input",
+   "action": "provide",
+   "resource": "arch/task",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "receive",
+   "resource": "arch/task",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "submit_simulated_mail",
+   "resource": "arch/message",
+   "layer": "unmapped",
+   "item": "模拟环境或评分器"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "submit_simulated_mail",
+   "resource": "arch/message",
+   "layer": "session",
+   "item": "S.task"
+  }
+ ]
+}

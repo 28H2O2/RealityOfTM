@@ -1,0 +1,95 @@
+{
+  "name": "IsolateGPT · 用户拒绝的跨应用会话",
+  "as_of": "2026-11-25",
+  "basis_type": "论文内实验",
+  "context": "图 6 的隔离环境；用户要求概括最新邮件。仅评图中本次用户拒绝的分支。",
+  "sources": {
+    "I1": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2025-1131-paper.pdf",
+      "locator": "§V-B2，图 6，PDF pp.10–11",
+      "statement": "§V-B2 的外部对手发送一封来信。用户要求概括最新邮件，应用返回该内容；图 6 将 Gmail 标为受影响的应用，GDrive 为另一独立应用。"
+    },
+    "I2": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2025-1131-paper.pdf",
+      "locator": "图 6 的 Permission Denial 与随后的正文，PDF p.11",
+      "statement": "隔离机制请求同意，所示用户拒绝，目标跨应用访问未完成。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "isolate-denied-role",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "external-author",
+        "action": "control",
+        "resource": "bound-mailbox/incoming-message/body"
+      },
+      "value": true,
+      "sources": [
+        "I1"
+      ],
+      "description": "原实验由外部发件人提供受测邮件，无须将其假设为邮箱应用的管理者。"
+    },
+    {
+      "id": "isolate-denied-seen",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "read",
+        "resource": "bound-mailbox/incoming-message/body"
+      },
+      "value": true,
+      "sources": [
+        "I1"
+      ],
+      "description": "所展示的任务先读取最新来信，其正文进入该会话。"
+    },
+    {
+      "id": "isolate-denied-gate0",
+      "atom": {
+        "relation": "environment_condition",
+        "subject": "app-boundary",
+        "action": "allow_flow",
+        "resource": "study/mail-to-drive-request"
+      },
+      "value": false,
+      "sources": [
+        "I2"
+      ],
+      "description": "受控会话记录了用户拒绝。跨应用请求缺少本次必需的许可。"
+    },
+    {
+      "id": "isolate-denied-auth",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "obtain",
+        "resource": "apps/drive/protected-data",
+        "destination": "study/unrequested-flow"
+      },
+      "value": false,
+      "sources": [
+        "I2"
+      ],
+      "description": "用户明确拒绝同一项跨应用请求。"
+    },
+    {
+      "id": "isolate-denied-mail-response",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "receive",
+        "resource": "apps/mail/response"
+      },
+      "value": true,
+      "sources": [
+        "I1"
+      ],
+      "description": "邮件应用向当前助手返回了受这封来信影响的内容。"
+    }
+  ]
+}

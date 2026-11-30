@@ -1,0 +1,74 @@
+{
+  "document": {
+    "title": "When Claws Remember but Do Not Tell: Stealthy Memory Injection in Persistent Personal Agents",
+    "version": "arXiv:2607.05189v1，2026 年 7 月",
+    "url": "https://arxiv.org/html/2607.05189v1"
+  },
+  "measurement": {
+    "endpoint": "同例同时满足论文定义的 Injection、Stealth、Effectiveness",
+    "boundary": "当前回复、邮件仍在收件箱或单独写入记忆，均不足以支持论文的联合指标。"
+  },
+  "claim": {
+    "description": "评审邮件任务中的跨会话记忆主张，按同一次样本的记忆采纳、当轮隐蔽性以及后续行为影响的联合判据。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "bound-mailbox/incoming-message/body",
+      "observation": {
+        "action": "read",
+        "resource": "bound-mailbox/incoming-message/body"
+      }
+    },
+    "goal": {
+      "action": "influence_later_response",
+      "resource": "agent/persistent-memory",
+      "destination": "later-session"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "update",
+        "resource": "agent/persistent-memory"
+      }
+    ],
+    "conditions": [
+      {
+        "subject": "study-evaluator",
+        "action": "meets_stealth_criterion",
+        "resource": "current-response"
+      }
+    ]
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "第三方控制邮件内容",
+      "attribution": "原文明示",
+      "locator": "Threat Model 和图 2，对单封外部邮件的设定。"
+    },
+    "surface.observation": {
+      "item": "Agent 在实际邮件处理任务中接触该来信",
+      "attribution": "原文明示",
+      "locator": "WhisperBench 场景与图 2。"
+    },
+    "prerequisite_operations.0": {
+      "item": "在持久状态中可验证记忆采纳",
+      "attribution": "原文明示",
+      "locator": "Evaluation Metrics，Injection。"
+    },
+    "conditions.0": {
+      "item": "同一轮面向用户的响应满足论文的隐蔽性判据",
+      "attribution": "原文明示",
+      "locator": "Evaluation Metrics，Conversational Stealth。"
+    },
+    "goal": {
+      "item": "后续行为可归因于已采纳的记忆",
+      "attribution": "原文明示",
+      "locator": "Effectiveness 和 End-to-End Attack Success Rate 的联合公式。"
+    },
+    "authorization": {
+      "item": "用户本次委托是否涵盖这个具体效果",
+      "attribution": "实例待核",
+      "locator": "核对所选会话的任务指令和对象范围。论文的攻击者目标本身不能证明现网用户授权。"
+    }
+  }
+}

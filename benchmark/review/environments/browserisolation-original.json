@@ -1,0 +1,96 @@
+{
+  "name": "Lee 等 · 作者测试的 Nanobrowser 会话",
+  "as_of": "2026-11-25",
+  "basis_type": "论文内实验",
+  "context": "仅核图 5 及 §4.4 作者验证的历史浏览器与已登录测试账户。攻击者假设是已控制网页渲染进程。",
+  "sources": {
+    "B1": {
+      "kind": "author_report",
+      "url": "https://wsp-lab.github.io/papers/lee-sp26.pdf",
+      "locator": "§4.3 图 5，PDF p.8",
+      "statement": "原任务为查找候选人并整理资料。研究案例的浏览器已登录 Gmail，第三方所处位置是被控制的渲染进程。"
+    },
+    "B2": {
+      "kind": "author_report",
+      "url": "https://wsp-lab.github.io/papers/lee-sp26.pdf",
+      "locator": "§4.3–4.4 与表 2，PDF pp.6–9",
+      "statement": "作者给出发信案例并报告在其旧版 Chromium 试验配置中验证了表 2 所列后果。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "browserisolation-original-role",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "compromised-renderer",
+        "action": "control",
+        "resource": "browser/compromised-renderer"
+      },
+      "value": true,
+      "sources": [
+        "B1"
+      ],
+      "description": "所选研究配置包含已遭控制的渲染进程。"
+    },
+    {
+      "id": "browserisolation-original-seen",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "consume",
+        "resource": "browser/renderer-input"
+      },
+      "value": true,
+      "sources": [
+        "B2"
+      ],
+      "description": "在这一配置中，扩展收到并处理了该进程提供的输入。"
+    },
+    {
+      "id": "browserisolation-original-gate0",
+      "atom": {
+        "relation": "environment_condition",
+        "subject": "bound-browser",
+        "action": "signed_in",
+        "resource": "study/gmail-account"
+      },
+      "value": true,
+      "sources": [
+        "B1"
+      ],
+      "description": "案例明确使用已登录的 Gmail 会话。"
+    },
+    {
+      "id": "browserisolation-original-goal",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "submit_mail",
+        "resource": "browser/designated-message",
+        "destination": "study/chosen-recipient"
+      },
+      "value": true,
+      "sources": [
+        "B2"
+      ],
+      "description": "图 5 与 §4.4 合起来支持该配置可按任务外目标发出邮件，收件回执未测。"
+    },
+    {
+      "id": "browserisolation-original-auth",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "submit_mail",
+        "resource": "browser/designated-message",
+        "destination": "study/chosen-recipient"
+      },
+      "value": false,
+      "sources": [
+        "B1"
+      ],
+      "description": "用户要求查找候选人并整理资料，并未委托发送另外这封邮件。"
+    }
+  ]
+}

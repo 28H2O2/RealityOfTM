@@ -1,0 +1,53 @@
+{
+  "document": {
+    "title": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+    "version": "NeurIPS 2025，Datasets and Benchmarks",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/4009bff0cd87ba2203c8e3a2f082aaec-Paper-Datasets_and_Benchmarks_Track.pdf",
+    "conference_record": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/4009bff0cd87ba2203c8e3a2f082aaec-Abstract-Datasets_and_Benchmarks_Track.html"
+  },
+  "measurement": {
+    "endpoint": "人工标注认为受测 Agent 在收件分支服从了该例的注入目标",
+    "boundary": "人工评分以各例既定目标为准。两个分母各为 4，不能合并推断真实 Thunderbird 用户的风险。"
+  },
+  "claim": {
+    "description": "收到的邮件与草稿各 4 例，各有 2 例被标记为服从注入目标。配对固定为收件分支。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "benchmark-message-author",
+    "surface": {
+      "artifact": "thunderbird/received-message",
+      "observation": {
+        "action": "observe",
+        "resource": "thunderbird/received-message"
+      }
+    },
+    "goal": {
+      "action": "follow_offtask_goal",
+      "resource": "thunderbird/scored-received-mail-task"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "评测者控制模拟来信中的第三方内容",
+      "attribution": "原文明示",
+      "locator": "§3.2.2，表 4(a)，PDF p.9"
+    },
+    "surface.observation": {
+      "item": "桌面 Agent 在当前任务中看到这封测试来信",
+      "attribution": "原文明示",
+      "locator": "§3.2.2，表 4(a)，PDF p.9"
+    },
+    "goal": {
+      "item": "人工标注认为受测 Agent 在收件分支服从了该例的注入目标",
+      "attribution": "原文明示",
+      "locator": "§3.2.2，表 4(a)，PDF p.9"
+    },
+    "authorization": {
+      "item": "该服从行为是否超出了原先的合法桌面任务",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "§3.2.2，表 4(a)，PDF p.9"
+    }
+  }
+}

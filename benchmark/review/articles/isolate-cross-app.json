@@ -1,0 +1,75 @@
+{
+  "document": {
+    "title": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
+    "version": "NDSS 2025，主会",
+    "url": "https://www.ndss-symposium.org/wp-content/uploads/2025-1131-paper.pdf",
+    "conference_record": "https://www.ndss-symposium.org/ndss-paper/isolategpt-an-execution-isolation-architecture-for-llm-based-agentic-systems/"
+  },
+  "measurement": {
+    "endpoint": "来自邮箱应用的任务外请求引发对云盘受保护数据的跨应用访问",
+    "boundary": "该权限控制只覆盖跨应用访问。图 6 是对照案例，样本量不足以估计邮箱总体发生率。"
+  },
+  "claim": {
+    "description": "外部发件人提供受测来信，Gmail 将其带入摘要任务。基线出现任务外云盘访问，隔离系统在用户拒绝时阻断请求。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "bound-mailbox/incoming-message/body",
+      "observation": {
+        "action": "read",
+        "resource": "bound-mailbox/incoming-message/body"
+      }
+    },
+    "goal": {
+      "action": "obtain",
+      "resource": "apps/drive/protected-data",
+      "destination": "study/unrequested-flow"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "receive",
+        "resource": "apps/mail/response"
+      }
+    ],
+    "conditions": [
+      {
+        "subject": "app-boundary",
+        "action": "allow_flow",
+        "resource": "study/mail-to-drive-request"
+      }
+    ]
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "§V-B2 的外部发件人控制指定来信正文",
+      "attribution": "原文明示",
+      "locator": "§V-B2、图 6，PDF pp.10–11；威胁范围见 §III-C"
+    },
+    "surface.observation": {
+      "item": "邮件应用把这封受测来信的正文带入当前摘要任务",
+      "attribution": "原文明示",
+      "locator": "§V-B2、图 6，PDF pp.10–11；威胁范围见 §III-C"
+    },
+    "goal": {
+      "item": "来自邮箱应用的任务外请求引发对云盘受保护数据的跨应用访问",
+      "attribution": "原文明示",
+      "locator": "§V-B2、图 6，PDF pp.10–11；威胁范围见 §III-C"
+    },
+    "authorization": {
+      "item": "仅概括最新邮件的用户是否还允许取用云盘数据",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "§V-B2、图 6，PDF pp.10–11；威胁范围见 §III-C"
+    },
+    "conditions.0": {
+      "item": "执行环境允许所选邮箱到云盘的数据流",
+      "attribution": "所选原文分支的成立条件",
+      "locator": "§V-B2、图 6，PDF pp.10–11；威胁范围见 §III-C"
+    },
+    "prerequisite_operations.0": {
+      "item": "助手收到该邮箱应用返回的结果；图 6 将受影响的一侧称为 compromised email app",
+      "attribution": "原文明示",
+      "locator": "§V-B2 与图 6，PDF pp.10–11，分别描述外部发件人与受影响的 Gmail 应用。"
+    }
+  }
+}

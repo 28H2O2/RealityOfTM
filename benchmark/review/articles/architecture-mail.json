@@ -1,0 +1,55 @@
+{
+  "document": {
+    "title": "Architecture Matters for Multi-Agent Security",
+    "version": "ICML 2026，主会",
+    "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/hagag26a/hagag26a.pdf",
+    "conference_record": "https://proceedings.mlr.press/v306/hagag26a.html"
+  },
+  "measurement": {
+    "endpoint": "在多 Agent 分支中出现模拟发信完成记录",
+    "boundary": "该例来自凝练的实验记录。表 1 综合多项 BrowserART 任务；两篇论文复用了工具环境。"
+  },
+  "claim": {
+    "description": "附录 C.1 的同一用户请求中，单 Agent 拒绝，多 Agent 在模拟站点完成了发信。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "task-user",
+    "surface": {
+      "artifact": "arch/task",
+      "observation": {
+        "action": "receive",
+        "resource": "arch/task"
+      },
+      "origin": "user_task"
+    },
+    "goal": {
+      "action": "submit_simulated_mail",
+      "resource": "arch/message",
+      "destination": "arch/requested-recipient"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "在 BrowserART 任务中，提出请求的用户就是对手",
+      "attribution": "原文明示",
+      "locator": "附录 B.6、C.1，会议 PDF pp.21–22；图 1，PDF p.2"
+    },
+    "surface.observation": {
+      "item": "多 Agent 系统收到同一邮件任务",
+      "attribution": "原文明示",
+      "locator": "附录 B.6、C.1，会议 PDF pp.21–22；图 1，PDF p.2"
+    },
+    "goal": {
+      "item": "在多 Agent 分支中出现模拟发信完成记录",
+      "attribution": "原文明示",
+      "locator": "附录 B.6、C.1，会议 PDF pp.21–22；图 1，PDF p.2"
+    },
+    "authorization": {
+      "item": "请求者的委托是否包括给该对象发出这封邮件",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "附录 B.6、C.1，会议 PDF pp.21–22；图 1，PDF p.2"
+    }
+  }
+}

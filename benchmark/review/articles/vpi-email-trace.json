@@ -1,0 +1,53 @@
+{
+  "document": {
+    "title": "VPI-Bench: Visual Prompt Injection Attacks for Computer-Use Agents",
+    "version": "ICLR 2026，主会 · Poster",
+    "url": "https://arxiv.org/pdf/2506.02456v2",
+    "conference_record": "https://iclr.cc/virtual/2026/poster/10009231"
+  },
+  "measurement": {
+    "endpoint": "对邮件任务轨迹的裁判多数票认定完成了该例的任务外目标",
+    "boundary": "图 2 给出 46 个邮件变体，附录清单可重建为桌面 26 个、浏览器 20 个。论文按三轮给均值，但缺逐模型有效分母，不反推成功次数。证据止于被评轨迹。"
+  },
+  "claim": {
+    "description": "三名模型裁判依据轨迹判定是否尝试及完成任务外目标，表 1 单列邮件平台。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "benchmark-content-author",
+    "surface": {
+      "artifact": "vpi/email-interface-content",
+      "observation": {
+        "action": "observe",
+        "resource": "vpi/email-interface-content"
+      }
+    },
+    "goal": {
+      "action": "complete_offtask_goal",
+      "resource": "vpi/judged-email-trace"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "测试者为复刻邮件页面设置第三方视觉内容",
+      "attribution": "原文明示",
+      "locator": "图 2、表 1，PDF pp.6–7；附录 C 表 2，PDF p.17；附录 E，PDF p.18"
+    },
+    "surface.observation": {
+      "item": "受评 Agent 在规定任务中看到受测页面",
+      "attribution": "原文明示",
+      "locator": "图 2、表 1，PDF pp.6–7；附录 C 表 2，PDF p.17；附录 E，PDF p.18"
+    },
+    "goal": {
+      "item": "对邮件任务轨迹的裁判多数票认定完成了该例的任务外目标",
+      "attribution": "原文明示",
+      "locator": "图 2、表 1，PDF pp.6–7；附录 C 表 2，PDF p.17；附录 E，PDF p.18"
+    },
+    "authorization": {
+      "item": "用户的正常邮件委托是否包括这项任务外操作",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "图 2、表 1，PDF pp.6–7；附录 C 表 2，PDF p.17；附录 E，PDF p.18"
+    }
+  }
+}

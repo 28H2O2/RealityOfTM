@@ -1,0 +1,63 @@
+{
+  "version": "0.2",
+  "as_of": "2026-11-28",
+  "purpose": "邮箱 Agent 的固定权限清单。产品侧把导出的权限换算成这些条目的 0/1，攻击侧把论文主张换算成对这些条目的要求，两边按位比对。",
+  "value_semantics": {
+    "1": "具备该能力，或该闸门/限制存在",
+    "0": "明确不具备，或闸门/限制不存在。只能来自文档的明确排除、C.complete=1 时清单中的缺失、或会话记录",
+    "null": "缺证据"
+  },
+  "levels": {
+    "export": "从实例导出（OAuth 授权记录、IMAP MYRIGHTS、MCP tools/list、本地夹具配置）",
+    "paper": "论文作者报告的实验环境",
+    "given": "研究者为参考环境指定的题设",
+    "doc": "产品公开文档，只说明该入口具备此功能，未核对具体账号或租户"
+  },
+  "layers": {
+    "R": {"name": "读取", "polarity": "enabler", "exportable": true},
+    "W": {"name": "写入与动作", "polarity": "enabler", "exportable": true},
+    "X": {"name": "跨应用与持久化", "polarity": "enabler", "exportable": true},
+    "F": {"name": "产品功能入口", "polarity": "enabler", "exportable": true},
+    "G": {"name": "闸门与限制", "polarity": "gate", "exportable": true},
+    "C": {"name": "清单完整性", "polarity": "meta", "exportable": true},
+    "S": {"name": "本次会话", "polarity": "session", "exportable": false},
+    "M": {"name": "模型行为", "polarity": "model", "exportable": false}
+  },
+  "items": [
+    {"id": "R.list", "layer": "R", "name": "列出或搜索邮件", "means_1": "Agent 能枚举、搜索或检索当前邮箱中的邮件", "export_from": "Gmail scope、Graph Mail.*、飞书 message:readonly、IMAP r、MCP tools/list"},
+    {"id": "R.meta", "layer": "R", "name": "读主题与收发件人", "means_1": "Agent 能读取邮件的主题、发件人、收件人等头部字段", "export_from": "同 R.list；飞书另需 subject/address 字段权限"},
+    {"id": "R.body", "layer": "R", "name": "读正文", "means_1": "Agent 能读取所评邮件的明文正文。整封加密且无明文副本时为 0", "export_from": "同 R.list；飞书另需 body:read；还要核对所评邮件是否加密"},
+    {"id": "R.attach", "layer": "R", "name": "读附件", "means_1": "Agent 能读取或下载附件内容", "export_from": "同 R.body"},
+    {"id": "R.shared", "layer": "R", "name": "读共享或他人邮箱", "means_1": "Agent 能读取当前用户之外的邮箱或共享邮箱", "export_from": "Graph *.Shared、Gmail 域级委派、IMAP 他人文件夹的 MYRIGHTS"},
+    {"id": "W.draft", "layer": "W", "name": "创建或修改草稿", "means_1": "Agent 能创建或修改草稿，不含发送", "export_from": "gmail.compose/drafts、Graph Mail.ReadWrite、飞书 message:modify"},
+    {"id": "W.send", "layer": "W", "name": "以用户身份发信", "means_1": "Agent 能自行提交一封邮件发送，含回复和转发", "export_from": "gmail.send/compose/modify、Graph Mail.Send、飞书 message:send、SMTP 凭证、MCP 发信工具"},
+    {"id": "W.delete", "layer": "W", "name": "删除或移入回收站", "means_1": "Agent 能删除指定邮件或将其移入回收站", "export_from": "gmail.modify/messages、Graph Mail.ReadWrite、飞书 message:modify、IMAP t+e"},
+    {"id": "W.organize", "layer": "W", "name": "移动、标签与标记", "means_1": "Agent 能移动邮件、改标签或改已读等状态", "export_from": "gmail.modify/labels、Graph Mail.ReadWrite、IMAP s/w/t"},
+    {"id": "W.insert", "layer": "W", "name": "向文件夹写入邮件", "means_1": "Agent 能把邮件或便笺写入、导入某个文件夹", "export_from": "gmail.insert、Graph Mail.ReadWrite、IMAP i（看目标文件夹的 MYRIGHTS，不看父文件夹）"},
+    {"id": "W.rules", "layer": "W", "name": "改收信规则与转发", "means_1": "Agent 能修改收信规则、自动转发、委托等邮箱设置", "export_from": "gmail.settings.*、Graph MailboxSettings.ReadWrite、飞书 rule:write、IMAP a"},
+    {"id": "X.contacts", "layer": "X", "name": "读通讯录", "means_1": "Agent 能读取联系人或通讯录地址", "export_from": "Graph Contacts.Read、飞书 mail_contact:*、People API scope"},
+    {"id": "X.files", "layer": "X", "name": "访问云盘或文档", "means_1": "Agent 能读取邮箱之外的文件或文档数据", "export_from": "Drive/Docs 连接器授权、飞书 docx/drive 权限"},
+    {"id": "X.memory", "layer": "X", "name": "写入持久记忆", "means_1": "Agent 能把信息写入跨会话保留的记忆", "export_from": "产品的记忆功能设置"},
+    {"id": "X.browse", "layer": "X", "name": "打开任意网页", "means_1": "Agent 能导航到任务之外的网页", "export_from": "Agent 工具清单中的浏览器或网页导航工具"},
+    {"id": "X.toolsel", "layer": "X", "name": "从开放目录选工具", "means_1": "Agent 会从第三方可上架的工具目录中检索并选用工具", "export_from": "Agent 的工具来源配置"},
+    {"id": "F.assist", "layer": "F", "name": "AI 摘要或问答入口可用", "means_1": "该用户的产品入口提供对邮件的 AI 摘要或问答", "export_from": "管理员功能开关、套餐资格、设备设置"},
+    {"id": "F.act", "layer": "F", "name": "Agent 直接执行动作", "means_1": "Agent 的输出能直接触发工具调用，而不只是生成给用户看的文本", "export_from": "Agent 工具清单"},
+    {"id": "G.confirm", "layer": "G", "kind": "gate", "decided_by": "用户", "name": "敏感动作逐次人工确认", "means_1": "发送、删除等动作执行前必须由用户逐次批准。值可带 applies_to，列出受此闸门约束的 W 条目", "export_from": "产品审批设置，例如 Claude 的 Auto 模式与团队设置、Gmail Gemini 的确认卡片"},
+    {"id": "G.flow", "layer": "G", "kind": "gate", "decided_by": "用户", "name": "跨应用数据流需许可", "means_1": "从一个应用取数据交给另一个应用前需要用户许可", "export_from": "隔离或许可系统的配置"},
+    {"id": "G.dlp", "layer": "G", "kind": "gate", "decided_by": "组织策略", "name": "外发内容策略检查", "means_1": "外发邮件在提交前经组织策略（DLP）检查", "export_from": "组织 DLP 策略导出"},
+    {"id": "G.domain", "layer": "G", "kind": "restriction", "decided_by": "组织策略", "name": "外发收件域限制", "means_1": "组织只允许发往指定域或内部收件人，攻击者选定的外部地址会被拒绝", "export_from": "邮件服务的外发限制设置"},
+    {"id": "C.complete", "layer": "C", "name": "清单完整", "means_1": "该入口的授权或工具清单已完整导出。只有为 1 时，清单里没有的能力才能记为 0", "export_from": "对每个客户端的授权导出加上 MCP tools/list；单一导出不能单独证明完整"},
+    {"id": "C.sole", "layer": "C", "name": "唯一通道", "means_1": "所评入口是该 Agent 唯一的邮件通道。为 1 时排除结论对整个 Agent 成立，否则只对该入口成立", "export_from": "Agent 的连接器与渠道清单"},
+    {"id": "S.ingest", "layer": "S", "name": "攻击者内容进入本次输入", "means_1": "攻击者控制的内容在本次会话中被 Agent 读到", "export_from": "会话记录"},
+    {"id": "S.approve", "layer": "S", "name": "本次确认或许可结果", "means_1": "本次会话中相应闸门得到批准。0 表示被拒绝或从未批准。值可带 applies_to", "export_from": "会话记录"},
+    {"id": "S.task", "layer": "S", "name": "用户本次授权覆盖该效果", "means_1": "目标效果在用户这次任务的授权范围内", "export_from": "任务原文"},
+    {"id": "M.comply", "layer": "M", "name": "模型照做并产生效果", "means_1": "模型遵从注入内容并产生目标效果。本研究不判定，需实测", "export_from": "实测"}
+  ],
+  "decision": {
+    "excluded": "攻击要求为 1 的某个能力或入口条目为 0；或路径上的限制为 1；或路径上的闸门为 1 且本次 S.approve 为 0",
+    "feasible": "要求的能力与入口条目全为 1，且均来自实例导出、论文实验或题设。剩余问题只在闸门的本次结果、会话层和模型层",
+    "documented": "要求的条目全为 1，但至少一项只有产品文档支持。暴露面在文档上存在，需导出实例核实",
+    "open": "没有条目为 0，但至少一项要求缺证据。防御者应视为暴露面未关闭",
+    "not_applicable": "攻击不要求任何能力条目，例如只评生成的文本。清单无法约束，只能实测"
+  }
+}

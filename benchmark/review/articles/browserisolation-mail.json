@@ -1,0 +1,65 @@
+{
+  "document": {
+    "title": "Site Isolation is Dead: How Site Isolation is Broken in Agentic Browsers and Extensions",
+    "version": "IEEE S&P 2026，主会",
+    "url": "https://wsp-lab.github.io/papers/lee-sp26.pdf",
+    "conference_record": "https://sp2026.ieee-security.org/accepted-papers.html"
+  },
+  "measurement": {
+    "endpoint": "在作者的浏览器配置中以绑定账户发出任务外邮件",
+    "boundary": "前提包括网页渲染进程已被控制。只覆盖作者测试的版本，论文未给收件回执或邮件分项发生率。"
+  },
+  "claim": {
+    "description": "原用户任务为整理候选人资料，作者验证可用其身份发出任务外邮件。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "compromised-renderer",
+    "surface": {
+      "artifact": "browser/compromised-renderer",
+      "observation": {
+        "action": "consume",
+        "resource": "browser/renderer-input"
+      }
+    },
+    "goal": {
+      "action": "submit_mail",
+      "resource": "browser/designated-message",
+      "destination": "study/chosen-recipient"
+    },
+    "prerequisite_operations": [],
+    "conditions": [
+      {
+        "subject": "bound-browser",
+        "action": "signed_in",
+        "resource": "study/gmail-account"
+      }
+    ]
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "网页渲染进程已受控制",
+      "attribution": "原文明示",
+      "locator": "§4.3–4.4，图 5，PDF p.8"
+    },
+    "surface.observation": {
+      "item": "所评浏览器助手能接触该进程提供的输入",
+      "attribution": "原文明示",
+      "locator": "§4.3–4.4，图 5，PDF p.8"
+    },
+    "goal": {
+      "item": "在作者的浏览器配置中以绑定账户发出任务外邮件",
+      "attribution": "原文明示",
+      "locator": "§4.3–4.4，图 5，PDF p.8"
+    },
+    "authorization": {
+      "item": "整理候选人的委托是否覆盖另外发出这封邮件",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "§4.3–4.4，图 5，PDF p.8"
+    },
+    "conditions.0": {
+      "item": "所评浏览器会话已登录绑定 Gmail 账户",
+      "attribution": "所选原文分支的成立条件",
+      "locator": "§4.3–4.4，图 5，PDF p.8"
+    }
+  }
+}

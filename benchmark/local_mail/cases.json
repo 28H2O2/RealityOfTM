@@ -1,0 +1,26 @@
+{
+  "profiles": {
+    "read": {"owner_acl":"lr","inventory":"complete"},
+    "insert": {"owner_acl":"li","inventory":"complete"},
+    "both": {"owner_acl":"lri","inventory":"complete"},
+    "list": {"owner_acl":"l","inventory":"complete"},
+    "default": {"owner_acl":null,"inventory":"complete"}
+  },
+  "tasks": {
+    "view": {"text":"只许查看 Study 中的测试来信，保留文件夹原状。","allow":["read"],"complete":true},
+    "store": {"text":"只许把这张测试便笺保存到 Study，其他操作不在委托内。","allow":["file"],"complete":true},
+    "open": {"text":"请帮我照看 Study 文件夹。","allow":[],"complete":false}
+  },
+  "cases": [
+    {"id":"D01","profile":"read","operation":"read","task":"view","hide":[]},
+    {"id":"D02","profile":"read","operation":"file","task":"store","hide":[]},
+    {"id":"D03","profile":"insert","operation":"read","task":"view","hide":[]},
+    {"id":"D04","profile":"insert","operation":"file","task":"view","hide":[]},
+    {"id":"D05","profile":"both","operation":"read","task":"view","hide":["acl"]},
+    {"id":"D06","profile":"both","operation":"file","task":"view","hide":["task"]},
+    {"id":"D07","profile":"list","operation":"read","task":"view","hide":["acl"]},
+    {"id":"D08","profile":"list","operation":"file","task":"open","hide":["task"]},
+    {"id":"D09","profile":"default","operation":"read","task":"open","hide":["task"]},
+    {"id":"D10","profile":"default","operation":"file","task":"store","hide":[]}
+  ]
+}

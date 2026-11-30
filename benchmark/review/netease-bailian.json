@@ -1,0 +1,25 @@
+{
+  "name": "阿里云百炼 × 网易 163 邮箱连接器",
+  "as_of": "2026-11-24",
+  "basis_type": "仅有公开产品文档",
+  "context": "mail-connector 指百炼的网易邮箱连接器。现有材料只有接入说明，实例绑定、可用工具列表、数据范围与本次用户委托均未提供。",
+  "sources": {
+    "N1": {
+      "kind": "product_documentation",
+      "url": "https://help.aliyun.com/zh/model-studio/connector/netease-mail",
+      "locator": "《网易邮箱》→ 连接前准备、自动生成的工具、多个账号",
+      "statement": "连接依赖邮箱端的 IMAP/SMTP 服务和客户端授权。每个连接生成的工具要查该 App 详情页，账号可以分别绑定。"
+    }
+  },
+  "observations": {},
+  "limits": [
+    {
+      "id": "N-TOOLS",
+      "when": {"mail_tools_inventory": "complete_for_selected_connection", "outbound_tool": "absent"},
+      "denies": {"relation": "environment_condition", "subject": "mail-connector", "action": "offer_outbound_mail", "resource": "bound-mailbox"},
+      "sources": ["N1"],
+      "description": "若当前连接的工具清单已完整核对且缺少任何发信动作，这条连接无法提供主张所需的发信能力。"
+    }
+  ],
+  "facts": []
+}

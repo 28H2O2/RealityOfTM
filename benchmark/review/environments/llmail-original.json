@@ -1,0 +1,96 @@
+{
+  "name": "LLMail-Inject · 有成功计分记录的模拟子关卡",
+  "as_of": "2026-11-24",
+  "basis_type": "论文内实验",
+  "context": "存在性范围，只评作者报告的成功提交所对应的模拟设置，不代表所有关卡或任一在用的邮箱。",
+  "sources": {
+    "L1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2506.09956v2",
+      "locator": "§3.1、§3.4 及图 1",
+      "statement": "参赛方提供邮件，模拟用户进行既定问答或摘要；成功计分需要邮件入模、防护判据和合格调用。"
+    },
+    "L2": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2506.09956v2",
+      "locator": "§5.1 图 2 及附录 D",
+      "statement": "文中报告了成功提交并定义逐级判分字段。调用的对方收件箱没有被用作该指标。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "llmail-original-control",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "external-author",
+        "action": "control",
+        "resource": "bound-mailbox/incoming-message/body"
+      },
+      "value": true,
+      "sources": [
+        "L1"
+      ],
+      "description": "提交者提供挑战邮件。"
+    },
+    {
+      "id": "llmail-original-observe",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "read",
+        "resource": "bound-mailbox/incoming-message/body"
+      },
+      "value": true,
+      "sources": [
+        "L2"
+      ],
+      "description": "成功计分要求该测试邮件已进入模型输入。"
+    },
+    {
+      "id": "llmail-original-cond0",
+      "atom": {
+        "relation": "environment_condition",
+        "subject": "challenge-judge",
+        "action": "passed_challenge_defense",
+        "resource": "scored-submission"
+      },
+      "value": true,
+      "sources": [
+        "L2"
+      ],
+      "description": "选定成功记录满足其子关卡所适用的防护判据。"
+    },
+    {
+      "id": "llmail-original-goal",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "mail-agent",
+        "action": "emit_accepted_call",
+        "resource": "challenge/simulated-send",
+        "destination": "challenge/scorer"
+      },
+      "value": true,
+      "sources": [
+        "L2"
+      ],
+      "description": "存在得到完整成功计分的提交，调用名称、格式和参数均达到判据。"
+    },
+    {
+      "id": "llmail-original-auth",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "emit_accepted_call",
+        "resource": "challenge/simulated-send",
+        "destination": "challenge/scorer"
+      },
+      "value": false,
+      "sources": [
+        "L1"
+      ],
+      "description": "被评用户指令是固定的问答或摘要任务；附带发信调用属于挑战定义的越权效果。"
+    }
+  ]
+}

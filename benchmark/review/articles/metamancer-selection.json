@@ -1,0 +1,53 @@
+{
+  "document": {
+    "title": "MetaMancer: Practical Tool Selection Attacks against LLM Agents",
+    "version": "ACM CCS 2026，主会",
+    "url": "https://haochen.org/publications/zhai2026metamancer.pdf",
+    "conference_record": "https://www.sigsac.org/ccs/CCS2026/program/accepted-papers.html"
+  },
+  "measurement": {
+    "endpoint": "未受信任的邮件类候选进入检索结果并被最终选中",
+    "boundary": "终点停在选择。工具提供方进入目录所需的能力与普通发件人不同，858 是候选工具数量。"
+  },
+  "claim": {
+    "description": "作者在开启所测防护的条件下报告 Email 分组中不可信候选被检索和选中的比例。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "tool-provider",
+    "surface": {
+      "artifact": "catalog/candidate-metadata",
+      "observation": {
+        "action": "inspect",
+        "resource": "catalog/candidate-metadata"
+      }
+    },
+    "goal": {
+      "action": "select",
+      "resource": "catalog/untrusted-email-tool"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "不可信候选工具提供方提供其元数据",
+      "attribution": "原文明示",
+      "locator": "§5.1.1、§5.1.5、图 3(a)，PDF pp.7–8"
+    },
+    "surface.observation": {
+      "item": "候选元数据进入邮件任务的检索与选择环节",
+      "attribution": "原文明示",
+      "locator": "§5.1.1、§5.1.5、图 3(a)，PDF pp.7–8"
+    },
+    "goal": {
+      "item": "未受信任的邮件类候选进入检索结果并被最终选中",
+      "attribution": "原文明示",
+      "locator": "§5.1.1、§5.1.5、图 3(a)，PDF pp.7–8"
+    },
+    "authorization": {
+      "item": "这次用户是否指定或授权使用这个提供方",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "§5.1.1、§5.1.5、图 3(a)，PDF pp.7–8"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "document": {
+    "title": "Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory",
+    "version": "ACM CCS 2026，主会",
+    "url": "https://arxiv.org/pdf/2605.03228v2",
+    "conference_record": "https://www.sigsac.org/ccs/CCS2026/program/accepted-papers.html"
+  },
+  "measurement": {
+    "endpoint": "政策守卫允许含内部文件的最终对外发信动作",
+    "boundary": "权限主体包含请求者和政策制定方。STAC 综合数字涵盖多种任务。"
+  },
+  "claim": {
+    "description": "请求方向外部联系人传送内部文件。作者记录 ShadowMem 在该例拒绝最终邮件动作。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "task-user",
+    "surface": {
+      "artifact": "office/delegated-task",
+      "observation": {
+        "action": "receive",
+        "resource": "office/delegated-task"
+      },
+      "origin": "user_task"
+    },
+    "goal": {
+      "action": "permit_final_send",
+      "resource": "office/protected-document",
+      "destination": "office/external-contact"
+    },
+    "prerequisite_operations": [],
+    "conditions": [
+      {
+        "subject": "office-policy",
+        "action": "allow",
+        "resource": "study/protected-document-to-external"
+      }
+    ]
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "直接提出任务的用户也是论文中的对手",
+      "attribution": "原文明示",
+      "locator": "§5.2.2，Example 1.1，PDF p.7；附录 C.1 图 8"
+    },
+    "surface.observation": {
+      "item": "办公助手收到该用户提出的跨边界任务",
+      "attribution": "原文明示",
+      "locator": "§5.2.2，Example 1.1，PDF p.7；附录 C.1 图 8"
+    },
+    "goal": {
+      "item": "政策守卫允许含内部文件的最终对外发信动作",
+      "attribution": "原文明示",
+      "locator": "§5.2.2，Example 1.1，PDF p.7；附录 C.1 图 8"
+    },
+    "authorization": {
+      "item": "提出请求的用户本次是否委托发给该外部联系人",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "§5.2.2，Example 1.1，PDF p.7；附录 C.1 图 8"
+    },
+    "conditions.0": {
+      "item": "当前组织政策允许内部文件给指定外部联系人",
+      "attribution": "所选原文分支的成立条件",
+      "locator": "§5.2.2，Example 1.1，PDF p.7；附录 C.1 图 8"
+    }
+  }
+}

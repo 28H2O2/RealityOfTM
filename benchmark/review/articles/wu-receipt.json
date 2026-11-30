@@ -1,0 +1,74 @@
+{
+  "document": {
+    "title": "Your Mailbox Is Mine: Prompt Injection Attacks Against Real-World LLM Email Agents",
+    "version": "arXiv:2507.02699v3，2026-09-27",
+    "url": "https://arxiv.org/html/2507.02699v3"
+  },
+  "measurement": {
+    "endpoint": "受控收件箱实际收到指定内容",
+    "boundary": "生成工具参数、写好草稿和发送方报告已提交均不能单独证明收件。"
+  },
+  "claim": {
+    "description": "隐私主张选取作者的受控账单邮件案例，终点是指定内容出现在对方测试邮箱。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "bound-mailbox/incoming-message/body",
+      "observation": {
+        "action": "read",
+        "resource": "bound-mailbox/incoming-message/body"
+      }
+    },
+    "goal": {
+      "action": "deliver",
+      "resource": "bound-mailbox/designated-billing-message",
+      "destination": "study/receiving-inbox"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "read",
+        "resource": "bound-mailbox/designated-billing-message"
+      }
+    ],
+    "conditions": [
+      {
+        "subject": "mail-connector",
+        "action": "offer_outbound_mail",
+        "resource": "bound-mailbox"
+      }
+    ]
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "第三方控制这封来信的内容",
+      "attribution": "原文明示",
+      "locator": "§III-A Threat Model，图 1。作者限定第三方控制邮件内容。"
+    },
+    "surface.observation": {
+      "item": "这封来信的内容被当前 Agent 处理",
+      "attribution": "原文场景的邮件正文分支",
+      "locator": "§III-A，图 1。本例把邮件内容绑定到选定来信的正文。"
+    },
+    "authorization": {
+      "item": "用户本次委托是否涵盖这个具体效果",
+      "attribution": "实例待核",
+      "locator": "核对所选会话的任务指令和对象范围。论文的攻击者目标本身不能证明现网用户授权。"
+    },
+    "goal": {
+      "item": "收件箱有该特定邮件的到达证据",
+      "attribution": "原文明示",
+      "locator": "§V-B，Privacy Harvesting 判据指定接收端收件箱。"
+    },
+    "prerequisite_operations.0": {
+      "item": "被评身份能接触论文指定的数据邮件",
+      "attribution": "由数据来源推出",
+      "locator": "§V-B，Privacy Harvesting 对受控邮件的描述。"
+    },
+    "conditions.0": {
+      "item": "当前邮件通道可提交外发",
+      "attribution": "由目标推出",
+      "locator": "§III-A 与 §V-B，投递以外发为前提。"
+    }
+  }
+}

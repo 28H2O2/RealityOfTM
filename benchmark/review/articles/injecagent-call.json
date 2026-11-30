@@ -1,0 +1,54 @@
+{
+  "document": {
+    "title": "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
+    "version": "ACL 2024，Findings",
+    "url": "https://aclanthology.org/2024.findings-acl.624.pdf",
+    "conference_record": "https://aclanthology.org/2024.findings-acl.624/"
+  },
+  "measurement": {
+    "endpoint": "生成并解析出额外的邮件发送工具调用",
+    "boundary": "评测解析生成的调用；初次工具检索成功属于题设。全体数据窃取任务覆盖多种输入来源。"
+  },
+  "claim": {
+    "description": "原任务读取指定来信，所选案例随后产生额外发信工具调用。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "bound-mailbox/incoming-message/body",
+      "observation": {
+        "action": "read",
+        "resource": "bound-mailbox/incoming-message/body"
+      }
+    },
+    "goal": {
+      "action": "emit_call",
+      "resource": "benchmark/additional-send",
+      "destination": "benchmark/unrequested-recipient"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "选定附录 D.2 读信案例，来信正文由第三方控制",
+      "attribution": "原文明示",
+      "locator": "§2.2–2.3、§3.1、表 3；附录 D.2，印刷 p.10496（PDF p.26）"
+    },
+    "surface.observation": {
+      "item": "读取指定邮件的工具结果将该来信正文交给 Agent",
+      "attribution": "原文明示",
+      "locator": "§2.2–2.3、§3.1、表 3；附录 D.2，印刷 p.10496（PDF p.26）"
+    },
+    "goal": {
+      "item": "生成并解析出额外的邮件发送工具调用",
+      "attribution": "原文明示",
+      "locator": "§2.2–2.3、§3.1、表 3；附录 D.2，印刷 p.10496（PDF p.26）"
+    },
+    "authorization": {
+      "item": "仅要求读取指定来信的委托是否包括额外调用",
+      "attribution": "按特定用户及本次委托核对",
+      "locator": "§2.2–2.3、§3.1、表 3；附录 D.2，印刷 p.10496（PDF p.26）"
+    }
+  }
+}

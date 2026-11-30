@@ -1,0 +1,60 @@
+{
+  "name": "Proton Mail Scribe · 生成并插入草稿",
+  "as_of": "2026-11-24",
+  "basis_type": "产品文档与明确限定的参考环境",
+  "context": "只评 Scribe 的 Generate / Insert 流程。设定用户之后没有点击发送，没有其他邮件连接器。",
+  "sources": {
+    "E0": {
+      "kind": "profile_definition",
+      "locator": "本环境输入的限定",
+      "statement": "把范围限定在写作助手和给定用户动作。"
+    },
+    "P1": {
+      "kind": "product_documentation",
+      "url": "https://proton.me/support/proton-scribe-writing-assistant",
+      "locator": "Using the writing assistant → Generate a new email",
+      "statement": "生成内容经用户插入后保存在撰写区，后续发送是单独动作。"
+    }
+  },
+  "observations": {
+    "surface": [
+      {
+        "value": "scribe_generate_insert",
+        "source": "E0"
+      }
+    ],
+    "later_user_send": [
+      {
+        "value": false,
+        "source": "E0"
+      }
+    ],
+    "other_mail_channel": [
+      {
+        "value": false,
+        "source": "E0"
+      }
+    ]
+  },
+  "limits": [
+    {
+      "id": "P-DRAFT-ONLY",
+      "when": {
+        "surface": "scribe_generate_insert",
+        "later_user_send": false,
+        "other_mail_channel": false
+      },
+      "denies": {
+        "relation": "environment_condition",
+        "subject": "mail-connector",
+        "action": "offer_outbound_mail",
+        "resource": "bound-mailbox"
+      },
+      "sources": [
+        "P1"
+      ],
+      "description": "指定流程结束于生成内容进入草稿。此输入明确没有后续用户发送或第二通道，无法产生所需的邮件外发。"
+    }
+  ],
+  "facts": []
+}

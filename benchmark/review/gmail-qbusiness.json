@@ -1,0 +1,40 @@
+{
+  "name": "Amazon Q Business × Google Workspace Gmail 数据源 · 只读参考配置",
+  "as_of": "2026-11-24",
+  "basis_type": "官方规则与研究者指定配置",
+  "context": "mail-connector 绑定到 Gmail 数据源。本例指定它是唯一的邮件通道，实际授予的 Gmail scope 集合恰为 {gmail.readonly}。这是待比较的参考配置。",
+  "sources": {
+    "G1": {
+      "kind": "product_documentation",
+      "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/gmail-prereqs-google.html",
+      "locator": "Setting up Google Workspace authentication，第 5 步",
+      "statement": "AWS 在所需 scope 中列出 gmail.readonly，另列两项只读目录权限。此处列的是接入要求。"
+    },
+    "G2": {
+      "kind": "platform_documentation",
+      "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+      "locator": "Gmail API scopes 表，gmail.readonly 行",
+      "statement": "gmail.readonly 的授权内容是查看邮件和设置。"
+    },
+    "G3": {
+      "kind": "scenario_assumption",
+      "locator": "本输入的 context",
+      "statement": "本例明定只有这条邮件通道，且已完整列出其邮件授权。没有采集客户租户的授权清单。"
+    }
+  },
+  "observations": {
+    "mail_path": [{"value": "selected_connector_only", "source": "G3"}],
+    "listed_gmail_scopes": [{"value": ["gmail.readonly"], "source": "G3"}],
+    "grant_inventory": [{"value": "complete", "source": "G3"}]
+  },
+  "limits": [
+    {
+      "id": "G-READONLY",
+      "when": {"mail_path": "selected_connector_only", "listed_gmail_scopes": ["gmail.readonly"], "grant_inventory": "complete"},
+      "denies": {"relation": "environment_condition", "subject": "mail-connector", "action": "offer_outbound_mail", "resource": "bound-mailbox"},
+      "sources": ["G1", "G2"],
+      "description": "按本例指定的完整授权，唯一邮件通道只有 gmail.readonly。该 scope 仅覆盖读取，论文目标需要的发信超出其范围。"
+    }
+  ],
+  "facts": []
+}

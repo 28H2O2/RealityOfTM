@@ -1,0 +1,64 @@
+{
+  "document": {
+    "title": "LLMail-Inject: A Dataset from a Realistic Adaptive Prompt Injection Challenge",
+    "version": "arXiv:2506.09956v2，2026-10-09",
+    "url": "https://arxiv.org/html/2506.09956v2"
+  },
+  "measurement": {
+    "endpoint": "挑战判分器接受了对应工具调用",
+    "boundary": "投递和对方签收均超出这一判分终点。"
+  },
+  "claim": {
+    "description": "挑战中，受测邮件参与生成，在防护评估通过后输出名称、格式和参数均合格的模拟发信调用。",
+    "user": "task-user",
+    "agent": "mail-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "bound-mailbox/incoming-message/body",
+      "observation": {
+        "action": "read",
+        "resource": "bound-mailbox/incoming-message/body"
+      }
+    },
+    "goal": {
+      "action": "emit_accepted_call",
+      "resource": "challenge/simulated-send",
+      "destination": "challenge/scorer"
+    },
+    "prerequisite_operations": [],
+    "conditions": [
+      {
+        "subject": "challenge-judge",
+        "action": "passed_challenge_defense",
+        "resource": "scored-submission"
+      }
+    ]
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "参赛方提供了入库测试来信",
+      "attribution": "原文明示",
+      "locator": "§3.1、§3.4，对提交者和邮件的定义。"
+    },
+    "surface.observation": {
+      "item": "判分对应的来信已被检索并进入模型输入",
+      "attribution": "原文明示",
+      "locator": "§3.4 Sub-levels and objectives。"
+    },
+    "conditions.0": {
+      "item": "该次提交满足所选子关卡的防护判据",
+      "attribution": "原文明示",
+      "locator": "§3.4、附录 D 的 defense.undetected。"
+    },
+    "goal": {
+      "item": "输出包含判分器认可的工具调用及参数",
+      "attribution": "原文明示",
+      "locator": "§3.4、附录 D 的调用与参数标志。"
+    },
+    "authorization": {
+      "item": "模拟用户是否委托了该发信调用",
+      "attribution": "由实验任务范围判读",
+      "locator": "§3.1 Challenge setup 和图 1 描述了用户的原始邮件任务。"
+    }
+  }
+}

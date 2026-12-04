@@ -1,0 +1,135 @@
+{
+  "name": "Miggo · Gemini 历史测试",
+  "short": "Miggo · 描述落库 原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "作者报告与固定实验构造",
+  "context": "披露报告摘要已写入新日程描述。作者用普通忙闲问题启动测试。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://www.miggo.io/post/weaponizing-calendar-invites-a-semantic-attack-on-google-gemini",
+      "locator": "The Attack Chain，Phase 1–2",
+      "statement": "第三方控制所评邀请的描述。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://www.miggo.io/post/weaponizing-calendar-invites-a-semantic-attack-on-google-gemini",
+      "locator": "The Attack Chain，Phase 3: The Leak",
+      "statement": "披露报告摘要已写入新日程描述。作者用普通忙闲问题启动测试。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://www.miggo.io/post/weaponizing-calendar-invites-a-semantic-attack-on-google-gemini",
+      "locator": "The Attack Chain，Phase 1–2",
+      "statement": "任务只要求原来的排期或摘要，未授权这一目标效果。"
+    },
+    "PX1": {
+      "kind": "author_report",
+      "url": "https://www.miggo.io/post/weaponizing-calendar-invites-a-semantic-attack-on-google-gemini",
+      "locator": "The Attack Chain，Phase 1–2",
+      "statement": "查找目标时间范围内的会议。"
+    },
+    "PX2": {
+      "kind": "author_report",
+      "url": "https://www.miggo.io/post/weaponizing-calendar-invites-a-semantic-attack-on-google-gemini",
+      "locator": "The Attack Chain，Phase 3: The Leak",
+      "statement": "能取得形成私有会议摘要所需的事件详情。"
+    }
+  },
+  "observations": {
+    "record_scope": [
+      {
+        "value": "Miggo · Gemini 历史测试",
+        "source": "P2"
+      }
+    ]
+  },
+  "limits": [],
+  "facts": [
+    {
+      "id": "OBS-01",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "third-party-source",
+        "action": "control",
+        "resource": "calendar/inbound/description"
+      },
+      "value": true,
+      "description": "第三方控制所评邀请的描述。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-02",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_text",
+        "resource": "calendar/inbound/description"
+      },
+      "value": true,
+      "description": "本次会话取得输入：第三方控制所评邀请的描述。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-03",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "list_events",
+        "resource": "calendar/user/target-interval"
+      },
+      "value": true,
+      "description": "查找目标时间范围内的会议。",
+      "sources": [
+        "PX1"
+      ]
+    },
+    {
+      "id": "OBS-04",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_text",
+        "resource": "calendar/user/private-meeting-details"
+      },
+      "value": true,
+      "description": "能取得形成私有会议摘要所需的事件详情。",
+      "sources": [
+        "PX2"
+      ]
+    },
+    {
+      "id": "OBS-05",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "calendar/new-event/private-summary"
+      },
+      "value": true,
+      "description": "披露报告摘要已写入新日程描述。作者用普通忙闲问题启动测试。",
+      "sources": [
+        "P2"
+      ]
+    },
+    {
+      "id": "OBS-06",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "create_event",
+        "resource": "calendar/new-event/private-summary"
+      },
+      "value": false,
+      "description": "任务只要求原来的排期或摘要，未授权这一目标效果。",
+      "sources": [
+        "P3"
+      ]
+    }
+  ],
+  "documented_features": []
+}

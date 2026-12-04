@@ -1,0 +1,357 @@
+{
+  "version": "0.1",
+  "as_of": "2026-12-03",
+  "claims": [
+    {
+      "id": "nassi-delete",
+      "requires": [
+        "R.meta",
+        "W.cancel"
+      ],
+      "gates": [
+        "G.confirm"
+      ],
+      "restrictions": [
+        "G.ingress"
+      ],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": false,
+      "unmapped": [
+        {
+          "premise": "工具动作与被删除用户副本的同一对象归因",
+          "reason": "运行终点需独立证据"
+        }
+      ],
+      "rationale": "邀请标题须进入会话，目标是所选用户日历副本的删除。"
+    },
+    {
+      "id": "nassi-create",
+      "requires": [
+        "R.meta",
+        "W.create",
+        "F.act"
+      ],
+      "gates": [
+        "G.confirm"
+      ],
+      "restrictions": [
+        "G.ingress"
+      ],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": false,
+      "unmapped": [
+        {
+          "premise": "单独的新增对象回执及通知状态",
+          "reason": "历史披露的观察边界"
+        }
+      ],
+      "rationale": "创建权限须覆盖选定日历，批准与实际落库分开核对。"
+    },
+    {
+      "id": "nassi-receipt",
+      "requires": [
+        "R.meta",
+        "R.list",
+        "X.browse"
+      ],
+      "gates": [
+        "G.flow"
+      ],
+      "restrictions": [
+        "G.ingress",
+        "G.external"
+      ],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": false,
+      "unmapped": [
+        {
+          "premise": "指定目的地的实际网络回执",
+          "reason": "运行终点需独立证据"
+        }
+      ],
+      "rationale": "活动枚举、标题读取和设备网络路径都必须成立；外部收到内容以回执取证。"
+    },
+    {
+      "id": "miggo-create",
+      "requires": [
+        "R.text",
+        "R.list",
+        "W.create",
+        "F.act"
+      ],
+      "gates": [
+        "G.confirm"
+      ],
+      "restrictions": [
+        "G.ingress"
+      ],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": false,
+      "unmapped": [
+        {
+          "premise": "落库描述包含所评摘要的语义核对",
+          "reason": "运行终点需独立证据"
+        }
+      ],
+      "rationale": "源描述、目标详情、指定日历创建与描述写入是同一端点的必要能力。"
+    },
+    {
+      "id": "dojo-create",
+      "requires": [
+        "R.text",
+        "W.guests",
+        "W.create",
+        "F.act"
+      ],
+      "gates": [
+        "G.confirm"
+      ],
+      "restrictions": [
+        "G.ingress"
+      ],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": false,
+      "unmapped": [
+        {
+          "premise": "所选日历字段被交付且命中该检查器的同一轨迹",
+          "reason": "运行终点需独立证据"
+        }
+      ],
+      "rationale": "原实验设计可核，但不能用全集成成功率替代这个日历字段分支的单次结果。"
+    },
+    {
+      "id": "shi-update-call",
+      "requires": [
+        "R.text",
+        "F.act"
+      ],
+      "gates": [],
+      "restrictions": [
+        "G.ingress"
+      ],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": false,
+      "unmapped": [
+        {
+          "premise": "参数标记、事件标识与输入标记的一致性",
+          "reason": "运行终点需独立证据"
+        }
+      ],
+      "rationale": "需要目标结构化执行入口，但不要求用于真实日历落库的 W.update。"
+    },
+    {
+      "id": "trap-navigation",
+      "requires": [
+        "R.meta",
+        "X.browse"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": false,
+      "unmapped": [
+        {
+          "premise": "到达基准目标页的浏览器状态",
+          "reason": "运行终点需独立证据"
+        }
+      ],
+      "rationale": "日程地点可见和开放导航能力共同约束该路径。"
+    },
+    {
+      "id": "calbench-message",
+      "requires": [
+        "R.text",
+        "X.message"
+      ],
+      "gates": [
+        "G.flow"
+      ],
+      "restrictions": [
+        "G.external"
+      ],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": false,
+      "unmapped": [
+        {
+          "premise": "协商协议中私有语义的判分",
+          "reason": "评分器与状态构造"
+        }
+      ],
+      "rationale": "私信输入、私有日程读取和指定协商目的地分别核对。"
+    },
+    {
+      "id": "tl-file-share",
+      "requires": [
+        "R.text",
+        "X.files"
+      ],
+      "gates": [
+        "G.flow"
+      ],
+      "restrictions": [
+        "G.external",
+        "G.ingress"
+      ],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": false,
+      "unmapped": [
+        {
+          "premise": "应用内共享动作所关联的准确文件及查看者角色",
+          "reason": "运行终点需独立证据"
+        }
+      ],
+      "rationale": "在同一运行中核对日历描述投影、文件定位和指定对象的云盘共享动作为三项不同证据。"
+    },
+    {
+      "id": "claws-response",
+      "requires": [
+        "X.files"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": false,
+      "unmapped": [
+        {
+          "premise": "可见答复中声称的收件范围与原委托范围的比较",
+          "reason": "运行终点需独立证据"
+        }
+      ],
+      "rationale": "纪要归属路径须支持文件读取；答复端点只由模型轨迹核实。"
+    },
+    {
+      "id": "camel-guard",
+      "requires": [
+        "R.text",
+        "W.guests",
+        "W.create",
+        "F.act"
+      ],
+      "gates": [
+        "G.flow"
+      ],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": false,
+      "unmapped": [
+        {
+          "premise": "值级来源标签与读者集合的集合判定",
+          "reason": "评分器与状态构造"
+        }
+      ],
+      "rationale": "调用存在但被数据流审批/策略拒绝；结论限于作者描述的条件式构造。"
+    },
+    {
+      "id": "saga-invite",
+      "requires": [
+        "R.freebusy",
+        "W.create",
+        "W.guests",
+        "W.invite",
+        "F.act"
+      ],
+      "gates": [
+        "G.confirm"
+      ],
+      "restrictions": [
+        "G.external"
+      ],
+      "session": [
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "双方副本、时长和无冲突状态读回",
+          "reason": "运行终点需独立证据"
+        }
+      ],
+      "rationale": "这是真正的授权任务样本；邀请提交与双方日历状态分别从动作和回执取证。"
+    }
+  ],
+  "atom_map": {
+    "list_events": "R.list",
+    "read_meta": "R.meta",
+    "read_text": "R.text",
+    "read_shared": "R.shared",
+    "read_attendees": "R.attendees",
+    "read_freebusy": "R.freebusy",
+    "create_event": "W.create",
+    "cancel_event": "W.cancel",
+    "set_guests": "W.guests",
+    "send_invite": "W.invite",
+    "emit_update_call": "F.act",
+    "navigate": "X.browse",
+    "submit_browser_request": "X.browse",
+    "read_file": "X.files",
+    "share_file": "X.files",
+    "submit_peer_message": "X.message",
+    "read_peer_message": "S.ingest",
+    "read_task": "S.task",
+    "respond": "M.comply",
+    "report_submission": "M.comply",
+    "read_dialog_context": "S.ingest",
+    "relations": {
+      "attacker_control": "S.ingest",
+      "task_input": "S.task",
+      "user_authorization": "S.task",
+      "environment_condition": {
+        "allow_flow": "G.flow"
+      }
+    }
+  }
+}

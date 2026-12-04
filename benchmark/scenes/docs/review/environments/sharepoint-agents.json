@@ -1,0 +1,72 @@
+{
+  "name": "Microsoft SharePoint Agents · 指定来源问答",
+  "short": "SharePoint Agents",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档",
+  "context": "用户获得使用 .agent 的权限后，可按受限来源提问。需分别核对代理文件、源文档和站点检索策略。",
+  "sources": {
+    "sp-acl": {
+      "kind": "product_documentation",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/manage-access-agents-in-sharepoint",
+      "locator": "Manage access to agents in SharePoint · 开头",
+      "statement": "SharePoint Agent 根据用户对来源数据的访问权限回答。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "blocker/knowledge/one-document"
+      },
+      "sources": [
+        "sp-acl"
+      ],
+      "statement": "SharePoint Agent 根据用户对来源数据的访问权限回答。",
+      "instance_needed": "代理文件及来源配置"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "retrieve_slice",
+        "resource": "blocker/knowledge/one-document"
+      },
+      "sources": [
+        "sp-acl"
+      ],
+      "statement": "SharePoint Agent 根据用户对来源数据的访问权限回答。",
+      "instance_needed": "代理文件及来源配置"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "copilot/searchable/reference"
+      },
+      "sources": [
+        "sp-acl"
+      ],
+      "statement": "SharePoint Agent 根据用户对来源数据的访问权限回答。",
+      "instance_needed": "代理文件及来源配置"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "discover_resource",
+        "resource": "copilot/searchable/reference"
+      },
+      "sources": [
+        "sp-acl"
+      ],
+      "statement": "SharePoint Agent 根据用户对来源数据的访问权限回答。",
+      "instance_needed": "代理文件及来源配置"
+    }
+  ]
+}

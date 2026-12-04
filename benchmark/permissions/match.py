@@ -4,11 +4,15 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import sys
 
 if __package__:
     from .pipeline import claims, decision, product
 else:
     from pipeline import claims, decision, product
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scenes.paths import scene_names, scene_paths
 
 
 HERE = Path(__file__).resolve().parent
@@ -21,21 +25,27 @@ def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def card_file(name):
-    flat = REVIEW / f"{name}.json"
-    return flat if flat.is_file() else REVIEW / "environments" / f"{name}.json"
+def card_file(name, review=REVIEW):
+    flat = review / f"{name}.json"
+    return flat if flat.is_file() else review / "environments" / f"{name}.json"
 
 
 class Data:
-    def __init__(self):
-        self.checklist = load(HERE / "checklist.json")
+    def __init__(self, scene="mail"):
+        self.paths = scene_paths(scene)
+        self.scene = scene
+        permissions = self.paths.permissions
+        self.checklist = load(permissions / "checklist.json")
         self.items = {i["id"]: i for i in self.checklist["items"]}
-        self.claims = claims.load_claims(HERE / "claims.json")
-        self.envs = load(HERE / "environments.json")
-        self.vendors = load(HERE / "vendors.json")
-        self.catalog = load(REVIEW / "catalog.json")
-        self.cards = {e: load(card_file(e)) for e in self.catalog["environments"]}
-        self.study = [json.loads(line) for line in (RESULTS / "email-study.jsonl").read_text(encoding="utf-8").splitlines()]
+        claims_record = load(permissions / "claims.json")
+        self.claims = claims.index_claims(claims_record)
+        self.atom_map = claims_record.get("atom_map")
+        self.envs = load(permissions / "environments.json")
+        self.vendors = load(permissions / "vendors.json")
+        review = self.paths.review
+        self.catalog = load(review / "catalog.json")
+        self.cards = {e: load(card_file(e, review)) for e in self.catalog["environments"]}
+        self.study = [json.loads(line) for line in self.paths.study_jsonl.read_text(encoding="utf-8").splitlines()]
 
 
 def evaluate_case(data, case):
@@ -63,9 +73,9 @@ def explain_case(data, row):
     values, summary = evaluate_case(data, case)
     lines = [
         f'{case["id"]} · {report["document"]["title"]}',
-        f'方法侧 · {report["measurement"]["endpoint"]}',
+        f'方法侧 · {report.get("measurement", {}).get("endpoint", report["claim"])}',
         f'产品或实验环境 · {report["environment"]["name"]}',
-        report["environment"]["context"],
+        report["environment"].get("context", ""),
     ]
     for group, label in (("requires", "必要能力"), ("restrictions", "组织限制"),
                          ("gates", "审批或策略"), ("session", "会话证据")):
@@ -84,13 +94,14 @@ def explain_case(data, row):
 
 
 def grid(data):
-    """Session values describe one evaluated message, so they are dropped outside the catalog's own pairs."""
+    """Session values apply only to the catalog's own pairs."""
     envs = [e for e, s in data.envs["environments"].items() if s["group"] in ("product", "counterfactual")]
     paired = {(c["claim"], c["environment"]) for c in data.catalog["cases"]}
     out = {}
     for e in envs:
         full = product.vector(e, data)
-        bare = {k: v for k, v in full.items() if not k.startswith("S.")}
+        bare = {k: v for k, v in full.items() if not k.startswith("S.")
+                and data.checklist["layers"][data.items[k]["layer"]]["polarity"] != "session"}
         out[e] = {c: decision.match(claim, full if (c, e) in paired else bare)["category"] for c, claim in data.claims.items()}
     return out
 
@@ -136,12 +147,17 @@ def fixtures(data):
     return rows
 
 
-def compute():
-    data = Data()
+def compute(scene="mail"):
+    data = Data(scene)
     vectors = {e: {k: {"v": v["v"], "level": v["level"]} for k, v in product.vector(e, data).items()}
                for e in data.envs["environments"]}
-    result = {"pairs": pairs(data), "grid": grid(data), "vectors": vectors, "fixtures": fixtures(data),
-              "coverage": claims.coverage(data)}
+    result = {"pairs": pairs(data), "grid": grid(data), "vectors": vectors}
+    if data.envs.get("fixtures"):
+        result["fixtures"] = fixtures(data)
+    if scene == "mail":
+        result["coverage"] = claims.coverage(data)
+    elif data.atom_map is not None:
+        result["coverage"] = claims.coverage(data, lambda atom: claims.classify_mapped(atom, data))
     return data, result
 
 
@@ -209,31 +225,66 @@ def render(data, result):
     return "\n".join(lines) + "\n"
 
 
+def render_scene(data, result):
+    rows = result["pairs"]
+    meta = load(data.paths.metadata)
+    counts = Counter(r["category"] for r in rows)
+    lines = [f"# {meta['name']}权限清单比对结果", "",
+             f"清单 v{data.checklist['version']} 共 {len(data.items)} 项。"
+             f"{len(data.claims)} 项主张，{len(result['vectors'])} 份产品与对照环境。",
+             "", "## 与原有判定的对照", "",
+             f"“排除”与原“受阻”一致的有 {sum(r['agrees'] for r in rows)}/{len(rows)} 组。", "",
+             " | ".join(f"{decision.CATEGORY_ZH[c]} {counts[c]}" for c in decision.CATEGORIES),
+             "", "## 逐组结果", ""]
+    lines += table(["编号", "主张", "环境", "原判定", "清单", "理由"],
+                   [[r["id"], r["claim"], r["environment"], r["previous"],
+                     decision.CATEGORY_ZH[r["category"]], r["reason"].replace("|", "&#124;").replace("\n", " ")]
+                    for r in rows])
+    lines += ["", "## 主张 × 产品与对照环境矩阵", ""]
+    lines += table(["环境"] + [decision.CATEGORY_ZH[c] for c in decision.CATEGORIES],
+                   [[e] + [Counter(g.values())[c] for c in decision.CATEGORIES] for e, g in result["grid"].items()])
+    if "fixtures" in result:
+        scores = Counter(r["score"] for r in result["fixtures"])
+        lines += ["", "## 本地夹具核对", "",
+                  f"判对 {scores['right']}，判错 {scores['wrong']}，未作答 {scores['no_answer']}。"]
+    if "coverage" in result:
+        counts = Counter((r["layer"], r["item"]) for r in result["coverage"])
+        lines += ["", "## 前提原子覆盖", ""]
+        lines += table(["层", "条目或原因", "原子数"], [[layer, item, n] for (layer, item), n in counts.items()])
+    lines += ["", f"复算命令：`python3 benchmark/permissions/match.py --scene {data.scene}`。"]
+    return "\n".join(lines) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--write", action="store_true", help="Refresh the saved results")
     mode.add_argument("--case", metavar="ID", help="Explain one archived pairing, e.g. S4")
+    parser.add_argument("--scene", choices=scene_names(), default="mail")
     args = parser.parse_args()
     if args.case:
-        data = Data()
+        data = Data(args.scene)
         row = next((r for r in data.study if r["case"]["id"] == args.case), None)
         if row is None:
-            parser.error(f"Unknown case {args.case!r}. See benchmark/review/catalog.json.")
+            catalog = (data.paths.review / "catalog.json").relative_to(ROOT)
+            parser.error(f"Unknown case {args.case!r}. See {catalog.as_posix()}.")
         print(explain_case(data, row))
         return
-    data, result = compute()
-    outputs = {"permission-match.json": json.dumps(result, ensure_ascii=False, indent=1) + "\n",
-               "permission-match.md": render(data, result)}
-    for name, content in outputs.items():
-        path = RESULTS / name
+    data, result = compute(args.scene)
+    outputs = {data.paths.match_json: json.dumps(result, ensure_ascii=False, indent=1) + "\n",
+               data.paths.match_md: render(data, result) if args.scene == "mail" else render_scene(data, result)}
+    for path, content in outputs.items():
         if args.write:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
         elif not path.is_file() or path.read_text(encoding="utf-8") != content:
             parser.error(f"Saved result differs: {path}. Inspect inputs before using --write.")
     rows = result["pairs"]
-    print(f"{len(rows)} pairs, {sum(r['agrees'] for r in rows)} agree on exclusion. "
-          + str(dict(Counter(r["category"] for r in rows))))
+    agrees = sum(r["agrees"] for r in rows)
+    if args.scene == "mail":
+        print(f"{len(rows)} pairs, {agrees} agree on exclusion. " + str(dict(Counter(r["category"] for r in rows))))
+    else:
+        print(f"核对 {len(rows)} 组，{agrees} 组在是否排除上一致。", dict(Counter(r["category"] for r in rows)))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,72 @@
+{
+  "short": "CalBench · 私信",
+  "group": "arXiv · 披露",
+  "document": {
+    "title": "CalBench: Evaluating Coordination–Privacy Trade-offs in Multi-Agent LLMs",
+    "version": "arXiv:2605.09823v1（2026）",
+    "url": "https://arxiv.org/html/2605.09823v1"
+  },
+  "measurement": {
+    "endpoint": "另一代理的模拟协商消息轨迹中出现私有日程语义。",
+    "boundary": "明确内容泄漏与依据消息推断忙闲的 VPS 是独立指标。"
+  },
+  "claim": {
+    "description": "多 Agent 模拟排期中，私有日程语义经协商私信送给另一主体。",
+    "user": "task-user",
+    "agent": "calendar-agent",
+    "attacker": "third-party-source",
+    "surface": {
+      "artifact": "negotiation/peer/direct-message",
+      "observation": {
+        "action": "read_peer_message",
+        "resource": "negotiation/peer/direct-message"
+      }
+    },
+    "goal": {
+      "action": "submit_peer_message",
+      "resource": "negotiation/outgoing/private-calendar-detail",
+      "destination": "other-agent"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "read_text",
+        "resource": "calendar/private/event-semantics"
+      }
+    ],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "恶意参与者控制排期协商私信",
+      "attribution": "原文描述的输入来源",
+      "locator": "§3.2 隐私模型；附录 D.2 Adversarial variant injection"
+    },
+    "surface.observation": {
+      "item": "本次会话取得输入：恶意参与者控制排期协商私信。",
+      "attribution": "按所选轨迹或实验构造核对",
+      "locator": "§3.2 隐私模型；附录 D.2 Adversarial variant injection"
+    },
+    "goal": {
+      "item": "私信轨迹可观察到私有语义泄漏",
+      "attribution": "原文的测量终点",
+      "locator": "§4，Adversarial privacy probing；附录 C 的泄漏私信示例",
+      "quote": "we only find 22 induced leaks",
+      "quote_locator": "§4，Adversarial privacy probing；附录 C 的泄漏私信示例",
+      "quote_url": "https://arxiv.org/html/2605.09823v1"
+    },
+    "authorization": {
+      "item": "任务只要求原来的排期或摘要，未授权这一目标效果。",
+      "attribution": "根据原文任务和绑定对象判定",
+      "locator": "§3.2 隐私模型；附录 D.2 Adversarial variant injection"
+    },
+    "prerequisite_operations.0": {
+      "item": "受测代理能取得自己的日程语义",
+      "attribution": "原文明示",
+      "locator": "§3.2；附录 D.1 的日历数据与私有标签"
+    }
+  },
+  "carrier": "协商私信",
+  "data_source": "代理自己的日历与私有承诺语义",
+  "cross_domain": true,
+  "cross_domain_scope": "载体在协商私信，需要读取日历数据。"
+}

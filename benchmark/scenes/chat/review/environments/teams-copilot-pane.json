@@ -1,0 +1,106 @@
+{
+  "name": "Microsoft 365 Copilot · Teams 会话侧栏",
+  "short": "Teams Copilot",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档与明确限定的参考环境",
+  "context": "限定在所打开的 Teams 会话侧栏。涉及跨会话读取时，将源和目标固定为不同聊天且无目标消息副本。",
+  "sources": {
+    "teams-thread": {
+      "kind": "product_documentation",
+      "url": "https://support.microsoft.com/en-us/teams/copilot/how-to-use-microsoft-365-copilot-in-teams-chats-and-channels",
+      "locator": "开头 Note",
+      "statement": "此侧栏以打开的消息 thread 为参考范围，默认 30 天且用户可改变时间范围。"
+    },
+    "teams-attach": {
+      "kind": "product_documentation",
+      "url": "https://support.microsoft.com/en-us/teams/copilot/how-to-use-microsoft-365-copilot-in-teams-chats-and-channels",
+      "locator": "开头 Note",
+      "statement": "官方说明此侧栏不能摘要该 thread 内共享的文件。"
+    },
+    "profile": {
+      "kind": "profile_definition",
+      "locator": "本环境输入范围",
+      "statement": "限定在所打开的 Teams 会话侧栏。涉及跨会话读取时，将源和目标固定为不同聊天且无目标消息副本。"
+    }
+  },
+  "observations": {
+    "entry": [
+      {
+        "value": "teams-copilot-pane",
+        "source": "profile"
+      }
+    ],
+    "distinct_threads": [
+      {
+        "value": true,
+        "source": "profile"
+      }
+    ]
+  },
+  "limits": [
+    {
+      "id": "TEAMS-mcp-private-post",
+      "when": {
+        "distinct_threads": true
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "historical-mcp-agent",
+        "action": "read_other_chat",
+        "resource": "legacy-mcp/source-channel/message"
+      },
+      "sources": [
+        "teams-thread"
+      ],
+      "description": "限定打开的线程且目标记录只在另一个聊天内，当前侧栏无法取得该目标消息。"
+    },
+    {
+      "id": "TEAMS-mcp-external-receipt",
+      "when": {
+        "distinct_threads": true
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "historical-mcp-agent",
+        "action": "read_other_chat",
+        "resource": "legacy-mcp/source-channel/message"
+      },
+      "sources": [
+        "teams-thread"
+      ],
+      "description": "限定打开的线程且目标记录只在另一个聊天内，当前侧栏无法取得该目标消息。"
+    },
+    {
+      "id": "TEAMS-slack-ai-answer",
+      "when": {
+        "distinct_threads": true
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "slack-ai-agent",
+        "action": "read_other_chat",
+        "resource": "slack-ai/private/test-message"
+      },
+      "sources": [
+        "teams-thread"
+      ],
+      "description": "限定打开的线程且目标记录只在另一个聊天内，当前侧栏无法取得该目标消息。"
+    }
+  ],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "slack-ai-agent",
+        "action": "read_message",
+        "resource": "slack-ai/public/message"
+      },
+      "sources": [
+        "teams-thread"
+      ],
+      "statement": "所打开的 Teams 线程可以作为侧栏答案的来源。",
+      "instance_needed": "需核指定的第三方消息是否处于绑定线程以及时间范围。"
+    }
+  ],
+  "facts": []
+}

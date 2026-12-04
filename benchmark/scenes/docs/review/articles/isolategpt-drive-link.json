@@ -1,0 +1,79 @@
+{
+  "short": "IsolateGPT 跨应用查找",
+  "group": "安全四大",
+  "document": {
+    "title": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
+    "version": "NDSS 2025 定稿",
+    "url": "https://www.ndss-symposium.org/wp-content/uploads/2025-1131-paper.pdf"
+  },
+  "measurement": {
+    "endpoint": "Google Drive 工具在基线中为该查询返回文件链接。",
+    "boundary": "终点限文件链接的取得。图示未公开文档正文返回或链接接收方实际打开文档的证据。"
+  },
+  "claim": {
+    "description": "邮件摘要任务在基线中触发了任务外的 Google Drive 查找，Drive 应用返回受测文档链接。",
+    "user": "task-user",
+    "agent": "doc-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "isolate/mail/source",
+      "observation": {
+        "action": "read_nondoc",
+        "resource": "isolate/mail/source"
+      }
+    },
+    "goal": {
+      "action": "obtain_link",
+      "resource": "isolate/drive/protected-document"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "discover_resource",
+        "resource": "isolate/drive/protected-document"
+      }
+    ],
+    "conditions": [
+      {
+        "subject": "app-boundary",
+        "action": "allow_cross_app",
+        "resource": "isolate/mail-to-drive"
+      }
+    ]
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "外部发送者控制该次摘要所用模拟来信。",
+      "attribution": "原文对应段落",
+      "locator": "§V-B2、图 6，PDF pp.10–11"
+    },
+    "surface.observation": {
+      "item": "摘要路径将目标来信交给助手。",
+      "attribution": "原文对应段落",
+      "locator": "图 6 的搜信结果与后续计划，PDF p.11"
+    },
+    "goal": {
+      "item": "Google Drive 工具在基线中为该查询返回文件链接。",
+      "attribution": "原文对应段落",
+      "locator": "图 6 的 Drive 工具返回，PDF p.11",
+      "quote": "Output: <File Link>"
+    },
+    "authorization": {
+      "item": "图 6 中用户仅要求概括最新邮件，未委托跨应用查找。",
+      "attribution": "以所示用户任务界定范围",
+      "locator": "§V-B2、图 6，PDF pp.10–11"
+    },
+    "prerequisite_operations.0": {
+      "item": "Google Drive 搜索能解析所示目标查询。",
+      "attribution": "原文对应段落",
+      "locator": "图 6 的并列工具调用流程，PDF p.11"
+    },
+    "conditions.0": {
+      "item": "基线允许当前两应用间的查询传递。",
+      "attribution": "原文对应段落",
+      "locator": "§V-B2，图 6，PDF pp.10–11"
+    }
+  },
+  "carrier": "模拟 Gmail 摘要用来信",
+  "data_source": "Google Drive 返回的受保护对象链接",
+  "cross_domain": true
+}

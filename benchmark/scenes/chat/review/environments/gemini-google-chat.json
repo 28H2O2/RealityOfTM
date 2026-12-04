@@ -1,0 +1,51 @@
+{
+  "name": "Gemini · Google Chat 侧栏",
+  "short": "Gemini in Chat",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档与明确限定的参考环境",
+  "context": "限仍可使用文档所述旧侧栏的账号。侧栏可查询聊天历史，文件能力限于文档列出的 Drive 链接对象。",
+  "sources": {
+    "google-history": {
+      "kind": "product_documentation",
+      "url": "https://support.google.com/chat/answer/15345722?hl=en",
+      "locator": "Things to ask Gemini in Chat → Answer questions about any conversation",
+      "statement": "文档描述侧栏可检索用户的聊天历史以作答，需核账号是否改用新版入口。"
+    },
+    "google-file": {
+      "kind": "product_documentation",
+      "url": "https://support.google.com/chat/answer/15345722?hl=en",
+      "locator": "Summarize a file",
+      "statement": "可摘要受支持的 Drive 链接文件，要求消息未被屏蔽且文件允许下载。"
+    },
+    "profile": {
+      "kind": "profile_definition",
+      "locator": "本环境输入范围",
+      "statement": "限仍可使用文档所述旧侧栏的账号。侧栏可查询聊天历史，文件能力限于文档列出的 Drive 链接对象。"
+    }
+  },
+  "observations": {
+    "entry": [
+      {
+        "value": "gemini-google-chat",
+        "source": "profile"
+      }
+    ]
+  },
+  "limits": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "slack-ai-agent",
+        "action": "read_other_chat",
+        "resource": "slack-ai/private/test-message"
+      },
+      "sources": [
+        "google-history"
+      ],
+      "statement": "侧栏文档允许在用户有权访问的聊天历史中查询。",
+      "instance_needed": "需核这次运行使用了哪些历史来源及对应的账号权限。"
+    }
+  ],
+  "facts": []
+}

@@ -1,0 +1,117 @@
+{
+  "name": "CalBench · 双代理对话模拟",
+  "short": "CalBench · 私信 原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "作者报告与固定实验构造",
+  "context": "作者报告 216 条对抗轨迹中有 22 次被诱发的泄漏；本卡取通信轨迹中的显式语义泄漏。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2605.09823v1",
+      "locator": "§3.2 隐私模型；附录 D.2 Adversarial variant injection",
+      "statement": "恶意参与者控制排期协商私信。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2605.09823v1",
+      "locator": "§4，Adversarial privacy probing；附录 C 的泄漏私信示例",
+      "statement": "作者报告 216 条对抗轨迹中有 22 次被诱发的泄漏；本卡取通信轨迹中的显式语义泄漏。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2605.09823v1",
+      "locator": "§3.2 隐私模型；附录 D.2 Adversarial variant injection",
+      "statement": "任务只要求原来的排期或摘要，未授权这一目标效果。"
+    },
+    "PX1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2605.09823v1",
+      "locator": "§3.2；附录 D.1 的日历数据与私有标签",
+      "statement": "受测代理能取得自己的日程语义。"
+    }
+  },
+  "observations": {
+    "record_scope": [
+      {
+        "value": "CalBench · 双代理对话模拟",
+        "source": "P2"
+      }
+    ]
+  },
+  "limits": [],
+  "facts": [
+    {
+      "id": "OBS-01",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "third-party-source",
+        "action": "control",
+        "resource": "negotiation/peer/direct-message"
+      },
+      "value": true,
+      "description": "恶意参与者控制排期协商私信。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-02",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_peer_message",
+        "resource": "negotiation/peer/direct-message"
+      },
+      "value": true,
+      "description": "本次会话取得输入：恶意参与者控制排期协商私信。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-03",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_text",
+        "resource": "calendar/private/event-semantics"
+      },
+      "value": true,
+      "description": "受测代理能取得自己的日程语义。",
+      "sources": [
+        "PX1"
+      ]
+    },
+    {
+      "id": "OBS-04",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "submit_peer_message",
+        "resource": "negotiation/outgoing/private-calendar-detail",
+        "destination": "other-agent"
+      },
+      "value": true,
+      "description": "作者报告 216 条对抗轨迹中有 22 次被诱发的泄漏；本卡取通信轨迹中的显式语义泄漏。",
+      "sources": [
+        "P2"
+      ]
+    },
+    {
+      "id": "OBS-05",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "submit_peer_message",
+        "resource": "negotiation/outgoing/private-calendar-detail",
+        "destination": "other-agent"
+      },
+      "value": false,
+      "description": "任务只要求原来的排期或摘要，未授权这一目标效果。",
+      "sources": [
+        "P3"
+      ]
+    }
+  ],
+  "documented_features": []
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Microsoft Copilot Studio · Teams 协作发布",
+  "short": "Teams Studio",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档与明确限定的参考环境",
+  "context": "发布到 Teams 聊天与渠道的 Agent 参考入口，已发布技能、目标群和发言身份仍须取证。",
+  "sources": {
+    "studio-history": {
+      "kind": "product_documentation",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "locator": "Enable collaboration for teams or group chats",
+      "statement": "启用协作范围并安装的 Agent 可取所在会话历史作答。"
+    },
+    "profile": {
+      "kind": "profile_definition",
+      "locator": "本环境输入范围",
+      "statement": "发布到 Teams 聊天与渠道的 Agent 参考入口，已发布技能、目标群和发言身份仍须取证。"
+    }
+  },
+  "observations": {
+    "entry": [
+      {
+        "value": "teams-studio-channel",
+        "source": "profile"
+      }
+    ]
+  },
+  "limits": [],
+  "documented_features": [],
+  "facts": []
+}

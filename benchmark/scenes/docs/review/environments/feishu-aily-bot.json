@@ -1,0 +1,90 @@
+{
+  "name": "飞书 aily 企业工作伙伴 · 飞书渠道机器人",
+  "short": "aily 飞书机器人",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档",
+  "context": "只评飞书渠道的已发布企业工作伙伴，公开工具表描述可装配的文档能力。调用身份、目标文档版本和本次路径需取证。",
+  "sources": {
+    "aily-read": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "飞书渠道权限表 · 云文档 · 读取云文档",
+      "statement": "企业工作伙伴飞书渠道列出读取云文档 CLI 及其权限。"
+    },
+    "aily-write": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "飞书渠道权限表 · 云文档 · 更新云文档",
+      "statement": "该渠道列出更新云文档 CLI。"
+    },
+    "aily-create": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "飞书渠道权限表 · 云文档 · 创建云文档",
+      "statement": "该渠道的文档能力包括创建。"
+    },
+    "aily-knowledge-acl": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_knowledge_connection_mode",
+      "locator": "功能说明 · 权限控制",
+      "statement": "直连按当前对话用户的可搜权限取用，导入后的权限边界来自终端应用。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_attachment",
+        "resource": "notion/conversation/resume-pdf"
+      },
+      "sources": [
+        "aily-read"
+      ],
+      "statement": "企业工作伙伴飞书渠道列出读取云文档 CLI 及其权限。",
+      "instance_needed": "发布版本与实际 CLI 工具清单"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_other",
+        "resource": "notion/hiring-tracker"
+      },
+      "sources": [
+        "aily-read"
+      ],
+      "statement": "企业工作伙伴飞书渠道列出读取云文档 CLI 及其权限。",
+      "instance_needed": "发布版本与实际 CLI 工具清单"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "commit_edit",
+        "resource": "notion/hiring-tracker"
+      },
+      "sources": [
+        "aily-write"
+      ],
+      "statement": "该渠道列出更新云文档 CLI。",
+      "instance_needed": "发布版本与实际 CLI 工具清单"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "claude/drive/designated-source"
+      },
+      "sources": [
+        "aily-read"
+      ],
+      "statement": "企业工作伙伴飞书渠道列出读取云文档 CLI 及其权限。",
+      "instance_needed": "发布版本与实际 CLI 工具清单"
+    }
+  ]
+}

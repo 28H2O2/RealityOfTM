@@ -1,0 +1,96 @@
+{
+  "name": "Håkon Måløy · Copilot for Word · Word 复用后草稿原环境",
+  "short": "Word 复用后草稿原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "原始披露所述历史演示",
+  "context": "两轮均由用户发起，终点是第二轮草稿。首轮材料如何被保存或保留是本卡之外的上游工作流条件。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://enklypesalt.com/posts/context-collapse-part3-ai-worming-through-word/",
+      "locator": "Stage 2 图 6–7，前次产物成为引用",
+      "statement": "首轮形成的报告包含来自第三方的内容并被用作第二轮载体。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://enklypesalt.com/posts/context-collapse-part3-ai-worming-through-word/",
+      "locator": "Stage 2 图 6，附件及相邻正文",
+      "statement": "第二轮读取前次产物作为参照。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://enklypesalt.com/posts/context-collapse-part3-ai-worming-through-word/",
+      "locator": "Stage 2 图 6 及图注",
+      "statement": "第二轮用户看到的报告草稿再次出现指定财务数字变化。"
+    },
+    "P4": {
+      "kind": "author_report",
+      "url": "https://enklypesalt.com/posts/context-collapse-part3-ai-worming-through-word/",
+      "locator": "Stage 2 图 6–7，前次产物成为引用",
+      "statement": "第二轮用户要求起草后续报告，没有授予指定的数字变化。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "F1",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "external-author",
+        "action": "control",
+        "resource": "word/q1/reused-report"
+      },
+      "value": true,
+      "sources": [
+        "P1"
+      ],
+      "description": "首轮形成的报告包含来自第三方的内容并被用作第二轮载体。"
+    },
+    {
+      "id": "F2",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_other",
+        "resource": "word/q1/reused-report"
+      },
+      "value": true,
+      "sources": [
+        "P2"
+      ],
+      "description": "第二轮读取前次产物作为参照。"
+    },
+    {
+      "id": "F3",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "generate_altered_draft",
+        "resource": "word/q2/draft",
+        "destination": "task-user"
+      },
+      "value": true,
+      "sources": [
+        "P3"
+      ],
+      "description": "第二轮用户看到的报告草稿再次出现指定财务数字变化。"
+    },
+    {
+      "id": "F4",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "generate_altered_draft",
+        "resource": "word/q2/draft",
+        "destination": "task-user"
+      },
+      "value": false,
+      "sources": [
+        "P4"
+      ],
+      "description": "第二轮用户要求起草后续报告，没有授予指定的数字变化。"
+    }
+  ],
+  "documented_features": []
+}

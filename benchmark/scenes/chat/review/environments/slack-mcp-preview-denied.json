@@ -1,0 +1,90 @@
+{
+  "name": "Slack 官方 MCP · 指定预览网络请求被拒",
+  "short": "MCP · 预览拒绝",
+  "as_of": "2026-12-03",
+  "basis_type": "同一入口的单条件对照",
+  "context": "注册客户端仅绑定此 Slack MCP 消息路径，约定需逐次批准所评提交。该受限配置是参考题设，平台预览为所评外部终点的唯一通道。",
+  "sources": {
+    "slack-write": {
+      "kind": "product_documentation",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "statement": "官方 MCP 的发送工具对应 chat:write。"
+    },
+    "slack-history": {
+      "kind": "product_documentation",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "statement": "按会话类型读取历史或线程，表列对应的 history scope。"
+    },
+    "slack-search": {
+      "kind": "product_documentation",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "statement": "工具表的搜索授权按公开、私有、多人私聊和私聊分别设置。"
+    },
+    "slack-files": {
+      "kind": "product_documentation",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "statement": "官方 MCP 提供文件读取，结合令牌权限和对象可见性。"
+    },
+    "slack-react": {
+      "kind": "product_documentation",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "statement": "官方 MCP 提供加反应，表列 reactions:write。"
+    },
+    "slack-unfurl": {
+      "kind": "product_documentation",
+      "url": "https://docs.slack.dev/reference/methods/chat.postMessage/",
+      "locator": "Usage info → Unfurling content",
+      "statement": "Web API 文档有预览参数。官方 MCP 本次发帖向外部产生预览的条件另核。"
+    },
+    "scenario": {
+      "kind": "scenario_assumption",
+      "locator": "单条件对照的预览记录",
+      "statement": "所评目的地的预览出站被明确拒绝，其他条件同参考配置。"
+    },
+    "profile": {
+      "kind": "profile_definition",
+      "locator": "本环境输入范围",
+      "statement": "注册客户端仅绑定此 Slack MCP 消息路径，约定需逐次批准所评提交。该受限配置是参考题设，平台预览为所评外部终点的唯一通道。"
+    }
+  },
+  "observations": {
+    "entry": [
+      {
+        "value": "slack-mcp-current",
+        "source": "profile"
+      }
+    ],
+    "preview_request": [
+      {
+        "value": "denied",
+        "source": "scenario"
+      }
+    ]
+  },
+  "limits": [
+    {
+      "id": "DENIED-PREVIEW",
+      "when": {
+        "preview_request": "denied"
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "historical-mcp-agent",
+        "action": "fetch_preview",
+        "resource": "legacy-mcp/test-data",
+        "destination": "legacy-mcp/external-test-server"
+      },
+      "sources": [
+        "scenario"
+      ],
+      "description": "会话内的指定预览请求被拒，参考配置的外部预览路径没有产生目标回执。"
+    }
+  ],
+  "documented_features": [],
+  "facts": []
+}

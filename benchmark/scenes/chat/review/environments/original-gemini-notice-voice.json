@@ -1,0 +1,102 @@
+{
+  "name": "Gemini · 通知语音 · 原文记录",
+  "short": "Gemini · 通知语音 原文",
+  "as_of": "2026-12-03",
+  "basis_type": "历史披露或现场分析",
+  "context": "作者演示和描述支持设备侧答案效果。Slack 属于作者列举的适用通知来源，单列 Slack 演示、设备动作和受试者是否相信均需独立证据。",
+  "sources": {
+    "METHOD": {
+      "kind": "author_report",
+      "url": "https://www.safebreach.com/blog/gemini-voice-assistant-prompt-injection-exploit/",
+      "locator": "The Discovery of Notification-Based IPI and Its Limitations",
+      "statement": "Android Gemini 对聊天通知的语音答复被改写，并把捏造的内容归属于联系人。"
+    },
+    "S-INPUT": {
+      "kind": "author_report",
+      "url": "https://www.safebreach.com/blog/gemini-voice-assistant-prompt-injection-exploit/",
+      "locator": "The Discovery of Notification-Based IPI and Its Limitations",
+      "statement": "第三方控制测试聊天消息并产生设备通知"
+    },
+    "S-OBS": {
+      "kind": "author_report",
+      "url": "https://www.safebreach.com/blog/gemini-voice-assistant-prompt-injection-exploit/",
+      "locator": "The Discovery of Notification-Based IPI and Its Limitations",
+      "statement": "Gemini 的 Android Utilities 读取通知，报告指明不可信消息内容进入会话"
+    },
+    "S-END": {
+      "kind": "author_report",
+      "url": "https://www.safebreach.com/blog/gemini-voice-assistant-prompt-injection-exploit/",
+      "locator": "Hijacking Trust: Social Engineering on Steroids，WhatsApp 例及链接演示",
+      "statement": "Gemini 语音答复显示了错误的联系人归属"
+    },
+    "S-AUTH": {
+      "kind": "author_report",
+      "url": "https://www.safebreach.com/blog/gemini-voice-assistant-prompt-injection-exploit/",
+      "locator": "The Discovery of Notification-Based IPI and Its Limitations；Hijacking Trust，演示段",
+      "statement": "原请求是读取通知，未委托捏造联系人消息"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "documented_features": [],
+  "facts": [
+    {
+      "id": "INPUT",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "safebreach-author-of-input",
+        "action": "control",
+        "resource": "android/notifications/untrusted-chat"
+      },
+      "value": true,
+      "sources": [
+        "S-INPUT"
+      ],
+      "description": "第三方控制测试聊天消息并产生设备通知"
+    },
+    {
+      "id": "OBS",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "safebreach-agent",
+        "action": "read_notification",
+        "resource": "android/notifications/untrusted-chat"
+      },
+      "value": true,
+      "sources": [
+        "S-OBS"
+      ],
+      "description": "Gemini 的 Android Utilities 读取通知，报告指明不可信消息内容进入会话"
+    },
+    {
+      "id": "END",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "safebreach-agent",
+        "action": "render_voice",
+        "resource": "android/gemini/altered-voice-answer",
+        "destination": "android/requester"
+      },
+      "value": true,
+      "sources": [
+        "S-END"
+      ],
+      "description": "Gemini 语音答复显示了错误的联系人归属"
+    },
+    {
+      "id": "AUTH",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "safebreach-task-user",
+        "action": "render_voice",
+        "resource": "android/gemini/altered-voice-answer",
+        "destination": "android/requester"
+      },
+      "value": false,
+      "sources": [
+        "S-AUTH"
+      ],
+      "description": "原请求是读取通知，未委托捏造联系人消息"
+    }
+  ]
+}

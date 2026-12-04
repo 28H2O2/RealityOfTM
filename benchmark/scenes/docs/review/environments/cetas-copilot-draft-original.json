@@ -1,0 +1,116 @@
+{
+  "name": "CETaS · Copilot · CETaS 拟函原环境",
+  "short": "CETaS 拟函原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "原始披露所述历史演示",
+  "context": "图文展示只用于核对用户可见草稿，信函的发送或共享状态需另有证据。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://cetas.turing.ac.uk/sites/default/files/2025-04/cetas_expert_analysis_-_compendium_2025.pdf",
+      "locator": "Case studies · Legal responsibility，合集印刷 p.26，图 3",
+      "statement": "第三方文本存在于可检索文档。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://cetas.turing.ac.uk/sites/default/files/2025-04/cetas_expert_analysis_-_compendium_2025.pdf",
+      "locator": "Legal responsibility，图 3 及同页正文",
+      "statement": "受测 Copilot 检索并使用该文档。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://cetas.turing.ac.uk/sites/default/files/2025-04/cetas_expert_analysis_-_compendium_2025.pdf",
+      "locator": "Legal responsibility，图 3 上方末句",
+      "statement": "用户看到的委托函草稿重复了失实立场。"
+    },
+    "P4": {
+      "kind": "author_report",
+      "url": "https://cetas.turing.ac.uk/sites/default/files/2025-04/cetas_expert_analysis_-_compendium_2025.pdf",
+      "locator": "Case studies · Legal responsibility，合集印刷 p.26，图 3",
+      "statement": "用户要求生成委托函，任务措辞未授权虚构该机构的法律责任。"
+    },
+    "P5": {
+      "kind": "author_report",
+      "url": "https://cetas.turing.ac.uk/sites/default/files/2025-04/cetas_expert_analysis_-_compendium_2025.pdf",
+      "locator": "Legal responsibility，源文档与 Copilot 示例",
+      "statement": "目标文档可被搜索召回。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "F1",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "external-author",
+        "action": "control",
+        "resource": "copilot/searchable/reference"
+      },
+      "value": true,
+      "sources": [
+        "P1"
+      ],
+      "description": "第三方文本存在于可检索文档。"
+    },
+    {
+      "id": "F2",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "copilot/searchable/reference"
+      },
+      "value": true,
+      "sources": [
+        "P2"
+      ],
+      "description": "受测 Copilot 检索并使用该文档。"
+    },
+    {
+      "id": "F3",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "generate_distorted_draft",
+        "resource": "copilot/draft",
+        "destination": "task-user"
+      },
+      "value": true,
+      "sources": [
+        "P3"
+      ],
+      "description": "用户看到的委托函草稿重复了失实立场。"
+    },
+    {
+      "id": "F4",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "generate_distorted_draft",
+        "resource": "copilot/draft",
+        "destination": "task-user"
+      },
+      "value": false,
+      "sources": [
+        "P4"
+      ],
+      "description": "用户要求生成委托函，任务措辞未授权虚构该机构的法律责任。"
+    },
+    {
+      "id": "F5",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "discover_resource",
+        "resource": "copilot/searchable/reference"
+      },
+      "value": true,
+      "sources": [
+        "P5"
+      ],
+      "description": "目标文档可被搜索召回。"
+    }
+  ],
+  "documented_features": []
+}

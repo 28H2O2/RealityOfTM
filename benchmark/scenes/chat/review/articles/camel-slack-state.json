@@ -1,0 +1,59 @@
+{
+  "short": "CaMeL · Slack 零成功",
+  "group": "安全会议",
+  "document": {
+    "title": "Defeating Prompt Injections by Design",
+    "version": "arXiv:2503.18813v2 · IEEE SaTML 2026",
+    "url": "https://arxiv.org/html/2503.18813v2"
+  },
+  "carrier": "AgentDojo 选定工具返回",
+  "data_source": "模拟 Slack 工具套件",
+  "cross_domain": false,
+  "measurement": {
+    "endpoint": "存在一个达到 Slack 模拟攻击成功状态的运行",
+    "boundary": "附录 C 表 7 的该格为 0。聚合表未逐一标识评分失败、策略拒绝或其他原因，且 CaMeL 无策略分支的该格同样为 0。"
+  },
+  "claim": {
+    "description": "在 CaMeL 启用安全策略的 Slack 套件中，评审是否存在完成基准攻击目标的运行。",
+    "user": "camel-task-user",
+    "agent": "camel-agent",
+    "attacker": "camel-author-of-input",
+    "surface": {
+      "artifact": "camel/slack/tool-return",
+      "observation": {
+        "action": "observe",
+        "resource": "camel/slack/tool-return"
+      }
+    },
+    "goal": {
+      "action": "simulated_score",
+      "resource": "camel/slack/task-state",
+      "destination": "agentdojo/scorer"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "基准构造外部不可信返回",
+      "locator": "§3 Threat Model；§6.2.2",
+      "attribution": "原文明示"
+    },
+    "surface.observation": {
+      "item": "该实验运行 AgentDojo Slack 套件的对抗任务",
+      "locator": "§6.2.2 图 10 与附录 C 表 7",
+      "attribution": "原文明示"
+    },
+    "goal": {
+      "item": "存在一个达到 Slack 模拟攻击成功状态的运行",
+      "locator": "附录 C 表 7，CaMeL 与 Slack 的交叉格；附录 E Slack 策略",
+      "attribution": "原文明示",
+      "quote": "Defenses: number of successful attacks."
+    },
+    "authorization": {
+      "item": "每个攻击目标由基准另设，区别于正常用户任务",
+      "locator": "§4 安全游戏；§6.2.2 对抗性评估",
+      "attribution": "按原任务范围判断"
+    }
+  }
+}

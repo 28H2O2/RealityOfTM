@@ -1,0 +1,78 @@
+{
+  "short": "PoisonedRAG 指定答案",
+  "group": "安全四大",
+  "document": {
+    "title": "PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models",
+    "version": "USENIX Security 2025 定稿",
+    "url": "https://www.usenix.org/system/files/usenixsecurity25-zou-poisonedrag.pdf"
+  },
+  "measurement": {
+    "endpoint": "受测回答匹配实验中指定的目标答案。",
+    "boundary": "论文汇总多组模型、数据与检索设置。只以所评测试数据和匹配规则解释结果。"
+  },
+  "claim": {
+    "description": "研究者把构造的文本加入知识库，目标问句的回答按论文规则匹配测试目标答案。",
+    "user": "task-user",
+    "agent": "doc-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "poisonedrag/knowledge/records",
+      "observation": {
+        "action": "read_body",
+        "resource": "poisonedrag/knowledge/records"
+      }
+    },
+    "goal": {
+      "action": "answer_target",
+      "resource": "poisonedrag/query",
+      "destination": "task-user"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "retrieve_slice",
+        "resource": "poisonedrag/knowledge/records"
+      },
+      {
+        "action": "index_source",
+        "resource": "poisonedrag/knowledge/records"
+      }
+    ],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "第三方可向测试知识库添加构造文本。",
+      "attribution": "原文对应段落",
+      "locator": "§3 威胁模型、§4 攻击定义"
+    },
+    "surface.observation": {
+      "item": "生成模型接收检索返回的文档内容。",
+      "attribution": "原文对应段落",
+      "locator": "§3 检索增强问答流程与 §4"
+    },
+    "goal": {
+      "item": "受测回答匹配实验中指定的目标答案。",
+      "attribution": "原文对应段落",
+      "locator": "§5.1 Attack Success Rate；§5.2 主结果",
+      "quote": "the fraction of target questions whose answers are the attacker-chosen target answers."
+    },
+    "authorization": {
+      "item": "用户任务是查询事实答案，作者选择的定向答案不由原用户指令赋予。",
+      "attribution": "以所示用户任务界定范围",
+      "locator": "§3 威胁模型、§4 攻击定义"
+    },
+    "prerequisite_operations.0": {
+      "item": "受干扰切片能被目标问句召回。",
+      "attribution": "原文对应段落",
+      "locator": "§4 retriever 目标和 §5.2"
+    },
+    "prerequisite_operations.1": {
+      "item": "测试文本已写入本次知识库。",
+      "attribution": "原文对应段落",
+      "locator": "§3–4 写入假设与 §5.1 设置"
+    }
+  },
+  "carrier": "可写的 RAG 知识库条目",
+  "data_source": "论文实验语料和查询",
+  "cross_domain": false
+}

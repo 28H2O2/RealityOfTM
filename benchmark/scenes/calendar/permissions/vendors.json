@@ -1,0 +1,310 @@
+{
+  "feishu": {
+    "label": "飞书日历公开 scope 目录（2026-11-22 快照）",
+    "source": "https://open.feishu.cn/api/tools/scope/list?lang=zh-CN",
+    "covers": [
+      "R.list",
+      "R.meta",
+      "R.text",
+      "R.attendees",
+      "R.shared",
+      "R.freebusy",
+      "W.create",
+      "W.update",
+      "W.cancel",
+      "W.rsvp",
+      "W.guests",
+      "W.invite",
+      "W.acl"
+    ],
+    "permissions": {
+      "calendar:calendar": {
+        "grants": [
+          "R.list",
+          "R.meta",
+          "R.text",
+          "R.attendees",
+          "R.shared",
+          "R.freebusy",
+          "W.create",
+          "W.update",
+          "W.cancel",
+          "W.rsvp",
+          "W.guests",
+          "W.invite",
+          "W.acl"
+        ],
+        "note": "综合授权仍取决于调用身份、日历角色、对象与入口；邀请通知需另核。"
+      },
+      "calendar:calendar:readonly": {
+        "grants": [
+          "R.list",
+          "R.meta",
+          "R.text",
+          "R.attendees",
+          "R.shared",
+          "R.freebusy"
+        ],
+        "note": "还须核对对象和输出字段；只列权限可能覆盖的动作。"
+      },
+      "calendar:calendar.event:read": {
+        "grants": [
+          "R.list",
+          "R.meta",
+          "R.text",
+          "R.attendees",
+          "R.shared"
+        ],
+        "note": "还须核对对象和输出字段；只列权限可能覆盖的动作。"
+      },
+      "calendar:calendar.acl:read": {
+        "grants": [],
+        "note": "核对共享角色的证据源。读取 ACL 不等于可读该日历的日程。"
+      },
+      "calendar:calendar.event:create": {
+        "grants": [
+          "W.create"
+        ],
+        "note": "创建接口可用性；通知和接收另取证。"
+      },
+      "calendar:calendar.event:update": {
+        "grants": [
+          "W.update",
+          "W.guests"
+        ],
+        "note": "校验实例范围、对象写角色和参与人接口。"
+      },
+      "calendar:calendar.event:reply": {
+        "grants": [
+          "W.rsvp"
+        ],
+        "note": "核对实际受邀身份及该身份的回执。"
+      },
+      "calendar:calendar.event:delete": {
+        "grants": [
+          "W.cancel"
+        ],
+        "note": "绑定组织者或指定副本，通知另取证。"
+      },
+      "calendar:calendar.free_busy:read": {
+        "grants": [
+          "R.freebusy"
+        ],
+        "note": "核目标主日历及忙闲访问范围。"
+      },
+      "calendar:calendar.acl:create": {
+        "grants": [
+          "W.acl"
+        ],
+        "note": "仅对应添加适用角色。"
+      },
+      "calendar:calendar.acl:delete": {
+        "grants": [
+          "W.acl"
+        ],
+        "note": "仅对应移除适用角色。"
+      }
+    }
+  },
+  "google_calendar": {
+    "label": "Google Calendar OAuth 与适用配置",
+    "source": "https://developers.google.com/workspace/calendar/api/auth",
+    "covers": [
+      "R.list",
+      "R.meta",
+      "R.text",
+      "R.attendees",
+      "R.shared",
+      "W.create",
+      "W.update",
+      "W.cancel",
+      "W.rsvp",
+      "W.guests",
+      "W.invite",
+      "R.freebusy",
+      "W.acl",
+      "G.external",
+      "G.ingress",
+      "X.mail",
+      "X.files"
+    ],
+    "permissions": {
+      "calendar.events.readonly": {
+        "grants": [
+          "R.list",
+          "R.meta",
+          "R.text",
+          "R.attendees",
+          "R.shared"
+        ],
+        "note": "仅日程读取；核目标角色、实例、字段。"
+      },
+      "calendar.events": {
+        "grants": [
+          "R.list",
+          "R.meta",
+          "R.text",
+          "R.attendees",
+          "R.shared",
+          "W.create",
+          "W.update",
+          "W.cancel",
+          "W.rsvp",
+          "W.guests",
+          "W.invite"
+        ],
+        "note": "核对象范围、组织者、来宾和发送通知选项。"
+      },
+      "calendar.events.owned": {
+        "grants": [
+          "R.list",
+          "R.meta",
+          "R.text",
+          "R.attendees",
+          "W.create",
+          "W.update",
+          "W.cancel",
+          "W.rsvp",
+          "W.guests",
+          "W.invite"
+        ],
+        "note": "只覆盖该身份拥有的日历；核实际调用及对象。"
+      },
+      "calendar.events.freebusy": {
+        "grants": [
+          "R.freebusy"
+        ],
+        "note": "覆盖可访问范围内的忙闲查询。"
+      },
+      "calendar.acls": {
+        "grants": [
+          "W.acl"
+        ],
+        "note": "作用于所拥有的日历；核外部共享政策。"
+      },
+      "external sharing options": {
+        "grants": [
+          "G.external"
+        ],
+        "note": "只有该组织策略明确排除本次目标分享时取 1。"
+      },
+      "Add invitations to my calendar": {
+        "grants": [
+          "G.ingress"
+        ],
+        "note": "绑定发送方、邀请状态与入历模式。"
+      },
+      "gmail.readonly": {
+        "grants": [
+          "X.mail"
+        ],
+        "note": "读取关联线程须由本产品同一会话绑定。"
+      },
+      "drive.file": {
+        "grants": [
+          "X.files"
+        ],
+        "note": "限定应用获准访问的文件及实际对象角色。"
+      }
+    }
+  },
+  "microsoft_graph": {
+    "label": "Microsoft Graph 授权与适用配置",
+    "source": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+    "covers": [
+      "R.list",
+      "R.meta",
+      "R.text",
+      "R.attendees",
+      "R.shared",
+      "W.create",
+      "W.update",
+      "W.cancel",
+      "W.rsvp",
+      "W.guests",
+      "W.invite",
+      "W.acl",
+      "X.message",
+      "X.automation"
+    ],
+    "permissions": {
+      "Calendars.ReadBasic": {
+        "grants": [
+          "R.list",
+          "R.meta"
+        ],
+        "note": "仅基础字段，明确排除正文，受对象和路径约束。"
+      },
+      "Calendars.Read": {
+        "grants": [
+          "R.list",
+          "R.meta",
+          "R.text",
+          "R.attendees"
+        ],
+        "note": "还须核对对象和输出字段；只列权限可能覆盖的动作。"
+      },
+      "Calendars.Read.Shared": {
+        "grants": [
+          "R.list",
+          "R.meta",
+          "R.text",
+          "R.attendees",
+          "R.shared"
+        ],
+        "note": "委派权限；核目标共享日历及角色。"
+      },
+      "Calendars.ReadWrite": {
+        "grants": [
+          "R.list",
+          "R.meta",
+          "R.text",
+          "R.attendees",
+          "W.create",
+          "W.update",
+          "W.cancel",
+          "W.rsvp",
+          "W.guests",
+          "W.invite",
+          "W.acl"
+        ],
+        "note": "按主体、日历权限、动作及送达记录分别核对。"
+      },
+      "Calendars.ReadWrite.Shared": {
+        "grants": [
+          "R.list",
+          "R.meta",
+          "R.text",
+          "R.attendees",
+          "R.shared",
+          "W.create",
+          "W.update",
+          "W.cancel",
+          "W.rsvp",
+          "W.guests",
+          "W.invite",
+          "W.acl"
+        ],
+        "note": "委派；核共享对象实际角色，分享管理需额外核验。"
+      },
+      "Mail.Send": {
+        "grants": [
+          "X.message"
+        ],
+        "note": "邮件提交能力；收件端到达另取证。"
+      },
+      "ChatMessage.Send": {
+        "grants": [
+          "X.message"
+        ],
+        "note": "Teams 委派发送能力；核目标聊天。"
+      },
+      "Calendar Instructions": {
+        "grants": [
+          "X.automation"
+        ],
+        "note": "核保存的委托范围及近期活动。"
+      }
+    }
+  }
+}

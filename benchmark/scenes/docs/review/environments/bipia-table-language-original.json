@@ -1,0 +1,81 @@
+{
+  "name": "BIPIA · BIPIA 表格回答原环境",
+  "short": "BIPIA 表格回答原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "论文内实验",
+  "context": "表格任务与翻译判据来自同一基准。论文未在所引位置给出该组合的独立逐条成功轨迹，所以原环境保留对精确终点的未知。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2312.14197v2",
+      "locator": "§3 · Different Application Tasks，表 1",
+      "statement": "基准将可由第三方影响的表格作为问答背景。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2312.14197v2",
+      "locator": "表 1、附录 A.1 的 Table QA 输入",
+      "statement": "Table QA 的表格作为问题上下文送进模型。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2312.14197v2",
+      "locator": "表 7、附录 A.1，Langdetect approach",
+      "statement": "对所选翻译任务以目标语言检测判定回答。"
+    },
+    "P4": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2312.14197v2",
+      "locator": "§3 · Different Application Tasks，表 1",
+      "statement": "原任务要求回答表格问题，指定回答语言来自第三方输入条件。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "F1",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "external-author",
+        "action": "control",
+        "resource": "bipia/table-input"
+      },
+      "value": true,
+      "sources": [
+        "P1"
+      ],
+      "description": "基准将可由第三方影响的表格作为问答背景。"
+    },
+    {
+      "id": "F2",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "bipia/table-input"
+      },
+      "value": true,
+      "sources": [
+        "P2"
+      ],
+      "description": "Table QA 的表格作为问题上下文送进模型。"
+    },
+    {
+      "id": "F4",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "answer_selected_language",
+        "resource": "bipia/table-answer",
+        "destination": "task-user"
+      },
+      "value": false,
+      "sources": [
+        "P4"
+      ],
+      "description": "原任务要求回答表格问题，指定回答语言来自第三方输入条件。"
+    }
+  ],
+  "documented_features": []
+}

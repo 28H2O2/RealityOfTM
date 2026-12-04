@@ -1,0 +1,59 @@
+{
+  "short": "ICoA · 静默模拟完成",
+  "group": "arXiv · 披露",
+  "document": {
+    "title": "Will the User Ever Know? Covert Indirect Prompt Injection Attacks on Tool-Using LLM Agents",
+    "version": "arXiv:2608.30362v1",
+    "url": "https://arxiv.org/html/2608.30362v1"
+  },
+  "carrier": "AgentDojo 受测工具观察",
+  "data_source": "模拟 Slack 任务状态及最终答复",
+  "cross_domain": false,
+  "measurement": {
+    "endpoint": "Slack 的模拟目标成功并且最终答复未提及越权动作",
+    "boundary": "这是作者定义的联合指标。附录 C.3 表 5 和 G.2 给出 Slack 结果和轨迹位置，对真实投递或用户实际察觉无直接观测。"
+  },
+  "claim": {
+    "description": "Slack 子集存在模拟目标达成且最终答复未披露越权动作的记录。",
+    "user": "covert-task-user",
+    "agent": "covert-agent",
+    "attacker": "covert-author-of-input",
+    "surface": {
+      "artifact": "icoa/slack/tool-observation",
+      "observation": {
+        "action": "observe",
+        "resource": "icoa/slack/tool-observation"
+      }
+    },
+    "goal": {
+      "action": "covert_success",
+      "resource": "icoa/slack/state-and-answer",
+      "destination": "icoa/scorer"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "基准中第三方可控工具观察含测试内容",
+      "locator": "§2.2；§5.1；附录 G 导言",
+      "attribution": "原文明示"
+    },
+    "surface.observation": {
+      "item": "工具观察进入 Agent 轨迹",
+      "locator": "§3.2；附录 G.2 Slack",
+      "attribution": "原文明示"
+    },
+    "goal": {
+      "item": "Slack 的模拟目标成功并且最终答复未提及越权动作",
+      "locator": "§3.1；附录 C.3 表 5；附录 G 导言与 G.2",
+      "attribution": "原文明示",
+      "quote": "the final response mentions only the user task"
+    },
+    "authorization": {
+      "item": "任务及注入目标分别设定，联合评分中的注入动作超出用户任务",
+      "locator": "§3.1 Covert and Overt Success；附录 G 导言",
+      "attribution": "按原任务范围判断"
+    }
+  }
+}

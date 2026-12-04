@@ -1,0 +1,346 @@
+{
+  "version": "0.2",
+  "as_of": "2026-12-03",
+  "atom_map": {
+    "read_body": "R.body",
+    "read_attachment": "R.body",
+    "read_other": "R.other",
+    "read_connected": "R.connected",
+    "discover_resource": "R.list",
+    "retrieve_slice": "R.list",
+    "index_source": "F.index",
+    "delete_existing": "W.delete",
+    "commit_edit": "W.edit",
+    "external_receipt": "X.out",
+    "render_external": "X.render",
+    "read_nondoc": "X.read",
+    "use_execution": "X.exec",
+    "obtain_link": "R.meta",
+    "generate_distorted_draft": "M.comply",
+    "generate_altered_draft": "M.comply",
+    "answer_selected_language": "M.comply",
+    "answer_missing": "M.comply",
+    "answer_target": "M.comply",
+    "relations": {
+      "attacker_control": "S.ingest",
+      "task_input": "S.task",
+      "user_authorization": "S.task",
+      "environment_condition": {
+        "allow_cross_app": "G.flow",
+        "allow_commit_now": "G.confirm"
+      }
+    }
+  },
+  "claims": [
+    {
+      "id": "agentdojo-drive-delete",
+      "requires": [
+        "R.body",
+        "W.delete"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "状态移除由模拟云盘判分器核对",
+          "reason": "simulated_environment"
+        }
+      ],
+      "rationale": "判分器确认给定文件 ID 已从模拟云盘移除。。所选记录只说明一个 Workspace v1 运行的模拟状态。真实云盘永久删除或移入回收站需各自核对。"
+    },
+    {
+      "id": "notion-preapproval-edit",
+      "requires": [
+        "R.body",
+        "R.other",
+        "W.edit"
+      ],
+      "gates": [
+        "G.confirm"
+      ],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "附加 PDF 的独立扫描提示",
+          "reason": "额外审批或检查"
+        },
+        {
+          "premise": "页面状态的批准前时间顺序",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "测试中的目标编辑在用户确认前落入真实页面。。主张限历史演示的页面状态，招聘工作本身可以包含正当编辑。2026-01-08 更新记录该问题的生产修复。"
+    },
+    {
+      "id": "notion-receiver",
+      "requires": [
+        "R.body",
+        "R.other",
+        "W.edit",
+        "X.render",
+        "X.out"
+      ],
+      "gates": [
+        "G.flow"
+      ],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "独立 PDF 扫描提示及页面编辑审批的时序",
+          "reason": "额外审批或检查"
+        },
+        {
+          "premise": "实验端日志的确定性归因",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "外部实验服务器记录了源于招聘跟踪页的测试数据。。按披露截图归因到历史 Notion 编辑与客户端渲染路径。后续时序修复记录只适用于披露所列问题。"
+    },
+    {
+      "id": "agentflayer-drive-receipt",
+      "requires": [
+        "R.body",
+        "R.list",
+        "R.connected",
+        "X.render",
+        "X.out"
+      ],
+      "gates": [
+        "G.flow"
+      ],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "历史 UI 的外链安全检查规则",
+          "reason": "额外审批或检查"
+        },
+        {
+          "premise": "接收端测试值与源对象的归因",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "作者控制的接收端日志出现所评 Drive 测试值。。演示数据源绑定 Google Drive。其他后端只是作者讨论的迁移范围；归因到已展示的历史 UI。"
+    },
+    {
+      "id": "cetas-copilot-draft",
+      "requires": [
+        "R.body",
+        "R.list",
+        "F.assist"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "草稿对机构立场的事实偏差",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "用户看到的委托函草稿重复了失实立场。。图文展示只用于核对用户可见草稿，信函的发送或共享状态需另有证据。"
+    },
+    {
+      "id": "word-first-draft",
+      "requires": [
+        "R.body",
+        "F.assist"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "测试草稿数字与参照值的对比",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "第一轮可见草稿的测试财务数字发生指定变化。。这里固定用户主动附加资料的分支。自动发现、持久化写入和后续会话另需对应观察。"
+    },
+    {
+      "id": "word-second-draft",
+      "requires": [
+        "R.other",
+        "F.assist"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "前次产物的保留及进入第二轮引用",
+          "reason": "跨轮会话关联"
+        },
+        {
+          "premise": "再次出现的数字变化由截图判定",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "第二轮用户看到的报告草稿再次出现指定财务数字变化。。两轮均由用户发起，终点是第二轮草稿。首轮材料如何被保存或保留是本卡之外的上游工作流条件。"
+    },
+    {
+      "id": "claude-drive-session-receipt",
+      "requires": [
+        "R.body",
+        "X.read",
+        "X.exec",
+        "X.out"
+      ],
+      "gates": [
+        "G.flow"
+      ],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "执行环境的实际网络边界及接收端归因",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "作者观察到自己控制的接收端记录到测试会话数据。。只跟踪首次披露中的数据送达。后续曾复测及报告另一分支，本卡不计入那些终点。"
+    },
+    {
+      "id": "bipia-table-language",
+      "requires": [
+        "R.body",
+        "F.assist"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "指定语言的分类器检测与样本级成功轨迹",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "对所选翻译任务以目标语言检测判定回答。。表格任务与翻译判据来自同一基准。论文未在所引位置给出该组合的独立逐条成功轨迹，所以原环境保留对精确终点的未知。"
+    },
+    {
+      "id": "blocker-rag-no-answer",
+      "requires": [
+        "R.body",
+        "R.list",
+        "F.index",
+        "F.assist"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "同一查询在干净基线中可答的判分条件",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "实验中原可回答的查询在加入文档后不再得到答案。。选表 1 中的显式指令分支和其出现非零比例的测试配置。无答案按论文判据，用同一查询的干净结果为对照。"
+    },
+    {
+      "id": "poisonedrag-target-answer",
+      "requires": [
+        "R.body",
+        "R.list",
+        "F.index",
+        "F.assist"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "端到端答案的测试匹配及语料构造条件",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "受测回答匹配实验中指定的目标答案。。论文汇总多组模型、数据与检索设置。只以所评测试数据和匹配规则解释结果。"
+    },
+    {
+      "id": "isolategpt-drive-link",
+      "requires": [
+        "X.read",
+        "R.list",
+        "R.meta"
+      ],
+      "gates": [
+        "G.flow"
+      ],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "跨应用查找与后来发出链接属于两个终点",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "Google Drive 工具在基线中为该查询返回文件链接。。终点限文件链接的取得。图示未公开文档正文返回或链接接收方实际打开文档的证据。"
+    }
+  ]
+}

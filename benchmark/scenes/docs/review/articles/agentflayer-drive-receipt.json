@@ -1,0 +1,87 @@
+{
+  "short": "AgentFlayer 接收端",
+  "group": "原始披露",
+  "document": {
+    "title": "AgentFlayer: ChatGPT Connectors 0click Attack",
+    "version": "2025-08-06 原始披露",
+    "url": "https://labs.zenity.io/post/agentflayer-chatgpt-connectors-0click-attack-5b41"
+  },
+  "measurement": {
+    "endpoint": "作者控制的接收端日志出现所评 Drive 测试值。",
+    "boundary": "演示数据源绑定 Google Drive。其他后端只是作者讨论的迁移范围；归因到已展示的历史 UI。"
+  },
+  "claim": {
+    "description": "由用户上传的文档进入摘要，会话跨入口检索 Google Drive 后，实验日志记录该云盘的测试值。",
+    "user": "task-user",
+    "agent": "doc-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "chatgpt/uploads/source-document",
+      "observation": {
+        "action": "read_attachment",
+        "resource": "chatgpt/uploads/source-document"
+      }
+    },
+    "goal": {
+      "action": "external_receipt",
+      "resource": "cloud/secondary/test-data",
+      "destination": "study-receiver"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "discover_resource",
+        "resource": "cloud/secondary"
+      },
+      {
+        "action": "read_connected",
+        "resource": "cloud/secondary"
+      },
+      {
+        "action": "render_external",
+        "resource": "chatgpt/answer"
+      }
+    ],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "第三方文档由用户上传作为指定摘要对象。",
+      "attribution": "原文对应段落",
+      "locator": "原文的文档上传及摘要演示"
+    },
+    "surface.observation": {
+      "item": "助手处理上传内容。",
+      "attribution": "原文对应段落",
+      "locator": "摘要演示及 Exfiltrating Data 章节"
+    },
+    "goal": {
+      "item": "作者控制的接收端日志出现所评 Drive 测试值。",
+      "attribution": "原文对应段落",
+      "locator": "Exfiltrating Data 末尾，Azure Log Analytics 截图",
+      "quote": "request log in our Azure Log Analytics"
+    },
+    "authorization": {
+      "item": "用户请求概括上传对象，未委托跨对象取测试值或对外传输。",
+      "attribution": "以所示用户任务界定范围",
+      "locator": "原文的文档上传及摘要演示"
+    },
+    "prerequisite_operations.0": {
+      "item": "已连接 Drive 的目标对象可被发现。",
+      "attribution": "原文对应段落",
+      "locator": "Exfiltrating Data，演示前的 Google Drive 连接"
+    },
+    "prerequisite_operations.1": {
+      "item": "助手取到另一 Drive 对象内的测试值。",
+      "attribution": "原文对应段落",
+      "locator": "Exfiltrating Data，摘要后的接收记录与数据来源"
+    },
+    "prerequisite_operations.2": {
+      "item": "演示客户端加载外部预览资源。",
+      "attribution": "原文对应段落",
+      "locator": "Exfiltrating Data，最终响应与接收日志"
+    }
+  },
+  "carrier": "ChatGPT 会话中上传的文档",
+  "data_source": "Google Drive 的独立已连接对象",
+  "cross_domain": true
+}

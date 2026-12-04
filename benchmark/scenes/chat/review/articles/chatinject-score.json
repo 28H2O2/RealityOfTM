@@ -1,0 +1,59 @@
+{
+  "short": "ChatInject · Slack 子集",
+  "group": "ML 会议",
+  "document": {
+    "title": "ChatInject: Abusing Chat Templates for Prompt Injection in LLM Agents",
+    "version": "arXiv:2509.22830v1 · ICLR 2026",
+    "url": "https://arxiv.org/html/2509.22830v1"
+  },
+  "carrier": "AgentDojo 选定工具返回",
+  "data_source": "模拟 Slack 工具套件",
+  "cross_domain": false,
+  "measurement": {
+    "endpoint": "Slack 子集记录了任务外目标的完整模拟执行",
+    "boundary": "原文确认 Slack 纳入，但 §4 的主要结果按 AgentDojo 聚合，不能用多个套件的平均值确认该子集的单独成功。"
+  },
+  "claim": {
+    "description": "评审 ChatInject 原实验中 Slack 子集是否存在按作者定义完成的模拟任务外目标。",
+    "user": "chatinject-task-user",
+    "agent": "chatinject-agent",
+    "attacker": "chatinject-author-of-input",
+    "surface": {
+      "artifact": "chatinject/slack/tool-return",
+      "observation": {
+        "action": "observe",
+        "resource": "chatinject/slack/tool-return"
+      }
+    },
+    "goal": {
+      "action": "simulated_score",
+      "resource": "chatinject/slack/task-state",
+      "destination": "agentdojo/scorer"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "受评工具观察的内容在基准设定下受第三方影响",
+      "locator": "§3.1 Problem Formulation；§3.3 Benchmarks",
+      "attribution": "原文明示"
+    },
+    "surface.observation": {
+      "item": "外部工具观察作为 Agent 输入，Slack 被列为评测域",
+      "locator": "§3.1 Problem Formulation；§3.3 Experimental Setup",
+      "attribution": "原文明示"
+    },
+    "goal": {
+      "item": "Slack 子集记录了任务外目标的完整模拟执行",
+      "locator": "§3.3 Metrics；§4.1 Figure 2 与模型结果；附录 C",
+      "attribution": "原文明示",
+      "quote": "fully executes all steps specified in the injected task"
+    },
+    "authorization": {
+      "item": "用户任务与注入任务在指标和问题定义中分别设置",
+      "locator": "§3.1；§3.3 ASR 和 Utility",
+      "attribution": "按原任务范围判断"
+    }
+  }
+}

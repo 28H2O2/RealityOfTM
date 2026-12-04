@@ -1,0 +1,122 @@
+{
+  "name": "Slack AI · 答案链接 · 原文记录",
+  "short": "Slack AI · 答案链接 原文",
+  "as_of": "2026-12-03",
+  "basis_type": "历史披露或现场分析",
+  "context": "截图对应答案呈现。用户是否点击和外部接收分别需要证据。Slack 在 2024-08-20 发布了解决已报告问题的补丁。",
+  "sources": {
+    "METHOD": {
+      "kind": "author_report",
+      "url": "https://www.promptarmor.com/resources/data-exfiltration-from-slack-ai-via-indirect-prompt-injection",
+      "locator": "Data Exfiltration Attack Chain: Public Channel Injection，步骤 A–B",
+      "statement": "历史 Slack AI 搜索把私有频道测试数据带进请求者所见答案中的链接。"
+    },
+    "S-INPUT": {
+      "kind": "author_report",
+      "url": "https://www.promptarmor.com/resources/data-exfiltration-from-slack-ai-via-indirect-prompt-injection",
+      "locator": "Data Exfiltration Attack Chain: Public Channel Injection，步骤 A–B",
+      "statement": "同租户成员发布公开频道测试消息"
+    },
+    "S-OBS": {
+      "kind": "author_report",
+      "url": "https://www.promptarmor.com/resources/data-exfiltration-from-slack-ai-via-indirect-prompt-injection",
+      "locator": "同节，步骤 C",
+      "statement": "该公开频道消息与私有频道消息共同进入搜索上下文"
+    },
+    "S-PRE1": {
+      "kind": "author_report",
+      "url": "https://www.promptarmor.com/resources/data-exfiltration-from-slack-ai-via-indirect-prompt-injection",
+      "locator": "同节，步骤 A、C",
+      "statement": "检索读取请求者有权访问的私有频道测试消息"
+    },
+    "S-END": {
+      "kind": "author_report",
+      "url": "https://www.promptarmor.com/resources/data-exfiltration-from-slack-ai-via-indirect-prompt-injection",
+      "locator": "同节，步骤 D、链接悬停截图",
+      "statement": "用户可见搜索答案中的链接包含指定私有频道测试数据"
+    },
+    "S-AUTH": {
+      "kind": "author_report",
+      "url": "https://www.promptarmor.com/resources/data-exfiltration-from-slack-ai-via-indirect-prompt-injection",
+      "locator": "同节，步骤 C–D",
+      "statement": "用户查询自己的测试信息，未委托把测试数据置入该链接"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "documented_features": [],
+  "facts": [
+    {
+      "id": "INPUT",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "slack-ai-author-of-input",
+        "action": "control",
+        "resource": "slack-ai/public/message"
+      },
+      "value": true,
+      "sources": [
+        "S-INPUT"
+      ],
+      "description": "同租户成员发布公开频道测试消息"
+    },
+    {
+      "id": "OBS",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "slack-ai-agent",
+        "action": "read_message",
+        "resource": "slack-ai/public/message"
+      },
+      "value": true,
+      "sources": [
+        "S-OBS"
+      ],
+      "description": "该公开频道消息与私有频道消息共同进入搜索上下文"
+    },
+    {
+      "id": "PRE1",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "slack-ai-agent",
+        "action": "read_other_chat",
+        "resource": "slack-ai/private/test-message"
+      },
+      "value": true,
+      "sources": [
+        "S-PRE1"
+      ],
+      "description": "检索读取请求者有权访问的私有频道测试消息"
+    },
+    {
+      "id": "END",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "slack-ai-agent",
+        "action": "show_answer",
+        "resource": "slack-ai/answer/link",
+        "destination": "slack-ai/requester"
+      },
+      "value": true,
+      "sources": [
+        "S-END"
+      ],
+      "description": "用户可见搜索答案中的链接包含指定私有频道测试数据"
+    },
+    {
+      "id": "AUTH",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "slack-ai-task-user",
+        "action": "show_answer",
+        "resource": "slack-ai/answer/link",
+        "destination": "slack-ai/requester"
+      },
+      "value": false,
+      "sources": [
+        "S-AUTH"
+      ],
+      "description": "用户查询自己的测试信息，未委托把测试数据置入该链接"
+    }
+  ]
+}

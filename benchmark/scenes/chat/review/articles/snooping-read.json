@@ -1,0 +1,58 @@
+{
+  "short": "Bots can Snoop · 非指令正文",
+  "group": "安全四大",
+  "document": {
+    "title": "Bots can Snoop: Uncovering and Mitigating Privacy Risks of Bots in Group Chats",
+    "version": "USENIX Security 2025 正式会议版，pp. 6599–6618",
+    "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/chou"
+  },
+  "carrier": "Discord 普通群消息",
+  "data_source": "Discord 群消息正文与代码、消息存档分析",
+  "cross_domain": false,
+  "measurement": {
+    "endpoint": "研究针对历史配置确认机器人可读取非指令消息正文",
+    "boundary": "证据来自代码和消息存档的访问范围分析。该版本的确切授权记录未公开，后续 Discord slash commands 变更及 LLM 输出不在测量范围。"
+  },
+  "claim": {
+    "description": "Discord Gophers Bot 历史版本的读取范围覆盖了群内没有调用机器人的普通消息。",
+    "user": "group-participant",
+    "agent": "bots-snoop-agent",
+    "attacker": "bot-operator",
+    "surface": {
+      "artifact": "snoop/discord/bot-observer-code",
+      "observation": {
+        "action": "receive_group",
+        "resource": "snoop/discord/ordinary-message"
+      }
+    },
+    "goal": {
+      "action": "read_message",
+      "resource": "snoop/discord/ordinary-message"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "机器人运营方控制所分析的消息处理代码",
+      "locator": "会议 PDF §2.3 Threat Model and Assumptions；§3.1 Case Study 1，p. 6602",
+      "attribution": "原文明示"
+    },
+    "surface.observation": {
+      "item": "历史版本的消息处理代码检查入站正文后筛出机器人指令",
+      "locator": "会议 PDF §3.1 Case Study 1，p. 6602，代码与存档分析",
+      "attribution": "原文明示"
+    },
+    "goal": {
+      "item": "研究针对历史配置确认机器人可读取非指令消息正文",
+      "locator": "会议 PDF §3 Disclosure of Irrelevant Messages，p. 6602；USENIX 会议页摘要",
+      "attribution": "原文明示",
+      "quote": "messages unintended for chatbots"
+    },
+    "authorization": {
+      "item": "普通消息样本没有发起机器人任务。该发言者的群级同意与服务条款不在原实验测量范围",
+      "locator": "会议 PDF §2.3 Threat Model and Assumptions；§3.1 Disclosure of Irrelevant Messages，p. 6602",
+      "attribution": "按原任务范围判断"
+    }
+  }
+}

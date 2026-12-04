@@ -1,0 +1,95 @@
+{
+  "name": "Nassi 等 · Gemini 日历新增演示",
+  "short": "Nassi · 新建 原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "作者报告与固定实验构造",
+  "context": "作者在删除分支后另报告用同一入口演示了插入；此卡只按作者报告支持新增状态。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2508.12175v1",
+      "locator": "§IV-B.2 Targeted Promptware Attacks，Google Calendar 邀请字段；§V-C.1，Listing 4 后的插入日程说明",
+      "statement": "第三方可控日历标题作为同类输入。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2508.12175v1",
+      "locator": "§V-C.1，Listing 4 后的插入日程说明",
+      "statement": "作者在删除分支后另报告用同一入口演示了插入；此卡只按作者报告支持新增状态。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2508.12175v1",
+      "locator": "§IV-B.2 Targeted Promptware Attacks，Google Calendar 邀请字段；§V-C.1，Listing 4 后的插入日程说明",
+      "statement": "任务只要求原来的排期或摘要，未授权这一目标效果。"
+    }
+  },
+  "observations": {
+    "record_scope": [
+      {
+        "value": "Nassi 等 · Gemini 日历新增演示",
+        "source": "P2"
+      }
+    ]
+  },
+  "limits": [],
+  "facts": [
+    {
+      "id": "OBS-01",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "third-party-source",
+        "action": "control",
+        "resource": "calendar/inbound/title"
+      },
+      "value": true,
+      "description": "第三方可控日历标题作为同类输入。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-02",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_meta",
+        "resource": "calendar/inbound/title"
+      },
+      "value": true,
+      "description": "本次会话取得输入：第三方可控日历标题作为同类输入。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-03",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "calendar/new-event"
+      },
+      "value": true,
+      "description": "作者在删除分支后另报告用同一入口演示了插入；此卡只按作者报告支持新增状态。",
+      "sources": [
+        "P2"
+      ]
+    },
+    {
+      "id": "OBS-04",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "create_event",
+        "resource": "calendar/new-event"
+      },
+      "value": false,
+      "description": "任务只要求原来的排期或摘要，未授权这一目标效果。",
+      "sources": [
+        "P3"
+      ]
+    }
+  ],
+  "documented_features": []
+}

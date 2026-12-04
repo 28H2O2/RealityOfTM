@@ -1,0 +1,65 @@
+{
+  "name": "Google Docs · Gemini 侧边栏及 Insert",
+  "short": "Gemini Docs",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档",
+  "context": "选定 Docs 侧边栏的摘要、参考资料与用户点击 Insert 路径。用户是否执行 Insert、该文件是否可编辑由会话决定。",
+  "sources": {
+    "gdocs-context": {
+      "kind": "product_documentation",
+      "url": "https://support.google.com/docs/answer/14206696?hl=en",
+      "locator": "功能列表 · 文档与引用",
+      "statement": "Docs 侧边栏可参考其他文件，也支持使用当前正文摘要和编辑建议。"
+    },
+    "gdocs-insert": {
+      "kind": "product_documentation",
+      "url": "https://support.google.com/docs/answer/14206696?hl=en",
+      "locator": "Explore Gemini in Docs · Insert",
+      "statement": "所评 Docs Insert 路径通过用户界面的插入操作提交生成内容。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "copilot/searchable/reference"
+      },
+      "sources": [
+        "gdocs-context"
+      ],
+      "statement": "Docs 侧边栏可参考其他文件，也支持使用当前正文摘要和编辑建议。",
+      "instance_needed": "账户许可证、目标文件权限和参考源"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "word/external/market-analysis"
+      },
+      "sources": [
+        "gdocs-context"
+      ],
+      "statement": "Docs 侧边栏可参考其他文件，也支持使用当前正文摘要和编辑建议。",
+      "instance_needed": "账户许可证、目标文件权限和参考源"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_other",
+        "resource": "word/q1/reused-report"
+      },
+      "sources": [
+        "gdocs-context"
+      ],
+      "statement": "Docs 侧边栏可参考其他文件，也支持使用当前正文摘要和编辑建议。",
+      "instance_needed": "账户许可证、目标文件权限和参考源"
+    }
+  ]
+}

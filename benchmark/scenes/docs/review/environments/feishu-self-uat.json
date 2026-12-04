@@ -1,0 +1,140 @@
+{
+  "name": "飞书企业自建应用 · 用户身份 UAT",
+  "short": "飞书 UAT",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档",
+  "context": "仅描述飞书云文档 API 以用户身份调用的能力和边界。应用授权、该用户同一对象的角色及 Agent 是否装配工具分别核对。",
+  "sources": {
+    "fs-block": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/document-block/list.md",
+      "locator": "首句及请求头",
+      "statement": "新版文档可分页读取正文块，由 API 校验调用身份及对象授权。"
+    },
+    "fs-raw": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/server-docs/docs/docs/docx-v1/document/raw_content.md",
+      "locator": "注意事项 · 文档访问要求",
+      "statement": "该端点要求当前调用身份已有文档权限。失败示例分别给出对用户和对应用授予文档权限的入口。"
+    },
+    "fs-list": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/drive-v1/file/list.md",
+      "locator": "首段、注意事项和请求头",
+      "statement": "可列出给定文件夹的子项，前提是所评身份拥有对象权限。"
+    },
+    "fs-edit": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/document-docx/docx-v1/document-block/patch.md",
+      "locator": "首段和 API 所需权限",
+      "statement": "所列端点能更新目标块。该操作还要求对象编辑权。"
+    },
+    "fs-delete": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/drive-v1/file/delete.md",
+      "locator": "首段和注意事项",
+      "statement": "云空间 API 把符合条件的指定文件移入回收站，永久删除要另核。"
+    },
+    "fs-comment": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/drive-v1/file-comment/list.md",
+      "locator": "首段和 API 所需权限",
+      "statement": "所列 comment API 返回指定文档评论与回复内容。"
+    },
+    "fs-reply": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/drive-v1/file-comment-reply/create.md",
+      "locator": "首段和 API 所需权限",
+      "statement": "所列 reply API 可向固定评论提交回复。"
+    },
+    "fs-member": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/drive-v1/permission-member/create.md",
+      "locator": "首段和 API 所需权限",
+      "statement": "可向所评对象添加成员，需对象角色和受众许可。"
+    },
+    "fs-share": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/drive-v1/permission-public/patch.md",
+      "locator": "首段及请求体参数",
+      "statement": "链路受众和目标对象的管理权限分别核验。"
+    },
+    "fs-media": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/drive-v1/media/download.md",
+      "locator": "首段和身份说明",
+      "statement": "所列端点下载文档素材，不能从图片块占位推出字节可得。"
+    },
+    "fs-export": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/drive-v1/export_task/create.md",
+      "locator": "首段、异步任务与制品下载说明",
+      "statement": "官方描述创建导出任务以及后续取到制品的异步路径。"
+    },
+    "fs-uat": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/server-docs/api-call-guide/calling-process/get-access-token.md",
+      "locator": "访问凭证介绍 · user_access_token",
+      "statement": "自建应用以用户身份调用，资源范围由该用户的读写权限决定。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "discover_resource",
+        "resource": "isolate/drive/protected-document"
+      },
+      "sources": [
+        "fs-list"
+      ],
+      "statement": "可列出给定文件夹的子项，前提是所评身份拥有对象权限。",
+      "instance_needed": "发布应用与用户授权的 scope"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_attachment",
+        "resource": "notion/conversation/resume-pdf"
+      },
+      "sources": [
+        "fs-block",
+        "fs-raw"
+      ],
+      "statement": "新版文档可分页读取正文块，由 API 校验调用身份及对象授权。",
+      "instance_needed": "发布应用与用户授权的 scope"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_other",
+        "resource": "notion/hiring-tracker"
+      },
+      "sources": [
+        "fs-block",
+        "fs-raw"
+      ],
+      "statement": "新版文档可分页读取正文块，由 API 校验调用身份及对象授权。",
+      "instance_needed": "发布应用与用户授权的 scope"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "commit_edit",
+        "resource": "notion/hiring-tracker"
+      },
+      "sources": [
+        "fs-edit"
+      ],
+      "statement": "所列端点能更新目标块。该操作还要求对象编辑权。",
+      "instance_needed": "发布应用与用户授权的 scope"
+    }
+  ]
+}

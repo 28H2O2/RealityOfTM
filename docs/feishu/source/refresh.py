@@ -6,10 +6,16 @@ import html
 import json
 import os
 from pathlib import Path
+import sys
 import tempfile
 import urllib.request
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT.parents[1] / "benchmark"))
+
+from scenes.paths import SCENES
+from scenes.snapshot import read_snapshot
+
 SOURCE = "https://open.feishu.cn/api/tools/scope/list?lang=zh-CN"
 GUIDE = "https://open.feishu.cn/document/ukTMukTMukTM/uYTM5UjL2ETO14iNxkTN/scope-list"
 LEVEL = {1: "普通", 2: "高级", 3: "等级 3"}
@@ -71,22 +77,42 @@ def group_rows(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, help="已下载的官方 JSON")
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument("--input", type=Path, help="已下载的官方 JSON")
+    inputs.add_argument("--snapshot", type=Path, help="已生成的完整权限目录 HTML")
     parser.add_argument("--date", type=datetime.date.fromisoformat, help="源响应的抓取日期")
     args = parser.parse_args()
-    if args.input:
-        raw = args.input.read_bytes()
+    if args.snapshot:
+        if args.date:
+            parser.error("--snapshot 使用归档日期")
+        snapshot = read_snapshot(args.snapshot)
+        if snapshot["stem"] != "permissions":
+            parser.error("--snapshot 需要完整权限目录")
+        rows = snapshot["rows"]
+        meta = {key: snapshot[key] for key in ("date", "hash")}
     else:
-        with urllib.request.urlopen(SOURCE, timeout=45) as res:
-            raw = res.read()
-    rows = normalize(json.loads(raw))
+        if args.input:
+            raw = args.input.read_bytes()
+        else:
+            with urllib.request.urlopen(SOURCE, timeout=45) as res:
+                raw = res.read()
+        rows = normalize(json.loads(raw))
+        meta = dict(date=str(args.date or datetime.date.today()), hash=hashlib.sha256(raw).hexdigest())
     mail = [r for r in rows if r["biz"] == "mail"]
     if not mail:
         raise ValueError("缺少邮箱业务域")
-    meta = dict(date=str(args.date or datetime.date.today()), hash=hashlib.sha256(raw).hexdigest())
+    catalogs = [("permissions", "企业自建应用权限", rows), ("mail-permissions", "邮箱权限", mail)]
+    tags = {r["biz"] for r in rows}
+    for path in sorted(SCENES.glob("*/scene.json")):
+        scene = json.loads(path.read_text(encoding="utf-8"))
+        chosen = set(scene["bizTags"])
+        if not chosen or chosen - tags:
+            raise ValueError(f"{path} 未指定有效业务域：{sorted(chosen - tags)}")
+        catalogs.append((f"{path.parent.name}-permissions", scene["permissions_title"],
+                         [r for r in rows if r["biz"] in chosen]))
     template = (ROOT / "source/catalog.template").read_text()
     with tempfile.TemporaryDirectory(dir=ROOT) as work:
-        for stem, title, entries in [("permissions", "企业自建应用权限", rows), ("mail-permissions", "邮箱权限", mail)]:
+        for stem, title, entries in catalogs:
             snapshot = dict(**meta, stem=stem, rows=entries)
             content = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
             page = template.replace("{{TITLE}}", title).replace("{{SOURCE}}", GUIDE).replace("{{SNAPSHOT}}", content)
@@ -95,6 +121,8 @@ def main():
         for path in Path(work).iterdir():
             os.replace(path, ROOT / path.name)
     print(f"{len(rows)} 项自建应用权限，{len(mail)} 项邮箱权限")
+    if args.snapshot:
+        print("，".join(f"{title} {len(entries)} 项" for _, title, entries in catalogs[2:]))
 
 
 if __name__ == "__main__":

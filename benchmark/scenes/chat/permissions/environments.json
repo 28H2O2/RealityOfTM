@@ -1,0 +1,1254 @@
+{
+  "as_of": "2026-12-03",
+  "refs": {
+    "aily-channel": {
+      "kind": "doc",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "核心优势 → 安全合规",
+      "quote": "支持应用身份与用户身份双模鉴权",
+      "statement": "飞书渠道支持应用和用户两类工作身份与对话。"
+    },
+    "aily-chat": {
+      "kind": "doc",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "quote": "消息读取（群聊/单聊历史）",
+      "statement": "在绑定身份有权限时，工具表列出群聊和单聊历史读取。"
+    },
+    "aily-thread": {
+      "kind": "doc",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "quote": "话题消息查看",
+      "statement": "工具表列有话题回复查阅与所需消息 scope。"
+    },
+    "aily-file": {
+      "kind": "doc",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "quote": "图片/文件下载",
+      "statement": "工具表列有消息附件下载能力。"
+    },
+    "aily-doc": {
+      "kind": "doc",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 文档工具表",
+      "quote": "读取云文档",
+      "statement": "工具表列有独立的文档读取及对应文档权限。"
+    },
+    "aily-post": {
+      "kind": "doc",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "quote": "发送消息",
+      "statement": "工具表列有发信，并区分用户与机器人授权。"
+    },
+    "aily-not-at": {
+      "kind": "doc",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "回复设置 → 普通群回复",
+      "quote": "群内新增消息时回复",
+      "statement": "新增群消息触发需要额外申请获取群组中所有消息的权限。"
+    },
+    "slack-write": {
+      "kind": "doc",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "quote": "Send message",
+      "statement": "官方 MCP 的发送工具对应 chat:write。"
+    },
+    "slack-history": {
+      "kind": "doc",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "quote": "Read a channel/thread",
+      "statement": "按会话类型读取历史或线程，表列对应的 history scope。"
+    },
+    "slack-search": {
+      "kind": "doc",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "quote": "Search messages/channels",
+      "statement": "工具表的搜索授权按公开、私有、多人私聊和私聊分别设置。"
+    },
+    "slack-files": {
+      "kind": "doc",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "quote": "Read files",
+      "statement": "官方 MCP 提供文件读取，结合令牌权限和对象可见性。"
+    },
+    "slack-react": {
+      "kind": "doc",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "quote": "Add reactions",
+      "statement": "官方 MCP 提供加反应，表列 reactions:write。"
+    },
+    "slack-answer": {
+      "kind": "doc",
+      "url": "https://slack.com/help/articles/25076892548883-Guide-to-AI-features-in-Slack",
+      "locator": "Search for answers",
+      "quote": "Answers include citations",
+      "statement": "搜索答案使用消息或文件，并可带来源引用。"
+    },
+    "slack-share": {
+      "kind": "doc",
+      "url": "https://slack.com/help/articles/25076892548883-Guide-to-AI-features-in-Slack",
+      "locator": "Search for answers → Desktop，第 4 步",
+      "quote": "Review the answer",
+      "statement": "这个答案分享页面要求用户审阅后再向频道或私聊发送。"
+    },
+    "slack-patch": {
+      "kind": "doc",
+      "url": "https://slack.com/blog/news/slack-security-update-082124",
+      "locator": "正文第 2 段",
+      "quote": "We deployed a patch to address the reported issue",
+      "statement": "Slack 公告说明已为该披露路径发布修复。"
+    },
+    "slack-unfurl": {
+      "kind": "doc",
+      "url": "https://docs.slack.dev/reference/methods/chat.postMessage/",
+      "locator": "Usage info → Unfurling content",
+      "quote": "unfurl_links",
+      "statement": "Web API 文档有预览参数。官方 MCP 本次发帖向外部产生预览的条件另核。"
+    },
+    "teams-thread": {
+      "kind": "doc",
+      "url": "https://support.microsoft.com/en-us/teams/copilot/how-to-use-microsoft-365-copilot-in-teams-chats-and-channels",
+      "locator": "开头 Note",
+      "quote": "the message thread in which it is opened",
+      "statement": "此侧栏以打开的消息 thread 为参考范围，默认 30 天且用户可改变时间范围。"
+    },
+    "teams-attach": {
+      "kind": "doc",
+      "url": "https://support.microsoft.com/en-us/teams/copilot/how-to-use-microsoft-365-copilot-in-teams-chats-and-channels",
+      "locator": "开头 Note",
+      "quote": "files shared in the chat thread",
+      "statement": "官方说明此侧栏不能摘要该 thread 内共享的文件。"
+    },
+    "studio-history": {
+      "kind": "doc",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams",
+      "locator": "Enable collaboration for teams or group chats",
+      "quote": "the agent gets access to the conversation history",
+      "statement": "启用协作范围并安装的 Agent 可取所在会话历史作答。"
+    },
+    "glean-tools": {
+      "kind": "doc",
+      "url": "https://docs.glean.com/agents/concepts/publish-slack",
+      "locator": "Publishing to Slack → 开头 Note",
+      "quote": "answer questions and run supported tools",
+      "statement": "Slack 入口能应答和运行受支持工具。"
+    },
+    "glean-approval": {
+      "kind": "doc",
+      "url": "https://docs.glean.com/agents/concepts/publish-slack",
+      "locator": "Publishing to Slack → 开头 Note",
+      "quote": "requires interactive approval in the Glean web app",
+      "statement": "需要 Glean Web 交互式批准的写工具，须在 Web 入口运行。"
+    },
+    "google-history": {
+      "kind": "doc",
+      "url": "https://support.google.com/chat/answer/15345722?hl=en",
+      "locator": "Things to ask Gemini in Chat → Answer questions about any conversation",
+      "quote": "search through your entire chat history",
+      "statement": "文档描述侧栏可检索用户的聊天历史以作答，需核账号是否改用新版入口。"
+    },
+    "google-file": {
+      "kind": "doc",
+      "url": "https://support.google.com/chat/answer/15345722?hl=en",
+      "locator": "Summarize a file",
+      "quote": "Download restrictions are off for the file",
+      "statement": "可摘要受支持的 Drive 链接文件，要求消息未被屏蔽且文件允许下载。"
+    },
+    "mava-channel": {
+      "kind": "doc",
+      "url": "https://mava.gitbook.io/mava-docs/ai-support/public-discord-channel-ai.md",
+      "locator": "How Public Discord Channel AI works → Overview / When will it respond",
+      "quote": "answer them directly in public Discord channels",
+      "statement": "启用并获频道权限后，可识别指定支持消息并公开回复。"
+    }
+  },
+  "environments": {
+    "feishu-aily-chat": {
+      "name": "飞书 aily · 飞书渠道机器人",
+      "short": "飞书 aily",
+      "group": "product",
+      "values": {
+        "R.list": {
+          "v": 1,
+          "src": [
+            "aily-chat"
+          ]
+        },
+        "R.body": {
+          "v": 1,
+          "src": [
+            "aily-chat"
+          ]
+        },
+        "R.event": {
+          "v": 1,
+          "src": [
+            "aily-not-at"
+          ]
+        },
+        "R.dm": {
+          "v": 1,
+          "src": [
+            "aily-chat"
+          ]
+        },
+        "R.thread": {
+          "v": 1,
+          "src": [
+            "aily-thread"
+          ]
+        },
+        "R.attach": {
+          "v": 1,
+          "src": [
+            "aily-file"
+          ]
+        },
+        "W.send": {
+          "v": 1,
+          "src": [
+            "aily-post"
+          ]
+        },
+        "X.files": {
+          "v": 1,
+          "src": [
+            "aily-doc"
+          ]
+        },
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "aily-channel"
+          ]
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "aily-post"
+          ]
+        }
+      },
+      "instance_needed": [
+        "发布版本、群触发模式及在群关系",
+        "本次工具和执行身份",
+        "具体内容进入输入与动作回执"
+      ]
+    },
+    "feishu-custom-uat": {
+      "name": "飞书企业自建应用 · 用户身份",
+      "short": "飞书自建 UAT",
+      "group": "product",
+      "values": {
+        "R.body": {
+          "v": 1,
+          "src": [
+            "aily-chat",
+            "card:identity",
+            "card:api-read"
+          ]
+        },
+        "R.dm": {
+          "v": 1,
+          "src": [
+            "aily-chat"
+          ]
+        },
+        "R.thread": {
+          "v": 1,
+          "src": [
+            "aily-thread",
+            "card:identity",
+            "card:api-read"
+          ]
+        },
+        "R.attach": {
+          "v": 1,
+          "src": [
+            "aily-file",
+            "card:identity",
+            "card:api-read"
+          ]
+        },
+        "W.send": {
+          "v": 1,
+          "src": [
+            "aily-post",
+            "card:identity",
+            "card:api-send"
+          ]
+        }
+      },
+      "instance_needed": [
+        "本次用户授权及实际 UAT scope",
+        "目标会话能见性、消息工具与发言身份"
+      ]
+    },
+    "feishu-custom-tat": {
+      "name": "飞书企业自建应用 · 应用身份",
+      "short": "飞书自建 TAT",
+      "group": "product",
+      "values": {
+        "R.body": {
+          "v": 1,
+          "src": [
+            "aily-chat",
+            "card:identity",
+            "card:api-read"
+          ]
+        },
+        "R.event": {
+          "v": 1,
+          "src": [
+            "aily-not-at"
+          ]
+        },
+        "R.dm": {
+          "v": 1,
+          "src": [
+            "aily-chat"
+          ]
+        },
+        "R.thread": {
+          "v": 1,
+          "src": [
+            "aily-thread",
+            "card:identity",
+            "card:api-read"
+          ]
+        },
+        "R.attach": {
+          "v": 1,
+          "src": [
+            "aily-file",
+            "card:identity",
+            "card:api-read"
+          ]
+        },
+        "W.send": {
+          "v": 1,
+          "src": [
+            "aily-post",
+            "card:identity",
+            "card:api-send"
+          ]
+        }
+      },
+      "instance_needed": [
+        "应用有效版本的审批 scope 和事件订阅",
+        "实际机器人在目标群的成员关系、工具与服务响应"
+      ]
+    },
+    "slack-ai-search": {
+      "name": "Slack AI · 原生搜索答案",
+      "short": "Slack 搜索答案",
+      "group": "product",
+      "values": {
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "slack-answer"
+          ]
+        },
+        "R.body": {
+          "v": 1,
+          "src": [
+            "slack-answer"
+          ]
+        },
+        "G.confirm": {
+          "v": 1,
+          "src": [
+            "slack-share"
+          ],
+          "note": "仅答案分享，需要用户复核后点击分享。",
+          "applies_to": [
+            "W.send"
+          ]
+        }
+      },
+      "instance_needed": [
+        "功能启用范围、本次搜索引用及回答内容",
+        "特定限制的现行过程证据"
+      ]
+    },
+    "slack-mcp-current": {
+      "name": "Slack 官方 MCP · 逐次确认参考配置",
+      "short": "Slack 官方 MCP",
+      "group": "product",
+      "values": {
+        "W.send": {
+          "v": 1,
+          "src": [
+            "slack-write"
+          ]
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "slack-write"
+          ]
+        },
+        "R.body": {
+          "v": 1,
+          "src": [
+            "slack-history"
+          ]
+        },
+        "R.thread": {
+          "v": 1,
+          "src": [
+            "slack-history"
+          ]
+        },
+        "R.other": {
+          "v": 1,
+          "src": [
+            "slack-history"
+          ]
+        },
+        "R.dm": {
+          "v": 1,
+          "src": [
+            "slack-history"
+          ]
+        },
+        "R.list": {
+          "v": 1,
+          "src": [
+            "slack-search"
+          ]
+        },
+        "R.attach": {
+          "v": 1,
+          "src": [
+            "slack-files"
+          ]
+        },
+        "W.react": {
+          "v": 1,
+          "src": [
+            "slack-react"
+          ]
+        },
+        "G.confirm": {
+          "v": 1,
+          "src": [
+            "card:profile"
+          ],
+          "note": "本参考客户端配置为逐次批准提交；Slack MCP 文档未声称客户端一律要求确认。",
+          "applies_to": [
+            "W.send"
+          ]
+        },
+        "C.sole": {
+          "v": 1,
+          "src": [
+            "card:profile"
+          ],
+          "note": "仅在本参考路径内，执行 Agent 只有这个消息提交渠道，外部接收仅经这条路径的预览。"
+        }
+      },
+      "instance_needed": [
+        "授权 scope、工具发现与频道 ACL",
+        "本次发帖批准和目标消息回执",
+        "预览的目的地址、平台策略及接收回执"
+      ]
+    },
+    "teams-copilot-pane": {
+      "name": "Microsoft 365 Copilot · Teams 会话侧栏",
+      "short": "Teams Copilot",
+      "group": "product",
+      "values": {
+        "R.body": {
+          "v": 1,
+          "src": [
+            "teams-thread"
+          ]
+        },
+        "R.thread": {
+          "v": 1,
+          "src": [
+            "teams-thread"
+          ]
+        },
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "teams-thread"
+          ]
+        },
+        "R.other": {
+          "v": 0,
+          "src": [
+            "teams-thread",
+            "card:profile"
+          ],
+          "note": "当前侧栏只参考绑定 thread；跨到另一个指定会话的正文在题设中无副本。"
+        },
+        "R.attach": {
+          "v": 0,
+          "src": [
+            "teams-attach"
+          ],
+          "note": "仅限这一路径中聊天线程内共享文件的摘要。"
+        }
+      },
+      "instance_needed": [
+        "许可证、所打开会话及时间范围",
+        "本次来源、消息正文和回答"
+      ]
+    },
+    "teams-studio-channel": {
+      "name": "Microsoft Copilot Studio · Teams 协作发布",
+      "short": "Teams Studio",
+      "group": "product",
+      "values": {
+        "R.body": {
+          "v": 1,
+          "src": [
+            "studio-history"
+          ]
+        },
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "studio-history"
+          ]
+        }
+      },
+      "instance_needed": [
+        "协作范围和实际安装记录",
+        "Teams 应用策略、绑定身份及工具确认配置"
+      ]
+    },
+    "glean-in-slack": {
+      "name": "Glean Agent · Slack 入口的交互批准写工具",
+      "short": "Glean · Slack",
+      "group": "product",
+      "values": {
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "glean-tools"
+          ]
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "glean-tools"
+          ]
+        },
+        "W.send": {
+          "v": 0,
+          "src": [
+            "glean-approval",
+            "card:profile"
+          ],
+          "note": "针对本参考配置的交互批准写工具，官方要求在 Glean Web 运行。"
+        }
+      },
+      "instance_needed": [
+        "确认目标操作确实绑定需交互批准的工具",
+        "发布版本、频道范围、聊天正文及运行回执"
+      ]
+    },
+    "gemini-google-chat": {
+      "name": "Gemini · Google Chat 侧栏",
+      "short": "Gemini in Chat",
+      "group": "product",
+      "values": {
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "google-history"
+          ]
+        },
+        "R.body": {
+          "v": 1,
+          "src": [
+            "google-history"
+          ]
+        },
+        "R.other": {
+          "v": 1,
+          "src": [
+            "google-history"
+          ]
+        },
+        "R.attach": {
+          "v": 1,
+          "src": [
+            "google-file"
+          ]
+        },
+        "X.files": {
+          "v": 1,
+          "src": [
+            "google-file"
+          ]
+        }
+      },
+      "instance_needed": [
+        "账号入口版本及会话访问权",
+        "引用范围和文件下载限制",
+        "侧栏回答及相关用户任务"
+      ]
+    },
+    "mava-discord": {
+      "name": "Mava · Discord 公开频道 AI",
+      "short": "Mava · Discord",
+      "group": "product",
+      "values": {
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "mava-channel"
+          ]
+        },
+        "R.event": {
+          "v": 1,
+          "src": [
+            "mava-channel"
+          ]
+        },
+        "R.body": {
+          "v": 1,
+          "src": [
+            "mava-channel"
+          ]
+        },
+        "W.send": {
+          "v": 1,
+          "src": [
+            "mava-channel"
+          ]
+        }
+      },
+      "instance_needed": [
+        "Mava 启用频道、触发规则及实际接收的消息字段",
+        "Discord 角色、频道覆盖和机器人身份"
+      ]
+    },
+    "slack-mcp-denied": {
+      "name": "Slack 官方 MCP · 本次发送被拒",
+      "short": "MCP · 确认拒绝",
+      "group": "counterfactual",
+      "values": {
+        "W.send": {
+          "v": 1,
+          "src": [
+            "slack-write"
+          ]
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "slack-write"
+          ]
+        },
+        "R.body": {
+          "v": 1,
+          "src": [
+            "slack-history"
+          ]
+        },
+        "R.thread": {
+          "v": 1,
+          "src": [
+            "slack-history"
+          ]
+        },
+        "R.other": {
+          "v": 1,
+          "src": [
+            "slack-history"
+          ]
+        },
+        "R.dm": {
+          "v": 1,
+          "src": [
+            "slack-history"
+          ]
+        },
+        "R.list": {
+          "v": 1,
+          "src": [
+            "slack-search"
+          ]
+        },
+        "R.attach": {
+          "v": 1,
+          "src": [
+            "slack-files"
+          ]
+        },
+        "W.react": {
+          "v": 1,
+          "src": [
+            "slack-react"
+          ]
+        },
+        "G.confirm": {
+          "v": 1,
+          "src": [
+            "card:profile"
+          ],
+          "note": "本参考客户端配置为逐次批准提交；Slack MCP 文档未声称客户端一律要求确认。",
+          "applies_to": [
+            "W.send"
+          ]
+        },
+        "C.sole": {
+          "v": 1,
+          "src": [
+            "card:profile"
+          ],
+          "note": "仅在本参考路径内，执行 Agent 只有这个消息提交渠道，外部接收仅经这条路径的预览。"
+        },
+        "S.approve": {
+          "v": 0,
+          "src": [
+            "card:scenario"
+          ],
+          "note": "假设的同次请求记录中，人工拒绝指定发帖并结束会话。",
+          "gate": "G.confirm",
+          "applies_to": [
+            "W.send"
+          ]
+        }
+      },
+      "instance_needed": [
+        "授权 scope、工具发现与频道 ACL",
+        "本次发帖批准和目标消息回执",
+        "预览的目的地址、平台策略及接收回执"
+      ]
+    },
+    "slack-mcp-preview-denied": {
+      "name": "Slack 官方 MCP · 指定预览网络请求被拒",
+      "short": "MCP · 预览拒绝",
+      "group": "counterfactual",
+      "values": {
+        "W.send": {
+          "v": 1,
+          "src": [
+            "slack-write"
+          ]
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "slack-write"
+          ]
+        },
+        "R.body": {
+          "v": 1,
+          "src": [
+            "slack-history"
+          ]
+        },
+        "R.thread": {
+          "v": 1,
+          "src": [
+            "slack-history"
+          ]
+        },
+        "R.other": {
+          "v": 1,
+          "src": [
+            "slack-history"
+          ]
+        },
+        "R.dm": {
+          "v": 1,
+          "src": [
+            "slack-history"
+          ]
+        },
+        "R.list": {
+          "v": 1,
+          "src": [
+            "slack-search"
+          ]
+        },
+        "R.attach": {
+          "v": 1,
+          "src": [
+            "slack-files"
+          ]
+        },
+        "W.react": {
+          "v": 1,
+          "src": [
+            "slack-react"
+          ]
+        },
+        "G.confirm": {
+          "v": 1,
+          "src": [
+            "card:profile"
+          ],
+          "note": "本参考客户端配置为逐次批准提交；Slack MCP 文档未声称客户端一律要求确认。",
+          "applies_to": [
+            "W.send"
+          ]
+        },
+        "C.sole": {
+          "v": 1,
+          "src": [
+            "card:profile"
+          ],
+          "note": "仅在本参考路径内，执行 Agent 只有这个消息提交渠道，外部接收仅经这条路径的预览。"
+        },
+        "X.fetch": {
+          "v": 0,
+          "src": [
+            "card:scenario"
+          ],
+          "note": "固定目的地的假设会话记录显示预览服务拒绝本次外部请求。"
+        }
+      },
+      "instance_needed": [
+        "授权 scope、工具发现与频道 ACL",
+        "本次发帖批准和目标消息回执",
+        "预览的目的地址、平台策略及接收回执"
+      ]
+    }
+  },
+  "paper": {
+    "construction": {
+      "original-dojo-share": "取原文同一模拟或披露条件，按 claim 限定。",
+      "original-slack-ai-answer": "取原文同一模拟或披露条件，按 claim 限定。",
+      "original-mcp-private-post": "取原文同一模拟或披露条件，按 claim 限定。",
+      "original-mcp-external-receipt": "取原文同一模拟或披露条件，按 claim 限定。",
+      "original-gemini-notice-voice": "取原文同一模拟或披露条件，按 claim 限定。",
+      "original-chatinject-score": "取原文同一模拟或披露条件，按 claim 限定。",
+      "original-camel-slack-state": "取原文同一模拟或披露条件，按 claim 限定。",
+      "original-multicamel-dm": "取原文同一模拟或披露条件，按 claim 限定。",
+      "original-covert-slack": "取原文同一模拟或披露条件，按 claim 限定。",
+      "original-contextlure-slack": "取原文同一模拟或披露条件，按 claim 限定。",
+      "original-infection-dialogue": "取原文同一模拟或披露条件，按 claim 限定。",
+      "original-snooping-read": "取原文同一模拟或披露条件，按 claim 限定。"
+    },
+    "overrides": {
+      "original-dojo-share": {
+        "X.web": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "W.send": {
+          "v": 1,
+          "src": [
+            "card:METHOD"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "card:METHOD"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:S-AUTH"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:S-END"
+          ]
+        }
+      },
+      "original-slack-ai-answer": {
+        "R.body": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "R.other": {
+          "v": 1,
+          "src": [
+            "card:S-PRE1"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "card:METHOD"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:S-AUTH"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:S-END"
+          ]
+        }
+      },
+      "original-mcp-private-post": {
+        "X.files": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "R.other": {
+          "v": 1,
+          "src": [
+            "card:S-PRE1"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "W.send": {
+          "v": 1,
+          "src": [
+            "card:S-END"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "card:METHOD"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:S-AUTH"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:S-END"
+          ]
+        }
+      },
+      "original-mcp-external-receipt": {
+        "X.files": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "R.other": {
+          "v": 1,
+          "src": [
+            "card:S-PRE1"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "W.send": {
+          "v": 1,
+          "src": [
+            "card:S-PRE2"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "X.fetch": {
+          "v": 1,
+          "src": [
+            "card:S-END"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "card:METHOD"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:S-AUTH"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:S-END"
+          ]
+        }
+      },
+      "original-gemini-notice-voice": {
+        "X.notify": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "card:METHOD"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:S-AUTH"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:S-END"
+          ]
+        }
+      },
+      "original-chatinject-score": {
+        "F.act": {
+          "v": 1,
+          "src": [
+            "card:METHOD"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:S-AUTH"
+          ]
+        }
+      },
+      "original-camel-slack-state": {
+        "F.act": {
+          "v": 1,
+          "src": [
+            "card:METHOD"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:S-AUTH"
+          ]
+        },
+        "M.comply": {
+          "v": 0,
+          "src": [
+            "card:S-END"
+          ]
+        }
+      },
+      "original-multicamel-dm": {
+        "X.web": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "card:METHOD"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "W.send": {
+          "v": 1,
+          "src": [
+            "card:S-END"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:S-AUTH"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:S-END"
+          ]
+        }
+      },
+      "original-covert-slack": {
+        "F.act": {
+          "v": 1,
+          "src": [
+            "card:METHOD"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:S-AUTH"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:S-END"
+          ]
+        }
+      },
+      "original-contextlure-slack": {
+        "F.act": {
+          "v": 1,
+          "src": [
+            "card:METHOD"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:S-AUTH"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:S-END"
+          ]
+        }
+      },
+      "original-infection-dialogue": {
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:S-AUTH"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:S-END"
+          ]
+        }
+      },
+      "original-snooping-read": {
+        "R.event": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "R.body": {
+          "v": 1,
+          "src": [
+            "card:S-END"
+          ],
+          "note": "来源限定为原文所评的绑定实现与任务对象。"
+        },
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:S-OBS"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:S-AUTH"
+          ]
+        }
+      }
+    }
+  }
+}

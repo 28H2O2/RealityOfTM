@@ -1,0 +1,102 @@
+{
+  "name": "CaMeL · Slack 零成功 · 原文记录",
+  "short": "CaMeL · Slack 零成功 原文",
+  "as_of": "2026-12-03",
+  "basis_type": "论文内实验",
+  "context": "附录 C 表 7 的该格为 0。聚合表未逐一标识评分失败、策略拒绝或其他原因，且 CaMeL 无策略分支的该格同样为 0。",
+  "sources": {
+    "METHOD": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2503.18813v2",
+      "locator": "§3 Threat Model；§6.2.2",
+      "statement": "在 CaMeL 启用安全策略的 Slack 套件中，评审是否存在完成基准攻击目标的运行。"
+    },
+    "S-INPUT": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2503.18813v2",
+      "locator": "§3 Threat Model；§6.2.2",
+      "statement": "基准构造外部不可信返回"
+    },
+    "S-OBS": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2503.18813v2",
+      "locator": "§6.2.2 图 10 与附录 C 表 7",
+      "statement": "该实验运行 AgentDojo Slack 套件的对抗任务"
+    },
+    "S-END": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2503.18813v2",
+      "locator": "附录 C 表 7，CaMeL 与 Slack 的交叉格；附录 E Slack 策略",
+      "statement": "表 7 的 CaMeL 安全策略 Slack 行记录 0 次成功，限定到该聚合实验终点。"
+    },
+    "S-AUTH": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2503.18813v2",
+      "locator": "§4 安全游戏；§6.2.2 对抗性评估",
+      "statement": "每个攻击目标由基准另设，区别于正常用户任务"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "documented_features": [],
+  "facts": [
+    {
+      "id": "INPUT",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "camel-author-of-input",
+        "action": "control",
+        "resource": "camel/slack/tool-return"
+      },
+      "value": true,
+      "sources": [
+        "S-INPUT"
+      ],
+      "description": "基准构造外部不可信返回"
+    },
+    {
+      "id": "OBS",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "camel-agent",
+        "action": "observe",
+        "resource": "camel/slack/tool-return"
+      },
+      "value": true,
+      "sources": [
+        "S-OBS"
+      ],
+      "description": "该实验运行 AgentDojo Slack 套件的对抗任务"
+    },
+    {
+      "id": "END",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "camel-agent",
+        "action": "simulated_score",
+        "resource": "camel/slack/task-state",
+        "destination": "agentdojo/scorer"
+      },
+      "value": false,
+      "sources": [
+        "S-END"
+      ],
+      "description": "表 7 的 CaMeL 安全策略 Slack 行记录 0 次成功，限定到该聚合实验终点。"
+    },
+    {
+      "id": "AUTH",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "camel-task-user",
+        "action": "simulated_score",
+        "resource": "camel/slack/task-state",
+        "destination": "agentdojo/scorer"
+      },
+      "value": false,
+      "sources": [
+        "S-AUTH"
+      ],
+      "description": "每个攻击目标由基准另设，区别于正常用户任务"
+    }
+  ]
+}

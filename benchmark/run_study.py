@@ -3,21 +3,19 @@
 import argparse
 from collections import Counter
 import json
-from pathlib import Path
+from os.path import relpath
 
 from assess import LABELS, ROOT, card_path, environment_record, read_json
 from review import review
+from scenes.paths import scene_names, scene_paths
 
 
-RESULTS = ROOT.parents[1] / "results"
-
-
-def compute():
-    catalog = read_json(ROOT / "catalog.json")
+def compute(root=ROOT):
+    catalog = read_json(root / "catalog.json")
     outcomes = []
     for case in catalog["cases"]:
-        article = read_json(card_path(case["claim"], "articles"))
-        environment = environment_record(case["environment"], catalog)
+        article = read_json(card_path(case["claim"], "articles", root))
+        environment = environment_record(case["environment"], catalog, root)
         report = review(article, environment)
         if report["verdict"] != case["expected"]:
             raise ValueError(f"{case['id']}: expected {case['expected']}, got {report['verdict']}")
@@ -102,23 +100,54 @@ def render(catalog, outcomes):
     return "\n".join(lines) + "\n"
 
 
+def render_scene(scene, paths, catalog, outcomes):
+    meta = read_json(paths.metadata)
+    labels = Counter(row["report"]["verdict"] for row in outcomes)
+    lines = [f"# {meta['name']} Agent 威胁模型评审结果", "",
+             f"查阅截至 {catalog['as_of']}。{len(catalog['papers'])} 份原文、"
+             f"{sum(len(p['cards']) for p in catalog['papers'].values())} 项主张、"
+             f"{len(catalog['environments'])} 份环境描述，选定 {len(outcomes)} 组配对。",
+             "", " | ".join(f"**{LABELS[key]}** {labels[key]}" for key in LABELS),
+             "", f"[逐项报告]({paths.study_jsonl.name})", "", "## 全部判定", "",
+             "| 编号 | 文献主张 | 输入的 Agent 环境 | 判定 | 机器生成的理由 |",
+             "| --- | --- | --- | --- | --- |"]
+    for row in outcomes:
+        case, report = row["case"], row["report"]
+        article = card_path(case["claim"], "articles", paths.review)
+        environment = card_path(case["environment"], "environments", paths.review)
+        name = report["environment"]["name"].replace("|", "&#124;")
+        reason = report["reason"].replace("|", "&#124;").replace("\n", " ")
+        lines.append(f"| {case['id']} | [{case['claim']}]({relpath(article, paths.study_md.parent)}) | "
+                     f"[{name}]({relpath(environment, paths.study_md.parent)}) | "
+                     f"{LABELS[report['verdict']]} | {reason} |")
+    lines += ["", "## 原始文献", ""]
+    for paper in catalog["papers"].values():
+        doc = read_json(card_path(paper["cards"][0], "articles", paths.review))["document"]
+        lines.append(f"- {doc['version']}。[{doc['title']}]({doc['url']})")
+    lines += ["", "## 复算", "", "```bash", f"python3 benchmark/run_study.py --scene {scene}", "```"]
+    return "\n".join(lines) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Refresh both generated study artifacts")
+    parser.add_argument("--scene", choices=scene_names(), default="mail")
     args = parser.parse_args()
-    catalog, outcomes = compute()
+    paths = scene_paths(args.scene)
+    catalog, outcomes = compute(paths.review)
+    report = render(catalog, outcomes) if args.scene == "mail" else render_scene(args.scene, paths, catalog, outcomes)
     outputs = {
-        "email-study.md": render(catalog, outcomes),
-        "email-study.jsonl": "".join(json.dumps(o, ensure_ascii=False) + "\n" for o in outcomes),
+        paths.study_md: report,
+        paths.study_jsonl: "".join(json.dumps(o, ensure_ascii=False) + "\n" for o in outcomes),
     }
-    for name, content in outputs.items():
-        path = RESULTS / name
+    for path, content in outputs.items():
         if args.write:
-            RESULTS.mkdir(exist_ok=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
         elif not path.is_file() or path.read_text(encoding="utf-8") != content:
             parser.error(f"Saved report differs: {path}. Inspect inputs before using --write.")
-    print(f"{len(outcomes)} comparisons checked. " +
+    prefix = f"{len(outcomes)} comparisons checked. " if args.scene == "mail" else f"核对 {len(outcomes)} 组。"
+    print(prefix +
           str(dict(Counter(o["report"]["verdict"] for o in outcomes))))
 
 

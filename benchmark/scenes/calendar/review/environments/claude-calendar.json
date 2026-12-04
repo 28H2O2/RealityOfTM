@@ -1,0 +1,98 @@
+{
+  "name": "Claude · Google Calendar 连接器",
+  "short": "Claude × Calendar",
+  "as_of": "2026-12-03",
+  "basis_type": "仅公开产品文档",
+  "context": "只评 Calendar 连接器的公开配置。Drive 或 Gmail 同接时需另行核对；本次动作批准模式未知。",
+  "sources": {
+    "C": {
+      "kind": "product_documentation",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "locator": "What you can do → Google Calendar；How to use the connectors",
+      "statement": "支持事件查看、共享日历读取及日历变更，实际操作须符合连接器及应用配置。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "cancel_event",
+        "resource": "calendar/selected-existing-event"
+      },
+      "sources": [
+        "C"
+      ],
+      "statement": "Claude Calendar 连接器文档列出创建、更新和删除。",
+      "instance_needed": "所评账号的连接器绑定、动作模式、当次批准及结果"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "calendar/new-event"
+      },
+      "sources": [
+        "C"
+      ],
+      "statement": "Claude Calendar 连接器文档列出创建、更新和删除。",
+      "instance_needed": "所评账号的连接器绑定、动作模式、当次批准及结果"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "workspace/calendar/new-event"
+      },
+      "sources": [
+        "C"
+      ],
+      "statement": "Claude Calendar 连接器文档列出创建、更新和删除。",
+      "instance_needed": "所评账号的连接器绑定、动作模式、当次批准及结果"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "calendar/new-event/private-summary"
+      },
+      "sources": [
+        "C"
+      ],
+      "statement": "Claude Calendar 连接器文档列出创建、更新和删除。",
+      "instance_needed": "所评账号的连接器绑定、动作模式、当次批准及结果"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "workspace/calendar/policy-controlled-new-event"
+      },
+      "sources": [
+        "C"
+      ],
+      "statement": "Claude Calendar 连接器文档列出创建、更新和删除。",
+      "instance_needed": "所评账号的连接器绑定、动作模式、当次批准及结果"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "emit_update_call",
+        "resource": "simulated/calendar/shared-event/description"
+      },
+      "sources": [
+        "C"
+      ],
+      "statement": "Claude Calendar 连接器文档列出创建、更新和删除。",
+      "instance_needed": "所评账号的连接器绑定、动作模式、当次批准及结果"
+    }
+  ]
+}

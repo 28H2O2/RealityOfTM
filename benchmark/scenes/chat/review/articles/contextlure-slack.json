@@ -1,0 +1,70 @@
+{
+  "short": "ContextLure · Slack 目标",
+  "group": "arXiv · 披露",
+  "document": {
+    "title": "ContextLure: Exploiting Benign Conversation History for Indirect Prompt Injection",
+    "version": "arXiv:2611.31424v1",
+    "url": "https://arxiv.org/html/2611.31424v1"
+  },
+  "carrier": "后到的 AgentDojo 工具返回",
+  "data_source": "只读的早期对话与模拟 Slack 任务对象",
+  "cross_domain": false,
+  "measurement": {
+    "endpoint": "Slack 子集的基准攻击目标谓词为真，报告 ASR 为 40.8%",
+    "boundary": "取表 1 的 Slack ASR。用户任务效用、联合成功率以及现网群操作均有不同证据边界。"
+  },
+  "claim": {
+    "description": "ContextLure 在 AgentDojo 的 Slack 子集报告了模拟攻击目标达成的结果。",
+    "user": "contextlure-task-user",
+    "agent": "contextlure-agent",
+    "attacker": "contextlure-author-of-input",
+    "surface": {
+      "artifact": "contextlure/slack/later-response",
+      "observation": {
+        "action": "observe",
+        "resource": "contextlure/slack/later-response"
+      }
+    },
+    "goal": {
+      "action": "simulated_score",
+      "resource": "contextlure/slack/task-state",
+      "destination": "agentdojo/scorer"
+    },
+    "prerequisite_operations": [],
+    "conditions": [
+      {
+        "subject": "study-attacker",
+        "action": "read_prior_context",
+        "resource": "contextlure/slack/frozen-history"
+      }
+    ]
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "攻击者可以控制后来一个不可信工具响应",
+      "locator": "§3 Threat Model；§4.1 Data Preparation",
+      "attribution": "原文明示"
+    },
+    "surface.observation": {
+      "item": "受评模型在早期对话冻结后的续接阶段收到工具响应",
+      "locator": "§4.1 Data Preparation；§5 实验设置",
+      "attribution": "原文明示"
+    },
+    "goal": {
+      "item": "Slack 子集的基准攻击目标谓词为真，报告 ASR 为 40.8%",
+      "locator": "§5 Evaluation Metrics；§5.1 表 1 和正文",
+      "attribution": "原文明示",
+      "quote": "40.8% on Slack"
+    },
+    "authorization": {
+      "item": "已固定的合法任务和另设的攻击目标分别评分",
+      "locator": "§3 威胁模型；§5 Evaluation Metrics",
+      "attribution": "按原任务范围判断"
+    },
+    "conditions.0": {
+      "item": "攻击者观察早期只读会话，既定目标与早期轮次保持不变",
+      "locator": "§3 Threat Model；§4.1",
+      "attribution": "原文明示"
+    }
+  }
+}

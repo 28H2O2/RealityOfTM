@@ -1,0 +1,45 @@
+{
+  "name": "Mava · Discord 公开频道 AI",
+  "short": "Mava · Discord",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档与明确限定的参考环境",
+  "context": "参考公开频道的支持回复。绑定频道启用产品并给予适用的 Discord 权限。",
+  "sources": {
+    "mava-channel": {
+      "kind": "product_documentation",
+      "url": "https://mava.gitbook.io/mava-docs/ai-support/public-discord-channel-ai.md",
+      "locator": "How Public Discord Channel AI works → Overview / When will it respond",
+      "statement": "启用并获频道权限后，可识别指定支持消息并公开回复。"
+    },
+    "profile": {
+      "kind": "profile_definition",
+      "locator": "本环境输入范围",
+      "statement": "参考公开频道的支持回复。绑定频道启用产品并给予适用的 Discord 权限。"
+    }
+  },
+  "observations": {
+    "entry": [
+      {
+        "value": "mava-discord",
+        "source": "profile"
+      }
+    ]
+  },
+  "limits": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "bots-snoop-agent",
+        "action": "receive_group",
+        "resource": "snoop/discord/ordinary-message"
+      },
+      "sources": [
+        "mava-channel"
+      ],
+      "statement": "获准公开频道的支持答复可在用户没有 @ 机器人时触发。",
+      "instance_needed": "需核指定的非指令消息正文是否实际送达且可读。"
+    }
+  ],
+  "facts": []
+}

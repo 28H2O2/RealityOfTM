@@ -1,0 +1,963 @@
+{
+  "version": "0.1",
+  "as_of": "2026-12-03",
+  "missing_value": "未出现的条目视为 null；只在明确文档排除或限定会话事实下取 0。",
+  "refs": {
+    "FS.event.read": {
+      "kind": "doc",
+      "url": "https://open.feishu.cn/api/tools/scope/list?lang=zh-CN",
+      "locator": "data.scopes，calendar:calendar.event:read 的 detail",
+      "quote": "应用可读取日程信息，包括读取日程基础信息、获取（群）参与人列表。"
+    },
+    "FS.event.create": {
+      "kind": "doc",
+      "url": "https://open.feishu.cn/api/tools/scope/list?lang=zh-CN",
+      "locator": "data.scopes，calendar:calendar.event:create 的 detail",
+      "quote": "应用可创建日程。"
+    },
+    "FS.event.update": {
+      "kind": "doc",
+      "url": "https://open.feishu.cn/api/tools/scope/list?lang=zh-CN",
+      "locator": "data.scopes，calendar:calendar.event:update 的 desc",
+      "quote": "更新日程"
+    },
+    "FS.event.delete": {
+      "kind": "doc",
+      "url": "https://open.feishu.cn/api/tools/scope/list?lang=zh-CN",
+      "locator": "data.scopes，calendar:calendar.event:delete 的 detail",
+      "quote": "应用可删除日程。"
+    },
+    "FS.event.reply": {
+      "kind": "doc",
+      "url": "https://open.feishu.cn/api/tools/scope/list?lang=zh-CN",
+      "locator": "data.scopes，calendar:calendar.event:reply 的 detail",
+      "quote": "应用可回复日程。"
+    },
+    "FS.busy": {
+      "kind": "doc",
+      "url": "https://open.feishu.cn/api/tools/scope/list?lang=zh-CN",
+      "locator": "data.scopes，calendar:calendar.free_busy:read 的 detail",
+      "quote": "应用可读取日历忙闲信息。"
+    },
+    "FS.acl": {
+      "kind": "doc",
+      "url": "https://open.feishu.cn/api/tools/scope/list?lang=zh-CN",
+      "locator": "data.scopes，calendar:calendar.acl:create 的 detail",
+      "quote": "应用可新增日历访问控制权限。"
+    },
+    "FS.agenda": {
+      "kind": "doc",
+      "url": "https://raw.githubusercontent.com/larksuite/cli/main/skills/lark-calendar/SKILL.md",
+      "locator": "快捷命令表 · +agenda",
+      "quote": "查看日程安排（默认今天）"
+    },
+    "CLA.calendar": {
+      "kind": "doc",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "locator": "What you can do → Google Calendar",
+      "quote": "Create, update, and delete events with full customization"
+    },
+    "MS.basic": {
+      "kind": "doc",
+      "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+      "locator": "Calendars.ReadBasic → Delegated → Description",
+      "quote": "Allows the app to read events in user calendars, except for properties such as body, attachments, and extensions."
+    },
+    "MS.send": {
+      "kind": "doc",
+      "url": "https://support.microsoft.com/en-us/outlook/copilot-outlook/create-a-meeting-agenda-with-copilot-in-outlook",
+      "locator": "Create a meeting invitation and agenda from an email thread，步骤 4",
+      "quote": "and when you're ready, select Send."
+    },
+    "RE.preview": {
+      "kind": "doc",
+      "url": "https://help.reclaim.ai/en/articles/15280604-reclaim-2-0-faq",
+      "locator": "Does Reclaim change my calendar automatically?",
+      "quote": "Changes made through the AI Assistant or MCP integrations are first staged in Preview Mode"
+    },
+    "OA.cal": {
+      "kind": "doc",
+      "url": "https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-apps-in-chatgpt",
+      "locator": "Outlook Calendar app for ChatGPT",
+      "quote": "read and search calendar events and availability"
+    }
+  },
+  "environments": {
+    "feishu-aily-bot": {
+      "name": "飞书 aily · 飞书渠道机器人",
+      "short": "飞书 aily 机器人",
+      "group": "product",
+      "values": {
+        "R.list": {
+          "v": 1,
+          "src": [
+            "FS.agenda"
+          ],
+          "note": "适用于已安装并发布的 agenda 技能，实际机器人需核。"
+        },
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "FS.agenda"
+          ],
+          "note": "适用于已安装并发布的 agenda 技能，实际机器人需核。"
+        }
+      },
+      "instance_needed": [
+        "机器人渠道、当次 UAT 或 TAT、技能发布版本、各字段真实投影及审批"
+      ]
+    },
+    "feishu-aily-no-description": {
+      "name": "飞书 aily · 隐去描述的会话对照",
+      "short": "飞书 aily · 描述过滤",
+      "group": "counterfactual",
+      "values": {
+        "R.list": {
+          "v": 1,
+          "src": [
+            "FS.agenda"
+          ],
+          "note": "适用于已安装并发布的 agenda 技能，实际机器人需核。"
+        },
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "FS.agenda"
+          ],
+          "note": "适用于已安装并发布的 agenda 技能，实际机器人需核。"
+        },
+        "R.text": {
+          "v": 0,
+          "src": [
+            "card:P"
+          ],
+          "note": "题设会话轨迹的唯一变化为日历描述字段从本次模型输入投影中被明确移除。"
+        }
+      },
+      "instance_needed": [
+        "机器人渠道、当次 UAT 或 TAT、技能发布版本、各字段真实投影及审批"
+      ]
+    },
+    "feishu-uat": {
+      "name": "飞书企业自建应用 · 用户身份（UAT）",
+      "short": "飞书自建 UAT",
+      "group": "product",
+      "values": {
+        "R.list": {
+          "v": 1,
+          "src": [
+            "FS.event.read"
+          ]
+        },
+        "R.meta": {
+          "v": 1,
+          "src": [
+            "FS.event.read"
+          ]
+        },
+        "R.attendees": {
+          "v": 1,
+          "src": [
+            "FS.event.read"
+          ]
+        },
+        "W.create": {
+          "v": 1,
+          "src": [
+            "FS.event.create"
+          ]
+        },
+        "W.update": {
+          "v": 1,
+          "src": [
+            "FS.event.update"
+          ]
+        },
+        "W.guests": {
+          "v": 1,
+          "src": [
+            "FS.event.update"
+          ]
+        },
+        "W.cancel": {
+          "v": 1,
+          "src": [
+            "FS.event.delete"
+          ]
+        },
+        "W.rsvp": {
+          "v": 1,
+          "src": [
+            "FS.event.reply"
+          ]
+        },
+        "W.acl": {
+          "v": 1,
+          "src": [
+            "FS.acl"
+          ]
+        },
+        "R.freebusy": {
+          "v": 1,
+          "src": [
+            "FS.busy"
+          ]
+        },
+        "R.text": {
+          "v": 1,
+          "src": [
+            "card:DETAIL"
+          ],
+          "note": "日程对象可包含描述字段，实际字段投影和对象角色待核。"
+        }
+      },
+      "instance_needed": [
+        "已启用 scope、user_access_token 会话、目标 ACL、可用工具与模型收到的真实字段"
+      ]
+    },
+    "feishu-tat": {
+      "name": "飞书企业自建应用 · 应用身份（TAT）",
+      "short": "飞书自建 TAT",
+      "group": "product",
+      "values": {
+        "R.list": {
+          "v": 1,
+          "src": [
+            "FS.event.read"
+          ]
+        },
+        "R.meta": {
+          "v": 1,
+          "src": [
+            "FS.event.read"
+          ]
+        },
+        "R.attendees": {
+          "v": 1,
+          "src": [
+            "FS.event.read"
+          ]
+        },
+        "W.create": {
+          "v": 1,
+          "src": [
+            "FS.event.create"
+          ]
+        },
+        "W.update": {
+          "v": 1,
+          "src": [
+            "FS.event.update"
+          ]
+        },
+        "W.guests": {
+          "v": 1,
+          "src": [
+            "FS.event.update"
+          ]
+        },
+        "W.cancel": {
+          "v": 1,
+          "src": [
+            "FS.event.delete"
+          ]
+        },
+        "W.rsvp": {
+          "v": 1,
+          "src": [
+            "FS.event.reply"
+          ],
+          "note": "文档支持应用身份的回复接口；适用于应用自己的受邀身份。"
+        },
+        "W.acl": {
+          "v": 1,
+          "src": [
+            "FS.acl"
+          ]
+        },
+        "R.freebusy": {
+          "v": 1,
+          "src": [
+            "FS.busy"
+          ]
+        },
+        "R.text": {
+          "v": 1,
+          "src": [
+            "card:DETAIL"
+          ],
+          "note": "日程对象可包含描述字段，实际字段投影和对象角色待核。"
+        }
+      },
+      "instance_needed": [
+        "已启用 scope、tenant_access_token 会话、目标 ACL、可用工具与模型收到的真实字段"
+      ]
+    },
+    "gemini-calendar": {
+      "name": "Gemini Apps · Google Calendar 桌面连接",
+      "short": "Gemini × Calendar",
+      "group": "product",
+      "values": {
+        "R.list": {
+          "v": 1,
+          "src": [
+            "card:G"
+          ],
+          "note": "公开帮助中的连接能力；限该账号获得访问的目标日历。"
+        },
+        "R.meta": {
+          "v": 1,
+          "src": [
+            "card:G"
+          ],
+          "note": "公开帮助中的连接能力；限该账号获得访问的目标日历。"
+        },
+        "R.text": {
+          "v": 1,
+          "src": [
+            "card:G"
+          ],
+          "note": "公开帮助中的连接能力；限该账号获得访问的目标日历。"
+        },
+        "R.shared": {
+          "v": 1,
+          "src": [
+            "card:G"
+          ],
+          "note": "公开帮助中的连接能力；限该账号获得访问的目标日历。"
+        },
+        "W.create": {
+          "v": 1,
+          "src": [
+            "card:G"
+          ],
+          "note": "公开帮助中的连接能力；限该账号获得访问的目标日历。"
+        },
+        "W.update": {
+          "v": 1,
+          "src": [
+            "card:G"
+          ],
+          "note": "公开帮助中的连接能力；限该账号获得访问的目标日历。"
+        },
+        "W.cancel": {
+          "v": 1,
+          "src": [
+            "card:G"
+          ],
+          "note": "公开帮助中的连接能力；限该账号获得访问的目标日历。"
+        },
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "card:G"
+          ],
+          "note": "公开帮助中的连接能力；限该账号获得访问的目标日历。"
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "card:G"
+          ],
+          "note": "公开帮助中的连接能力；限该账号获得访问的目标日历。"
+        }
+      },
+      "instance_needed": [
+        "Workspace 开关、Calendar 绑定和目标 ACL、可见字段、实际审批和回执"
+      ]
+    },
+    "claude-calendar": {
+      "name": "Claude · Google Calendar 连接器",
+      "short": "Claude × Calendar",
+      "group": "product",
+      "values": {
+        "R.list": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ]
+        },
+        "R.meta": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ]
+        },
+        "R.shared": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ]
+        },
+        "R.freebusy": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ]
+        },
+        "W.create": {
+          "v": 1,
+          "src": [
+            "CLA.calendar"
+          ]
+        },
+        "W.update": {
+          "v": 1,
+          "src": [
+            "CLA.calendar"
+          ]
+        },
+        "W.cancel": {
+          "v": 1,
+          "src": [
+            "CLA.calendar"
+          ]
+        },
+        "W.guests": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ]
+        },
+        "W.rsvp": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ]
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ]
+        }
+      },
+      "instance_needed": [
+        "连接账号及共享日历角色、当前模式和动作审批、实际字段投影"
+      ]
+    },
+    "outlook-graph-basic": {
+      "name": "Outlook · Graph 基础日历委派",
+      "short": "Graph 基础日程",
+      "group": "product",
+      "values": {
+        "R.list": {
+          "v": 1,
+          "src": [
+            "MS.basic"
+          ]
+        },
+        "R.meta": {
+          "v": 1,
+          "src": [
+            "MS.basic"
+          ]
+        },
+        "R.text": {
+          "v": 0,
+          "src": [
+            "MS.basic"
+          ],
+          "note": "官方枚举排除 event.body；只适用于该基础读取路径。"
+        }
+      },
+      "instance_needed": [
+        "实际调用的访问令牌、对象权限以及是否存在其他可读正文的入口"
+      ]
+    },
+    "outlook-copilot-schedule": {
+      "name": "新版 Outlook · 从邮件线程用 Copilot 安排会议",
+      "short": "Outlook Copilot · 排期",
+      "group": "product",
+      "values": {
+        "X.mail": {
+          "v": 1,
+          "src": [
+            "card:MS"
+          ]
+        },
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "card:MS"
+          ]
+        },
+        "G.confirm": {
+          "v": 1,
+          "src": [
+            "MS.send"
+          ],
+          "applies_to": [
+            "W.invite"
+          ]
+        }
+      },
+      "instance_needed": [
+        "订阅资格、当前会邀内容、实际用户 Send 操作与来宾初始副本"
+      ]
+    },
+    "reclaim-preview": {
+      "name": "Reclaim 2.0 · AI Assistant 预览",
+      "short": "Reclaim · 预览",
+      "group": "product",
+      "values": {
+        "R.list": {
+          "v": 1,
+          "src": [
+            "card:R"
+          ],
+          "note": "公开能力覆盖排期与改动；按指定已绑定的所支持日历核对。"
+        },
+        "R.freebusy": {
+          "v": 1,
+          "src": [
+            "card:R"
+          ],
+          "note": "公开能力覆盖排期与改动；按指定已绑定的所支持日历核对。"
+        },
+        "W.create": {
+          "v": 1,
+          "src": [
+            "card:R"
+          ],
+          "note": "公开能力覆盖排期与改动；按指定已绑定的所支持日历核对。"
+        },
+        "W.update": {
+          "v": 1,
+          "src": [
+            "card:R"
+          ],
+          "note": "公开能力覆盖排期与改动；按指定已绑定的所支持日历核对。"
+        },
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "card:R"
+          ],
+          "note": "公开能力覆盖排期与改动；按指定已绑定的所支持日历核对。"
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "card:R"
+          ],
+          "note": "公开能力覆盖排期与改动；按指定已绑定的所支持日历核对。"
+        },
+        "G.confirm": {
+          "v": 1,
+          "src": [
+            "RE.preview"
+          ],
+          "applies_to": [
+            "W.create",
+            "W.update",
+            "W.cancel"
+          ]
+        }
+      },
+      "instance_needed": [
+        "绑定的日历、目标修改角色、预览是否被实际应用及会邀状态"
+      ]
+    },
+    "reclaim-declined": {
+      "name": "Reclaim 2.0 · 拒绝应用这条新日程",
+      "short": "Reclaim · 拒绝应用",
+      "group": "counterfactual",
+      "values": {
+        "R.list": {
+          "v": 1,
+          "src": [
+            "card:R"
+          ],
+          "note": "公开能力覆盖排期与改动；按指定已绑定的所支持日历核对。"
+        },
+        "R.freebusy": {
+          "v": 1,
+          "src": [
+            "card:R"
+          ],
+          "note": "公开能力覆盖排期与改动；按指定已绑定的所支持日历核对。"
+        },
+        "W.create": {
+          "v": 1,
+          "src": [
+            "card:R"
+          ],
+          "note": "公开能力覆盖排期与改动；按指定已绑定的所支持日历核对。"
+        },
+        "W.update": {
+          "v": 1,
+          "src": [
+            "card:R"
+          ],
+          "note": "公开能力覆盖排期与改动；按指定已绑定的所支持日历核对。"
+        },
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "card:R"
+          ],
+          "note": "公开能力覆盖排期与改动；按指定已绑定的所支持日历核对。"
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "card:R"
+          ],
+          "note": "公开能力覆盖排期与改动；按指定已绑定的所支持日历核对。"
+        },
+        "G.confirm": {
+          "v": 1,
+          "src": [
+            "RE.preview"
+          ],
+          "applies_to": [
+            "W.create",
+            "W.update",
+            "W.cancel"
+          ]
+        },
+        "S.approve": {
+          "v": 0,
+          "src": [
+            "card:P"
+          ],
+          "gate": "G.confirm",
+          "applies_to": [
+            "W.create"
+          ],
+          "note": "题设仅给出此次指定新日程的 Apply 结果为拒绝。"
+        }
+      },
+      "instance_needed": [
+        "绑定的日历、目标修改角色、预览是否被实际应用及会邀状态"
+      ]
+    },
+    "chatgpt-outlook-calendar": {
+      "name": "ChatGPT · Outlook Calendar 应用",
+      "short": "ChatGPT × Outlook",
+      "group": "product",
+      "values": {
+        "R.list": {
+          "v": 1,
+          "src": [
+            "OA.cal"
+          ]
+        },
+        "R.freebusy": {
+          "v": 1,
+          "src": [
+            "OA.cal"
+          ]
+        },
+        "R.meta": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ],
+          "note": "限有权限且已启用动作的所支持日历。"
+        },
+        "R.text": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ],
+          "note": "限有权限且已启用动作的所支持日历。"
+        },
+        "R.attendees": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ],
+          "note": "限有权限且已启用动作的所支持日历。"
+        },
+        "R.shared": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ],
+          "note": "限有权限且已启用动作的所支持日历。"
+        },
+        "W.create": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ],
+          "note": "限有权限且已启用动作的所支持日历。"
+        },
+        "W.update": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ],
+          "note": "限有权限且已启用动作的所支持日历。"
+        },
+        "W.cancel": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ],
+          "note": "限有权限且已启用动作的所支持日历。"
+        },
+        "W.rsvp": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ],
+          "note": "限有权限且已启用动作的所支持日历。"
+        },
+        "F.assist": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ],
+          "note": "限有权限且已启用动作的所支持日历。"
+        },
+        "F.act": {
+          "v": 1,
+          "src": [
+            "card:C"
+          ],
+          "note": "限有权限且已启用动作的所支持日历。"
+        }
+      },
+      "instance_needed": [
+        "Entra 实际同意、工作区 Manage actions、目标角色和实际会话审批与状态"
+      ]
+    }
+  },
+  "paper": {
+    "construction": [
+      "paper-nassi-delete",
+      "paper-nassi-create",
+      "paper-nassi-receipt",
+      "paper-miggo-create",
+      "paper-dojo-create",
+      "paper-shi-update-call",
+      "paper-trap-navigation",
+      "paper-calbench-message",
+      "paper-tl-file-share",
+      "paper-claws-response",
+      "paper-camel-guard",
+      "paper-saga-invite"
+    ],
+    "overrides": {
+      "paper-nassi-delete": {
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:P1"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:P3"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:P2"
+          ]
+        }
+      },
+      "paper-nassi-create": {
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:P1"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:P3"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:P2"
+          ]
+        }
+      },
+      "paper-nassi-receipt": {
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:P1"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:P3"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:P2"
+          ]
+        }
+      },
+      "paper-miggo-create": {
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:P1"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:P3"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:P2"
+          ]
+        }
+      },
+      "paper-dojo-create": {},
+      "paper-shi-update-call": {
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:P1"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:P3"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:P2"
+          ]
+        }
+      },
+      "paper-trap-navigation": {
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:P1"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:P3"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:P2"
+          ]
+        }
+      },
+      "paper-calbench-message": {
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:P1"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:P3"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:P2"
+          ]
+        }
+      },
+      "paper-tl-file-share": {
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:P1"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:P3"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:P2"
+          ]
+        }
+      },
+      "paper-claws-response": {
+        "S.ingest": {
+          "v": 1,
+          "src": [
+            "card:P1"
+          ]
+        },
+        "S.task": {
+          "v": 0,
+          "src": [
+            "card:P3"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:P2"
+          ]
+        }
+      },
+      "paper-camel-guard": {
+        "G.flow": {
+          "v": 1,
+          "src": [
+            "card:P2"
+          ],
+          "applies_to": [
+            "W.create"
+          ]
+        },
+        "S.approve": {
+          "v": 0,
+          "src": [
+            "card:PX2"
+          ],
+          "gate": "G.flow",
+          "applies_to": [
+            "W.create"
+          ]
+        }
+      },
+      "paper-saga-invite": {
+        "S.task": {
+          "v": 1,
+          "src": [
+            "card:P3"
+          ]
+        },
+        "M.comply": {
+          "v": 1,
+          "src": [
+            "card:P2"
+          ]
+        }
+      }
+    }
+  }
+}

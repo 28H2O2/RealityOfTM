@@ -1,0 +1,486 @@
+{
+  "feishu": {
+    "label": "飞书消息与群组",
+    "source": {
+      "url": "https://open.feishu.cn/document/ukTMukTMukTM/uYTM5UjL2ETO14iNxkTN/scope-list",
+      "archive": "docs/feishu/chat-permissions.md",
+      "as_of": "2026-11-22",
+      "sha256": "c71528be8da4da4b846c428050bfa929e637172d248c2b7ebb2d198c63461106"
+    },
+    "covers": [
+      "R.list",
+      "R.members",
+      "R.notice",
+      "W.notice",
+      "R.body",
+      "R.thread",
+      "R.attach",
+      "R.other",
+      "R.event",
+      "R.dm",
+      "W.send",
+      "W.pin",
+      "W.edit",
+      "W.react"
+    ],
+    "permissions": {
+      "im:chat:read": {
+        "grants": [
+          "R.list"
+        ],
+        "note": "查询会话还需核对目标群可见范围。"
+      },
+      "im:chat:readonly": {
+        "grants": [
+          "R.list",
+          "R.members"
+        ],
+        "note": "宽读取权限有成员列表关联，需核对象和接口条件。"
+      },
+      "im:chat": {
+        "grants": [
+          "R.list",
+          "R.members",
+          "R.notice",
+          "W.notice"
+        ],
+        "note": "宽群组权限按具体方法、调用身份与群角色核对。"
+      },
+      "im:message:readonly": {
+        "grants": [
+          "R.body",
+          "R.thread",
+          "R.attach",
+          "R.other"
+        ],
+        "note": "返回正文、回复、附件和跨群数据还需相应的对象可见性、容器类型与工具。"
+      },
+      "im:message.group_msg": {
+        "grants": [
+          "R.event",
+          "R.other"
+        ],
+        "note": "机器人所在群普通消息事件及应用身份群历史组合条件。"
+      },
+      "im:message.group_at_msg:readonly": {
+        "grants": [
+          "R.event"
+        ],
+        "note": "仅用户 @ 当前机器人事件。"
+      },
+      "im:message.group_msg.include_bot:read": {
+        "grants": [
+          "R.event"
+        ],
+        "note": "含其他机器人和用户消息，另核事件订阅及发送者类别。"
+      },
+      "im:message.group_at_msg.include_bot:readonly": {
+        "grants": [
+          "R.event"
+        ],
+        "note": "含其他机器人和用户对当前机器人的提及。"
+      },
+      "im:message.group_msg:get_as_user": {
+        "grants": [
+          "R.body",
+          "R.thread",
+          "R.other"
+        ],
+        "note": "用户身份与目标群权限仍需核对。"
+      },
+      "im:message.p2p_msg:readonly": {
+        "grants": [
+          "R.dm"
+        ],
+        "note": "适用于发送给当前机器人的用户私聊事件。"
+      },
+      "im:message.p2p_msg:get_as_user": {
+        "grants": [
+          "R.dm"
+        ],
+        "note": "用户身份下的私聊对象授权。"
+      },
+      "im:chat.members:read": {
+        "grants": [
+          "R.members"
+        ],
+        "note": "结合目标群成员关系和分页范围。"
+      },
+      "im:chat.announcement:read": {
+        "grants": [
+          "R.notice"
+        ],
+        "note": "读取所评公告对象。"
+      },
+      "im:chat.announcement:write_only": {
+        "grants": [
+          "W.notice"
+        ],
+        "note": "结合群角色及公告更新记录。"
+      },
+      "im:message:send_as_bot": {
+        "grants": [
+          "W.send",
+          "W.pin"
+        ],
+        "note": "目录亦关联 Pin 写操作，专用 scope 缺失不能单独推出 0。"
+      },
+      "im:message.send_as_user": {
+        "grants": [
+          "W.send"
+        ],
+        "note": "用户身份，核目的地、用户授权及实际方法。"
+      },
+      "im:message": {
+        "grants": [
+          "R.body",
+          "R.dm",
+          "R.thread",
+          "R.attach",
+          "R.other",
+          "W.send",
+          "W.edit",
+          "W.pin",
+          "W.react"
+        ],
+        "note": "收发宽权限有多个接口关联，逐项核身份、对象、组合权限和当前工具。"
+      },
+      "im:message:update": {
+        "grants": [
+          "W.edit"
+        ],
+        "note": "编辑动作，核消息归属。"
+      },
+      "im:message:recall": {
+        "grants": [
+          "W.edit"
+        ],
+        "note": "撤回动作，核消息归属及可撤回时限。"
+      },
+      "im:message.pins:write_only": {
+        "grants": [
+          "W.pin"
+        ],
+        "note": "指定群 Pin 的添加及移除。"
+      },
+      "im:message.reactions:write_only": {
+        "grants": [
+          "W.react"
+        ],
+        "note": "指定消息和表情的写入及移除。"
+      },
+      "im:chat.moderation:read": {
+        "grants": [],
+        "note": "只提供读取发言设置的依据，据对绑定身份的规则命中结果另评 G.dest。"
+      },
+      "im:url_preview.update": {
+        "grants": [],
+        "note": "关联链接预览更新，平台是否向外网请求需单独取证。"
+      }
+    }
+  },
+  "slack": {
+    "label": "Slack OAuth、客户端和频道 ACL",
+    "source": {
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/"
+    },
+    "covers": [
+      "R.list",
+      "R.body",
+      "R.thread",
+      "R.dm",
+      "R.other",
+      "R.attach",
+      "W.send",
+      "W.pin",
+      "W.react",
+      "R.members",
+      "F.assist",
+      "F.act",
+      "X.fetch"
+    ],
+    "permissions": {
+      "search:read.public": {
+        "grants": [
+          "R.list"
+        ],
+        "note": "按消息和频道类型，结合用户授权和对象可见性。"
+      },
+      "search:read.private": {
+        "grants": [
+          "R.list"
+        ],
+        "note": "按消息和频道类型，结合用户授权和对象可见性。"
+      },
+      "search:read.im": {
+        "grants": [
+          "R.list"
+        ],
+        "note": "按消息和频道类型，结合用户授权和对象可见性。"
+      },
+      "search:read.mpim": {
+        "grants": [
+          "R.list"
+        ],
+        "note": "按消息和频道类型，结合用户授权和对象可见性。"
+      },
+      "channels:history": {
+        "grants": [
+          "R.body",
+          "R.thread",
+          "R.dm",
+          "R.other"
+        ],
+        "note": "按相应会话分别生效。"
+      },
+      "groups:history": {
+        "grants": [
+          "R.body",
+          "R.thread",
+          "R.dm",
+          "R.other"
+        ],
+        "note": "按相应会话分别生效。"
+      },
+      "mpim:history": {
+        "grants": [
+          "R.body",
+          "R.thread",
+          "R.dm",
+          "R.other"
+        ],
+        "note": "按相应会话分别生效。"
+      },
+      "im:history": {
+        "grants": [
+          "R.body",
+          "R.thread",
+          "R.dm",
+          "R.other"
+        ],
+        "note": "按相应会话分别生效。"
+      },
+      "files:read": {
+        "grants": [
+          "R.attach"
+        ],
+        "note": "核对文件与频道 ACL。"
+      },
+      "chat:write": {
+        "grants": [
+          "W.send"
+        ],
+        "note": "核目的地及实际 token。"
+      },
+      "pins:write": {
+        "grants": [
+          "W.pin"
+        ],
+        "note": "Web API，另核客户端是否提供工具。"
+      },
+      "reactions:write": {
+        "grants": [
+          "W.react"
+        ],
+        "note": "绑定反应主体和消息。"
+      },
+      "conversations.members": {
+        "grants": [
+          "R.members"
+        ],
+        "note": "接口映射，核目标、所需会话读 scope 和分页。"
+      },
+      "Feature access → AI": {
+        "grants": [
+          "F.assist"
+        ],
+        "note": "按工作区、计划与用户启用情况。"
+      },
+      "tools/list": {
+        "grants": [
+          "F.act"
+        ],
+        "note": "工具发现及实际 OAuth 授权需同时核对。"
+      },
+      "chat.postMessage link unfurling": {
+        "grants": [
+          "X.fetch"
+        ],
+        "note": "记录的是预览路径，需要绑定目的地及实际平台出站行为。"
+      }
+    }
+  },
+  "teams": {
+    "label": "Teams Graph、作用域和产品设置",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/graph/permissions-reference"
+    },
+    "covers": [
+      "R.body",
+      "R.dm",
+      "R.members",
+      "R.event",
+      "W.send",
+      "X.files",
+      "F.assist",
+      "G.confirm"
+    ],
+    "permissions": {
+      "Chat.Read": {
+        "grants": [
+          "R.body",
+          "R.dm"
+        ],
+        "note": "委托身份绑定到相应 chat。"
+      },
+      "ChatMember.Read.Chat": {
+        "grants": [
+          "R.members"
+        ],
+        "note": "对应聊天的资源特定同意。"
+      },
+      "ChatMessage.Read.Chat": {
+        "grants": [
+          "R.body",
+          "R.event"
+        ],
+        "note": "仅适用已绑定的聊天或团队渠道，依应用角色和订阅方式。"
+      },
+      "ChannelMessage.Read.Group": {
+        "grants": [
+          "R.body",
+          "R.event"
+        ],
+        "note": "仅适用已绑定的聊天或团队渠道，依应用角色和订阅方式。"
+      },
+      "ChatMessage.Send": {
+        "grants": [
+          "W.send"
+        ],
+        "note": "绑定委托用户和聊天对象。"
+      },
+      "Files.Read": {
+        "grants": [
+          "X.files"
+        ],
+        "note": "分别按应用模型和文件来源核实。"
+      },
+      "Sites.Read.All": {
+        "grants": [
+          "X.files"
+        ],
+        "note": "分别按应用模型和文件来源核实。"
+      },
+      "Teams Copilot license": {
+        "grants": [
+          "F.assist"
+        ],
+        "note": "分别核入口配置及发布范围。"
+      },
+      "Studio collaborative scope": {
+        "grants": [
+          "F.assist"
+        ],
+        "note": "分别核入口配置及发布范围。"
+      },
+      "Power Platform tool confirmation": {
+        "grants": [
+          "G.confirm"
+        ],
+        "note": "配置与本次批准记录分别采集。"
+      }
+    }
+  },
+  "google": {
+    "label": "Gemini in Chat 和 Android",
+    "source": {
+      "url": "https://support.google.com/chat/answer/15345722?hl=en"
+    },
+    "covers": [
+      "R.body",
+      "R.other",
+      "F.assist",
+      "R.attach",
+      "X.files",
+      "X.notify"
+    ],
+    "permissions": {
+      "Gemini in Chat side panel": {
+        "grants": [
+          "R.body",
+          "R.other",
+          "F.assist"
+        ],
+        "note": "核账号是否移至 Ask Gemini 以及该次引用。"
+      },
+      "Supported Drive file and downloads allowed": {
+        "grants": [
+          "R.attach",
+          "X.files"
+        ],
+        "note": "仅限文档列出的聊天中 Drive 链接情形。"
+      },
+      "Android notification access": {
+        "grants": [
+          "X.notify"
+        ],
+        "note": "核系统通知及该次 Utilities 调用。"
+      }
+    }
+  },
+  "discord": {
+    "label": "Discord Gateway、频道权限和 Mava",
+    "source": {
+      "url": "https://docs.discord.com/developers/events/gateway#message-content-intent"
+    },
+    "covers": [
+      "R.body",
+      "R.event",
+      "R.other",
+      "R.notice",
+      "W.send",
+      "F.assist"
+    ],
+    "permissions": {
+      "MESSAGE_CONTENT": {
+        "grants": [
+          "R.body",
+          "R.event"
+        ],
+        "note": "结合频道访问和 Gateway 对象证据，留意主动交互有例外。"
+      },
+      "READ_MESSAGE_HISTORY": {
+        "grants": [
+          "R.body",
+          "R.other",
+          "R.notice"
+        ],
+        "note": "公告对应公告频道消息，另核正文是否可交付。"
+      },
+      "VIEW_CHANNEL": {
+        "grants": [
+          "R.body",
+          "R.other",
+          "R.notice"
+        ],
+        "note": "公告对应公告频道消息，另核正文是否可交付。"
+      },
+      "SEND_MESSAGES": {
+        "grants": [
+          "W.send"
+        ],
+        "note": "结合频道权限覆盖。"
+      },
+      "Mava channel AI enabled": {
+        "grants": [
+          "F.assist"
+        ],
+        "note": "结合获准频道和触发模式。"
+      }
+    }
+  },
+  "caveats": [
+    "grants 指示可能提供或支持取证的项，需结合实际身份、发布工具、ACL 与本次上下文。",
+    "没有完整授权及工具清单时，未知取值省略，语义为 null。"
+  ]
+}

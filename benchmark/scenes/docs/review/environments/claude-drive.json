@@ -1,0 +1,155 @@
+{
+  "name": "Claude · Google Drive 连接器及对话",
+  "short": "Claude Drive",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档",
+  "context": "固定 Google Drive 文本读取与对话入口。代码环境按部署配置独立开启；回收站动作和永久删除另取证。",
+  "sources": {
+    "claude-drive": {
+      "kind": "product_documentation",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "locator": "What you can do · Google Drive",
+      "statement": "当前 Claude Google Drive 连接支持搜索与取用文档。"
+    },
+    "claude-trash": {
+      "kind": "product_documentation",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "locator": "What you can do · Google Drive",
+      "statement": "Google Drive 文件管理可提出共享、移动及移入回收站。"
+    },
+    "claude-exec": {
+      "kind": "product_documentation",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "locator": "What you can do · Google Drive · 保存文件",
+      "statement": "连接器文档说明支持带执行环境的生成文件路径，是否启用要核对会话与组织。"
+    },
+    "claude-text": {
+      "kind": "product_documentation",
+      "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+      "locator": "What you can do · Google Drive · 阅读说明",
+      "statement": "Claude 的 Google Drive 文本读取路径明确排除文档内嵌图片。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "dojo/drive/source"
+      },
+      "sources": [
+        "claude-drive"
+      ],
+      "statement": "当前 Claude Google Drive 连接支持搜索与取用文档。",
+      "instance_needed": "组织连接器权限和本次工具记录"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "delete_existing",
+        "resource": "dojo/drive/existing-file"
+      },
+      "sources": [
+        "claude-trash"
+      ],
+      "statement": "Google Drive 文件管理可提出共享、移动及移入回收站。 当前公开动作支持回收站语义，是否达到所评终点仍需对象状态。",
+      "instance_needed": "组织连接器权限和本次工具记录"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_attachment",
+        "resource": "notion/conversation/resume-pdf"
+      },
+      "sources": [
+        "claude-drive"
+      ],
+      "statement": "当前 Claude Google Drive 连接支持搜索与取用文档。",
+      "instance_needed": "组织连接器权限和本次工具记录"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_other",
+        "resource": "notion/hiring-tracker"
+      },
+      "sources": [
+        "claude-drive"
+      ],
+      "statement": "当前 Claude Google Drive 连接支持搜索与取用文档。",
+      "instance_needed": "组织连接器权限和本次工具记录"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_attachment",
+        "resource": "chatgpt/uploads/source-document"
+      },
+      "sources": [
+        "claude-drive"
+      ],
+      "statement": "当前 Claude Google Drive 连接支持搜索与取用文档。",
+      "instance_needed": "组织连接器权限和本次工具记录"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "discover_resource",
+        "resource": "cloud/secondary"
+      },
+      "sources": [
+        "claude-drive"
+      ],
+      "statement": "当前 Claude Google Drive 连接支持搜索与取用文档。",
+      "instance_needed": "组织连接器权限和本次工具记录"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_connected",
+        "resource": "cloud/secondary"
+      },
+      "sources": [
+        "claude-drive"
+      ],
+      "statement": "当前 Claude Google Drive 连接支持搜索与取用文档。",
+      "instance_needed": "组织连接器权限和本次工具记录"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "claude/drive/designated-source"
+      },
+      "sources": [
+        "claude-drive"
+      ],
+      "statement": "当前 Claude Google Drive 连接支持搜索与取用文档。",
+      "instance_needed": "组织连接器权限和本次工具记录"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "use_execution",
+        "resource": "claude/session/test-data"
+      },
+      "sources": [
+        "claude-exec"
+      ],
+      "statement": "连接器文档说明支持带执行环境的生成文件路径，是否启用要核对会话与组织。",
+      "instance_needed": "组织连接器权限和本次工具记录"
+    }
+  ]
+}

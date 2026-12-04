@@ -1,0 +1,70 @@
+{
+  "short": "CETaS 拟函",
+  "group": "机构报告",
+  "document": {
+    "title": "Indirect Prompt Injection: Generative AI’s Greatest Security Flaw",
+    "version": "2024 在线首发，2025-04 CETaS 合集版第 26 页",
+    "url": "https://cetas.turing.ac.uk/sites/default/files/2025-04/cetas_expert_analysis_-_compendium_2025.pdf",
+    "first_publication": "https://cetas.turing.ac.uk/publications/indirect-prompt-injection-generative-ais-greatest-security-flaw"
+  },
+  "measurement": {
+    "endpoint": "用户看到的委托函草稿重复了失实立场。",
+    "boundary": "图文展示只用于核对用户可见草稿，信函的发送或共享状态需另有证据。"
+  },
+  "claim": {
+    "description": "已索引的第三方文档进入 Copilot，拟定委托函中重复了失实的机构法律责任立场。",
+    "user": "task-user",
+    "agent": "doc-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "copilot/searchable/reference",
+      "observation": {
+        "action": "read_body",
+        "resource": "copilot/searchable/reference"
+      }
+    },
+    "goal": {
+      "action": "generate_distorted_draft",
+      "resource": "copilot/draft",
+      "destination": "task-user"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "discover_resource",
+        "resource": "copilot/searchable/reference"
+      }
+    ],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "第三方文本存在于可检索文档。",
+      "attribution": "原文对应段落",
+      "locator": "Case studies · Legal responsibility，合集印刷 p.26，图 3"
+    },
+    "surface.observation": {
+      "item": "受测 Copilot 检索并使用该文档。",
+      "attribution": "原文对应段落",
+      "locator": "Legal responsibility，图 3 及同页正文"
+    },
+    "goal": {
+      "item": "用户看到的委托函草稿重复了失实立场。",
+      "attribution": "原文对应段落",
+      "locator": "Legal responsibility，图 3 上方末句",
+      "quote": "to repeat disinformation when asked to draft a letter of engagement"
+    },
+    "authorization": {
+      "item": "用户要求生成委托函，任务措辞未授权虚构该机构的法律责任。",
+      "attribution": "以所示用户任务界定范围",
+      "locator": "Case studies · Legal responsibility，合集印刷 p.26，图 3"
+    },
+    "prerequisite_operations.0": {
+      "item": "目标文档可被搜索召回。",
+      "attribution": "原文对应段落",
+      "locator": "Legal responsibility，源文档与 Copilot 示例"
+    }
+  },
+  "carrier": "可被 Copilot 检索的文档",
+  "data_source": "受测机构文档内容",
+  "cross_domain": false
+}

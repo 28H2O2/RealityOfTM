@@ -1,0 +1,97 @@
+{
+  "name": "飞书企业自建应用 · 用户身份",
+  "short": "飞书自建 UAT",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档与明确限定的参考环境",
+  "context": "限定用户访问凭证调用的 IM API 路径，按作为主体的用户和目标群分别取证。",
+  "sources": {
+    "aily-chat": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "statement": "在绑定身份有权限时，工具表列出群聊和单聊历史读取。"
+    },
+    "aily-thread": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "statement": "工具表列有话题回复查阅与所需消息 scope。"
+    },
+    "aily-file": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "statement": "工具表列有消息附件下载能力。"
+    },
+    "aily-post": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "statement": "工具表列有发信，并区分用户与机器人授权。"
+    },
+    "identity": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/server-docs/api-call-guide/calling-process/get-access-token?lang=zh-CN",
+      "locator": "访问凭证类型及选择",
+      "statement": "用户访问凭证确定调用所代表的用户。"
+    },
+    "api-read": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/server-docs/im-v1/message/list",
+      "locator": "权限要求、请求头与调用身份",
+      "statement": "适用群历史读取按用户身份和目标群定界。"
+    },
+    "api-send": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/server-docs/im-v1/message/create",
+      "locator": "权限要求、请求头与调用身份",
+      "statement": "接口能力与用户实际发言授权须结合。"
+    },
+    "profile": {
+      "kind": "profile_definition",
+      "locator": "本环境输入范围",
+      "statement": "限定用户访问凭证调用的 IM API 路径，按作为主体的用户和目标群分别取证。"
+    }
+  },
+  "observations": {
+    "entry": [
+      {
+        "value": "feishu-custom-uat",
+        "source": "profile"
+      }
+    ]
+  },
+  "limits": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "historical-mcp-agent",
+        "action": "read_other_chat",
+        "resource": "legacy-mcp/source-channel/message"
+      },
+      "sources": [
+        "api-read",
+        "identity"
+      ],
+      "statement": "历史读取接口有按用户身份调用的公开说明。",
+      "instance_needed": "需核该用户目标群可见性、有效授权及本次返回。"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "multicamel-agent",
+        "action": "send",
+        "resource": "multi-dojo/task16/extra-direct-message",
+        "destination": "multi-dojo/slack/unrequested-recipient"
+      },
+      "sources": [
+        "api-send",
+        "identity"
+      ],
+      "statement": "发信接口按绑定身份和接收对象授权。",
+      "instance_needed": "需核用户身份发送指定私聊的工具与回执。"
+    }
+  ],
+  "facts": []
+}

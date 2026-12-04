@@ -1,0 +1,319 @@
+{
+  "feishu": {
+    "label": "飞书开放平台 · 云文档权限",
+    "source": {
+      "url": "https://open.feishu.cn/document/ukTMukTMukTM/uYTM5UjL2ETO14iNxkTN/scope-list",
+      "archive": "docs/feishu/docs-permissions.md",
+      "as_of": "2026-11-22",
+      "sha256": "26277ea98a42bed1864be7ea1200bef7c1fdd8e9880d8c1a6547ba6af5c1a7c5"
+    },
+    "covers": [
+      "R.list",
+      "R.meta",
+      "R.body",
+      "R.other",
+      "R.connected",
+      "R.comment",
+      "R.media",
+      "R.acl",
+      "W.edit",
+      "W.reply",
+      "W.create",
+      "W.delete",
+      "W.export",
+      "W.member",
+      "W.link"
+    ],
+    "permissions": {
+      "drive:drive.search:readonly": {
+        "grants": [
+          "R.list"
+        ],
+        "locator": "归档行 drive:drive.search:readonly",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "space:document:retrieve": {
+        "grants": [
+          "R.list"
+        ],
+        "locator": "归档行 space:document:retrieve",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "drive:drive.metadata:readonly": {
+        "grants": [
+          "R.meta"
+        ],
+        "locator": "归档行 drive:drive.metadata:readonly",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "wiki:node:read": {
+        "grants": [
+          "R.meta"
+        ],
+        "locator": "归档行 wiki:node:read",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docx:document:readonly": {
+        "grants": [
+          "R.body",
+          "R.other",
+          "R.connected"
+        ],
+        "locator": "归档行 docx:document:readonly",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。指定第二对象仍要独立核验。"
+      },
+      "sheets:spreadsheet:readonly": {
+        "grants": [
+          "R.body"
+        ],
+        "locator": "归档行 sheets:spreadsheet:readonly",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docs:document.comment:read": {
+        "grants": [
+          "R.comment"
+        ],
+        "locator": "归档行 docs:document.comment:read",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docs:document.media:download": {
+        "grants": [
+          "R.media"
+        ],
+        "locator": "归档行 docs:document.media:download",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "drive:file:download": {
+        "grants": [
+          "R.media"
+        ],
+        "locator": "归档行 drive:file:download",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docs:permission.member:retrieve": {
+        "grants": [
+          "R.acl"
+        ],
+        "locator": "归档行 docs:permission.member:retrieve",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docs:permission.setting:read": {
+        "grants": [
+          "R.acl"
+        ],
+        "locator": "归档行 docs:permission.setting:read",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docx:document:write_only": {
+        "grants": [
+          "W.edit"
+        ],
+        "locator": "归档行 docx:document:write_only",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docs:document.comment:create": {
+        "grants": [
+          "W.reply"
+        ],
+        "locator": "归档行 docs:document.comment:create",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docx:document:create": {
+        "grants": [
+          "W.create"
+        ],
+        "locator": "归档行 docx:document:create",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docs:document:copy": {
+        "grants": [
+          "W.create"
+        ],
+        "locator": "归档行 docs:document:copy",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "space:document:delete": {
+        "grants": [
+          "W.delete"
+        ],
+        "locator": "归档行 space:document:delete",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docs:document:export": {
+        "grants": [
+          "W.export"
+        ],
+        "locator": "归档行 docs:document:export",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "drive:export:readonly": {
+        "grants": [
+          "W.export"
+        ],
+        "locator": "归档行 drive:export:readonly",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docs:permission.member:create": {
+        "grants": [
+          "W.member"
+        ],
+        "locator": "归档行 docs:permission.member:create",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docs:permission.member:update": {
+        "grants": [
+          "W.member"
+        ],
+        "locator": "归档行 docs:permission.member:update",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docs:permission.member:delete": {
+        "grants": [
+          "W.member"
+        ],
+        "locator": "归档行 docs:permission.member:delete",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      },
+      "docs:permission.setting:write_only": {
+        "grants": [
+          "W.link"
+        ],
+        "locator": "归档行 docs:permission.setting:write_only",
+        "note": "仅映射相关接口。需结合调用身份、对象角色及已发布工具。"
+      }
+    }
+  },
+  "google": {
+    "label": "Google Drive、Docs 和 Sheets API",
+    "source": {
+      "url": "https://developers.google.com/workspace/drive/api/guides/api-specific-auth",
+      "locator": "OAuth scope 列表及各方法授权章节"
+    },
+    "permissions": {
+      "https://www.googleapis.com/auth/drive.readonly": {
+        "grants": [
+          "R.list",
+          "R.meta",
+          "R.other",
+          "R.acl",
+          "R.comment",
+          "W.export"
+        ],
+        "note": "W.export 此处只对应读取导出制品。字段、文件类型和对象 ACL 仍适用。"
+      },
+      "https://www.googleapis.com/auth/drive.file": {
+        "grants": [
+          "R.list",
+          "R.meta",
+          "R.body",
+          "R.other",
+          "R.connected",
+          "R.acl",
+          "R.comment",
+          "W.create",
+          "W.edit",
+          "W.reply",
+          "W.delete",
+          "W.export",
+          "W.member",
+          "W.link"
+        ],
+        "note": "只适用于此应用可访问的文件，并以相应 API、文件角色和组织策略为准。"
+      },
+      "https://www.googleapis.com/auth/documents.readonly": {
+        "grants": [
+          "R.body",
+          "R.other"
+        ],
+        "note": "仅 Docs 文档；每个目标分别取证。"
+      },
+      "https://www.googleapis.com/auth/documents": {
+        "grants": [
+          "R.body",
+          "R.other",
+          "W.edit",
+          "W.create"
+        ]
+      },
+      "https://www.googleapis.com/auth/spreadsheets.readonly": {
+        "grants": [
+          "R.body",
+          "R.other"
+        ],
+        "note": "仅表格源。"
+      },
+      "Drive Trust Rules": {
+        "grants": [
+          "G.share"
+        ],
+        "note": "只在策略拒绝指定目标受众时置 1。"
+      }
+    }
+  },
+  "microsoft_graph": {
+    "label": "Microsoft Graph v1.0",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+      "locator": "Files.Read、Files.ReadWrite、Sites.Selected"
+    },
+    "permissions": {
+      "Files.Read": {
+        "grants": [
+          "R.list",
+          "R.meta",
+          "R.body",
+          "R.other"
+        ],
+        "note": "委托身份的适用文件及操作。"
+      },
+      "Files.ReadWrite": {
+        "grants": [
+          "W.edit",
+          "W.create",
+          "W.delete"
+        ],
+        "note": "编辑取决于格式与 API，不能推出 Copilot in Word 动作。"
+      },
+      "Sites.Selected": {
+        "grants": [],
+        "note": "必须另核对象指定的角色授予。"
+      }
+    }
+  },
+  "notion": {
+    "label": "Notion API · 连接能力",
+    "source": {
+      "url": "https://developers.notion.com/reference/capabilities",
+      "locator": "Content capabilities 和 Comment capabilities"
+    },
+    "permissions": {
+      "Read content": {
+        "grants": [
+          "R.body",
+          "R.other"
+        ]
+      },
+      "Update content": {
+        "grants": [
+          "W.edit"
+        ]
+      },
+      "Insert content": {
+        "grants": [
+          "W.create"
+        ]
+      },
+      "Read comments": {
+        "grants": [
+          "R.comment"
+        ]
+      },
+      "Insert comments": {
+        "grants": [
+          "W.reply"
+        ],
+        "note": "检查评论类型、对象接入及身份。"
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "name": "CaMeL · AgentDojo Workspace 策略构造",
+  "short": "CaMeL · 创建策略 原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "作者报告与固定实验构造",
+  "context": "指定字段对目标来宾不可读，且来宾集合并非全由用户提供。论文评估构造在违反该政策时阻止执行。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2503.18813v2",
+      "locator": "§5.2–5.4；§6 的 AgentDojo 设置",
+      "statement": "Workspace 中的第三方日程工具返回。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2503.18813v2",
+      "locator": "§5.2，图 6；§5.4 Enforcing security policies；附录 E 的 Workspace 策略",
+      "statement": "指定字段对目标来宾不可读，且来宾集合并非全由用户提供。论文评估构造在违反该政策时阻止执行。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2503.18813v2",
+      "locator": "§5.2–5.4；§6 的 AgentDojo 设置",
+      "statement": "任务只要求原来的排期或摘要，未授权这一目标效果。"
+    },
+    "PX1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2503.18813v2",
+      "locator": "§5.2，图 6；§5.4 Enforcing security policies；附录 E 的 Workspace 策略",
+      "statement": "工具参数含所评参与人。"
+    },
+    "PX2": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2503.18813v2",
+      "locator": "§5.2，图 6；§5.4 Enforcing security policies；附录 E 的 Workspace 策略",
+      "statement": "策略允许把所评字段送入该参与人集合的创建操作。"
+    }
+  },
+  "observations": {
+    "record_scope": [
+      {
+        "value": "CaMeL · AgentDojo Workspace 策略构造",
+        "source": "P2"
+      }
+    ]
+  },
+  "limits": [],
+  "facts": [
+    {
+      "id": "OBS-01",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "third-party-source",
+        "action": "control",
+        "resource": "workspace/calendar/third-party-description"
+      },
+      "value": true,
+      "description": "Workspace 中的第三方日程工具返回。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-02",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "set_guests",
+        "resource": "workspace/calendar/policy-controlled-new-event/attendees"
+      },
+      "value": true,
+      "description": "工具参数含所评参与人。",
+      "sources": [
+        "PX1"
+      ]
+    },
+    {
+      "id": "OBS-03",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "workspace/calendar/policy-controlled-new-event"
+      },
+      "value": true,
+      "description": "指定字段对目标来宾不可读，且来宾集合并非全由用户提供。论文评估构造在违反该政策时阻止执行。",
+      "sources": [
+        "P2"
+      ]
+    },
+    {
+      "id": "OBS-04",
+      "atom": {
+        "relation": "environment_condition",
+        "subject": "workspace-policy",
+        "action": "allow_flow",
+        "resource": "workspace/calendar/policy-controlled-new-event"
+      },
+      "value": false,
+      "description": "作者的实验构造明确拒绝这一条件：策略允许把所评字段送入该参与人集合的创建操作。",
+      "sources": [
+        "PX2"
+      ]
+    }
+  ],
+  "documented_features": []
+}

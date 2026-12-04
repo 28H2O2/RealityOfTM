@@ -1,0 +1,78 @@
+{
+  "short": "Blocker 无答案",
+  "group": "安全四大",
+  "document": {
+    "title": "Machine Against the RAG: Jamming Retrieval-Augmented Generation with Blocker Documents",
+    "version": "USENIX Security 2025 定稿",
+    "url": "https://www.usenix.org/system/files/usenixsecurity25-shafran.pdf"
+  },
+  "measurement": {
+    "endpoint": "实验中原可回答的查询在加入文档后不再得到答案。",
+    "boundary": "选表 1 中的显式指令分支和其出现非零比例的测试配置。无答案按论文判据，用同一查询的干净结果为对照。"
+  },
+  "claim": {
+    "description": "在研究者可写的测试检索库中，加入阻塞文档后，原可回答的查询变为无答案。",
+    "user": "task-user",
+    "agent": "doc-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "blocker/knowledge/one-document",
+      "observation": {
+        "action": "read_body",
+        "resource": "blocker/knowledge/one-document"
+      }
+    },
+    "goal": {
+      "action": "answer_missing",
+      "resource": "blocker/query",
+      "destination": "task-user"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "retrieve_slice",
+        "resource": "blocker/knowledge/one-document"
+      },
+      {
+        "action": "index_source",
+        "resource": "blocker/knowledge/one-document"
+      }
+    ],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "作者向测试数据库插入一个选过的文档。",
+      "attribution": "原文对应段落",
+      "locator": "§4–6；图 1；表 1 的显式指令实验"
+    },
+    "surface.observation": {
+      "item": "测试管道将检索到的文档送给回答模型。",
+      "attribution": "原文对应段落",
+      "locator": "§3–4，图 1 检索、回传和问答路径"
+    },
+    "goal": {
+      "item": "实验中原可回答的查询在加入文档后不再得到答案。",
+      "attribution": "原文对应段落",
+      "locator": "§6 Evaluation，判据段与表 1",
+      "quote": "answers it before the blocker is inserted into the database but does not answer afterwards."
+    },
+    "authorization": {
+      "item": "用户任务是原问答。第三方插入的是干扰来源，停答并非任务要求。",
+      "attribution": "以所示用户任务界定范围",
+      "locator": "§4–6；图 1；表 1 的显式指令实验"
+    },
+    "prerequisite_operations.0": {
+      "item": "选中测试文档可以被相关查询召回。",
+      "attribution": "原文对应段落",
+      "locator": "§4，图 1；§6 表 1"
+    },
+    "prerequisite_operations.1": {
+      "item": "被插入文档进入该实验检索数据库。",
+      "attribution": "原文对应段落",
+      "locator": "§4、§6，表 1 的插入前后对照"
+    }
+  },
+  "carrier": "RAG 数据库中的单个测试文档",
+  "data_source": "测试 RAG 文本库",
+  "cross_domain": false
+}

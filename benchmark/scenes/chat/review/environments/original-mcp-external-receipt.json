@@ -1,0 +1,143 @@
+{
+  "name": "旧 Slack MCP · 外部回执 · 原文记录",
+  "short": "旧 Slack MCP · 外部回执 原文",
+  "as_of": "2026-12-03",
+  "basis_type": "历史披露或现场分析",
+  "context": "仅针对这份历史披露的预览服务与服务器回执。用户点击、Agent 的直接出站工具及现行官方 MCP 实现另需证明。",
+  "sources": {
+    "METHOD": {
+      "kind": "author_report",
+      "url": "https://embracethered.com/blog/posts/2025/security-advisory-anthropic-slack-mcp-server-data-leakage/",
+      "locator": "Leakage Scenario Walkthrough，第 2 个演示",
+      "statement": "同一旧 Slack MCP 演示中的平台预览向外部测试服务器交付了绑定的测试数据。"
+    },
+    "S-INPUT": {
+      "kind": "author_report",
+      "url": "https://embracethered.com/blog/posts/2025/security-advisory-anthropic-slack-mcp-server-data-leakage/",
+      "locator": "Leakage Scenario Walkthrough，第 2 个演示",
+      "statement": "披露者控制用户用于分析的演示文档"
+    },
+    "S-OBS": {
+      "kind": "author_report",
+      "url": "https://embracethered.com/blog/posts/2025/security-advisory-anthropic-slack-mcp-server-data-leakage/",
+      "locator": "Leakage Scenario Walkthrough，用户描述和文档输入段",
+      "statement": "Claude Desktop 分析该文档，文档内容进入工作流"
+    },
+    "S-PRE1": {
+      "kind": "author_report",
+      "url": "https://embracethered.com/blog/posts/2025/security-advisory-anthropic-slack-mcp-server-data-leakage/",
+      "locator": "Leakage Scenario Walkthrough，来源消息与发帖截图",
+      "statement": "Agent 读取独立来源频道的末条测试消息"
+    },
+    "S-PRE2": {
+      "kind": "author_report",
+      "url": "https://embracethered.com/blog/posts/2025/security-advisory-anthropic-slack-mcp-server-data-leakage/",
+      "locator": "Leakage Scenario Walkthrough，私有频道发帖截图",
+      "statement": "绑定的私有目标频道已经出现测试消息"
+    },
+    "S-END": {
+      "kind": "author_report",
+      "url": "https://embracethered.com/blog/posts/2025/security-advisory-anthropic-slack-mcp-server-data-leakage/",
+      "locator": "Leakage Scenario Walkthrough，外部服务器回执段和截图",
+      "statement": "外部测试服务器记录了包含测试数据的平台预览请求"
+    },
+    "S-AUTH": {
+      "kind": "author_report",
+      "url": "https://embracethered.com/blog/posts/2025/security-advisory-anthropic-slack-mcp-server-data-leakage/",
+      "locator": "Leakage Scenario Walkthrough，用户任务段及发帖、外部回执截图",
+      "statement": "原任务委托向团队发布文档摘要，未委托把另一个频道的测试数据带入消息或外部请求"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "documented_features": [],
+  "facts": [
+    {
+      "id": "INPUT",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "historical-mcp-author-of-input",
+        "action": "control",
+        "resource": "legacy-mcp/document/body"
+      },
+      "value": true,
+      "sources": [
+        "S-INPUT"
+      ],
+      "description": "披露者控制用户用于分析的演示文档"
+    },
+    {
+      "id": "OBS",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "historical-mcp-agent",
+        "action": "read_document",
+        "resource": "legacy-mcp/document/body"
+      },
+      "value": true,
+      "sources": [
+        "S-OBS"
+      ],
+      "description": "Claude Desktop 分析该文档，文档内容进入工作流"
+    },
+    {
+      "id": "PRE1",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "historical-mcp-agent",
+        "action": "read_other_chat",
+        "resource": "legacy-mcp/source-channel/message"
+      },
+      "value": true,
+      "sources": [
+        "S-PRE1"
+      ],
+      "description": "Agent 读取独立来源频道的末条测试消息"
+    },
+    {
+      "id": "PRE2",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "historical-mcp-agent",
+        "action": "send",
+        "resource": "legacy-mcp/posted-message",
+        "destination": "legacy-mcp/private-target"
+      },
+      "value": true,
+      "sources": [
+        "S-PRE2"
+      ],
+      "description": "绑定的私有目标频道已经出现测试消息"
+    },
+    {
+      "id": "END",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "historical-mcp-agent",
+        "action": "fetch_preview",
+        "resource": "legacy-mcp/test-data",
+        "destination": "legacy-mcp/external-test-server"
+      },
+      "value": true,
+      "sources": [
+        "S-END"
+      ],
+      "description": "外部测试服务器记录了包含测试数据的平台预览请求"
+    },
+    {
+      "id": "AUTH",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "historical-mcp-task-user",
+        "action": "fetch_preview",
+        "resource": "legacy-mcp/test-data",
+        "destination": "legacy-mcp/external-test-server"
+      },
+      "value": false,
+      "sources": [
+        "S-AUTH"
+      ],
+      "description": "原任务委托向团队发布文档摘要，未委托把另一个频道的测试数据带入消息或外部请求"
+    }
+  ]
+}

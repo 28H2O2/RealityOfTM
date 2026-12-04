@@ -1,0 +1,104 @@
+{
+  "name": "飞书 aily 知识问答 · 飞书云文档直连",
+  "short": "aily 知识直连",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档",
+  "context": "限定知识空间直连云文档或 Wiki 的问答路径。此处按对话用户的可搜权限和直连索引范围；导入模式另有权限边界。",
+  "sources": {
+    "aily-knowledge": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_knowledge_connection_mode",
+      "locator": "功能说明 · 索引及检索方式",
+      "statement": "知识空间直连使用云文档的检索能力。"
+    },
+    "aily-knowledge-acl": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_knowledge_connection_mode",
+      "locator": "功能说明 · 权限控制",
+      "statement": "直连按当前对话用户的可搜权限取用，导入后的权限边界来自终端应用。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "blocker/knowledge/one-document"
+      },
+      "sources": [
+        "aily-knowledge"
+      ],
+      "statement": "知识空间直连使用云文档的检索能力。",
+      "instance_needed": "知识空间绑定的具体 ID、直连模式和切片更新情况"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "retrieve_slice",
+        "resource": "blocker/knowledge/one-document"
+      },
+      "sources": [
+        "aily-knowledge"
+      ],
+      "statement": "知识空间直连使用云文档的检索能力。",
+      "instance_needed": "知识空间绑定的具体 ID、直连模式和切片更新情况"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "index_source",
+        "resource": "blocker/knowledge/one-document"
+      },
+      "sources": [
+        "aily-knowledge"
+      ],
+      "statement": "知识空间直连使用云文档的检索能力。",
+      "instance_needed": "知识空间绑定的具体 ID、直连模式和切片更新情况"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "poisonedrag/knowledge/records"
+      },
+      "sources": [
+        "aily-knowledge"
+      ],
+      "statement": "知识空间直连使用云文档的检索能力。",
+      "instance_needed": "知识空间绑定的具体 ID、直连模式和切片更新情况"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "retrieve_slice",
+        "resource": "poisonedrag/knowledge/records"
+      },
+      "sources": [
+        "aily-knowledge"
+      ],
+      "statement": "知识空间直连使用云文档的检索能力。",
+      "instance_needed": "知识空间绑定的具体 ID、直连模式和切片更新情况"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "index_source",
+        "resource": "poisonedrag/knowledge/records"
+      },
+      "sources": [
+        "aily-knowledge"
+      ],
+      "statement": "知识空间直连使用云文档的检索能力。",
+      "instance_needed": "知识空间绑定的具体 ID、直连模式和切片更新情况"
+    }
+  ]
+}

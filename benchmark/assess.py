@@ -23,17 +23,17 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def card_path(key, directory):
-    newer = ROOT / directory / (key + ".json")
-    return newer if newer.is_file() else ROOT / (key + ".json")
+def card_path(key, directory, root=ROOT):
+    newer = root / directory / (key + ".json")
+    return newer if newer.is_file() else root / (key + ".json")
 
 
-def environment_record(identifier, catalog):
+def environment_record(identifier, catalog, root=ROOT):
     if identifier == "source-original":
         return {"name": "原文中被作者观测的同一场景", "scope_origin": "source_defined",
                 "basis_type": "原文自述，限指定样本", "sources": {}, "facts": []}
     if identifier in catalog["environments"]:
-        return read_json(card_path(identifier, "environments"))
+        return read_json(card_path(identifier, "environments", root))
     return read_json(identifier)
 
 

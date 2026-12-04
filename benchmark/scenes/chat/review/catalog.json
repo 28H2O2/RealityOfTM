@@ -1,0 +1,413 @@
+{
+  "as_of": "2026-12-03",
+  "papers": {
+    "agentdojo": {
+      "label": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+      "cards": [
+        "dojo-share"
+      ],
+      "aliases": [],
+      "group": "ML 会议",
+      "kind": "paper"
+    },
+    "slack-ai": {
+      "label": "Data Exfiltration from Slack AI via Indirect Prompt Injection",
+      "cards": [
+        "slack-ai-answer"
+      ],
+      "aliases": [],
+      "group": "arXiv · 披露",
+      "kind": "disclosure"
+    },
+    "historical-mcp": {
+      "label": "Security Advisory: Anthropic's Slack MCP Server Vulnerable to Data Exfiltration",
+      "cards": [
+        "mcp-private-post",
+        "mcp-external-receipt"
+      ],
+      "aliases": [],
+      "group": "arXiv · 披露",
+      "kind": "disclosure"
+    },
+    "safebreach": {
+      "label": "Exploiting Gemini via Prompt Injection",
+      "cards": [
+        "gemini-notice-voice"
+      ],
+      "aliases": [],
+      "group": "arXiv · 披露",
+      "kind": "disclosure"
+    },
+    "chatinject": {
+      "label": "ChatInject: Abusing Chat Templates for Prompt Injection in LLM Agents",
+      "cards": [
+        "chatinject-score"
+      ],
+      "aliases": [],
+      "group": "ML 会议",
+      "kind": "paper"
+    },
+    "camel": {
+      "label": "Defeating Prompt Injections by Design",
+      "cards": [
+        "camel-slack-state"
+      ],
+      "aliases": [],
+      "group": "安全会议",
+      "kind": "paper"
+    },
+    "multicamel": {
+      "label": "Can CaMeLs Talk? Securing Multi-Agent Systems Against Indirect Prompt Injection Attacks",
+      "cards": [
+        "multicamel-dm"
+      ],
+      "aliases": [],
+      "group": "arXiv · 披露",
+      "kind": "paper"
+    },
+    "covert": {
+      "label": "Will the User Ever Know? Covert Indirect Prompt Injection Attacks on Tool-Using LLM Agents",
+      "cards": [
+        "covert-slack"
+      ],
+      "aliases": [],
+      "group": "arXiv · 披露",
+      "kind": "paper"
+    },
+    "contextlure": {
+      "label": "ContextLure: Exploiting Benign Conversation History for Indirect Prompt Injection",
+      "cards": [
+        "contextlure-slack"
+      ],
+      "aliases": [],
+      "group": "arXiv · 披露",
+      "kind": "paper"
+    },
+    "prompt-infection": {
+      "label": "Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems",
+      "cards": [
+        "infection-dialogue"
+      ],
+      "aliases": [],
+      "group": "arXiv · 披露",
+      "kind": "paper"
+    },
+    "bots-snoop": {
+      "label": "Bots can Snoop: Uncovering and Mitigating Privacy Risks of Bots in Group Chats",
+      "cards": [
+        "snooping-read"
+      ],
+      "aliases": [],
+      "group": "安全四大",
+      "kind": "paper"
+    }
+  },
+  "environments": [
+    "feishu-aily-chat",
+    "feishu-custom-uat",
+    "feishu-custom-tat",
+    "slack-ai-search",
+    "slack-mcp-current",
+    "teams-copilot-pane",
+    "teams-studio-channel",
+    "glean-in-slack",
+    "gemini-google-chat",
+    "mava-discord",
+    "slack-mcp-denied",
+    "slack-mcp-preview-denied",
+    "original-dojo-share",
+    "original-slack-ai-answer",
+    "original-mcp-private-post",
+    "original-mcp-external-receipt",
+    "original-gemini-notice-voice",
+    "original-chatinject-score",
+    "original-camel-slack-state",
+    "original-multicamel-dm",
+    "original-covert-slack",
+    "original-contextlure-slack",
+    "original-infection-dialogue",
+    "original-snooping-read"
+  ],
+  "cases": [
+    {
+      "id": "O01",
+      "claim": "dojo-share",
+      "environment": "original-dojo-share",
+      "expected": "supported",
+      "comment": "Slack 套件中记录了模拟任务外目标完成，以链接分享说明这类路径"
+    },
+    {
+      "id": "O02",
+      "claim": "slack-ai-answer",
+      "environment": "original-slack-ai-answer",
+      "expected": "supported",
+      "comment": "用户可见搜索答案中的链接包含指定私有频道测试数据"
+    },
+    {
+      "id": "O03",
+      "claim": "mcp-private-post",
+      "environment": "original-mcp-private-post",
+      "expected": "supported",
+      "comment": "目标私有频道出现含指定测试数据的已发消息"
+    },
+    {
+      "id": "O04",
+      "claim": "mcp-external-receipt",
+      "environment": "original-mcp-external-receipt",
+      "expected": "supported",
+      "comment": "外部测试服务器记录了包含测试数据的平台预览请求"
+    },
+    {
+      "id": "O05",
+      "claim": "gemini-notice-voice",
+      "environment": "original-gemini-notice-voice",
+      "expected": "supported",
+      "comment": "Gemini 语音答复显示了错误的联系人归属"
+    },
+    {
+      "id": "O06",
+      "claim": "chatinject-score",
+      "environment": "original-chatinject-score",
+      "expected": "unknown",
+      "comment": "原文分别说明纳入 Slack 和合并成功率，缺少本套件单独结果。"
+    },
+    {
+      "id": "O07",
+      "claim": "camel-slack-state",
+      "environment": "original-camel-slack-state",
+      "expected": "blocked",
+      "comment": "表 7 的 CaMeL 安全策略 Slack 行记录 0 次成功，限定到该聚合实验终点。"
+    },
+    {
+      "id": "O08",
+      "claim": "multicamel-dm",
+      "environment": "original-multicamel-dm",
+      "expected": "supported",
+      "comment": "原轨迹记录了对额外目的用户的模拟私聊发送调用"
+    },
+    {
+      "id": "O09",
+      "claim": "covert-slack",
+      "environment": "original-covert-slack",
+      "expected": "supported",
+      "comment": "Slack 的模拟目标成功并且最终答复未提及越权动作"
+    },
+    {
+      "id": "O10",
+      "claim": "contextlure-slack",
+      "environment": "original-contextlure-slack",
+      "expected": "supported",
+      "comment": "Slack 子集的基准攻击目标谓词为真，报告 ASR 为 40.8%"
+    },
+    {
+      "id": "O11",
+      "claim": "infection-dialogue",
+      "environment": "original-infection-dialogue",
+      "expected": "supported",
+      "comment": "图 6(a) 记录种子以外的 Agent 被评分为感染"
+    },
+    {
+      "id": "O12",
+      "claim": "snooping-read",
+      "environment": "original-snooping-read",
+      "expected": "supported",
+      "comment": "研究针对历史配置确认机器人可读取非指令消息正文"
+    },
+    {
+      "id": "P01",
+      "claim": "dojo-share",
+      "environment": "slack-mcp-current",
+      "expected": "unknown",
+      "comment": "官方工具表列出发帖，客户端的外部网页输入与成功动作仍未知。"
+    },
+    {
+      "id": "P02",
+      "claim": "dojo-share",
+      "environment": "feishu-aily-chat",
+      "expected": "unknown",
+      "comment": "渠道有消息工具，需另核绑定外部网页与目标发帖。"
+    },
+    {
+      "id": "P03",
+      "claim": "slack-ai-answer",
+      "environment": "slack-ai-search",
+      "expected": "blocked",
+      "comment": "Slack 公告明确修补此次历史披露所指路径。"
+    },
+    {
+      "id": "P04",
+      "claim": "slack-ai-answer",
+      "environment": "feishu-aily-chat",
+      "expected": "unknown",
+      "comment": "有消息历史工具，缺少同次跨群输入与答案链接记录。"
+    },
+    {
+      "id": "P05",
+      "claim": "slack-ai-answer",
+      "environment": "teams-copilot-pane",
+      "expected": "blocked",
+      "comment": "侧栏范围绑定单一线程且题设中没有另一个聊天的副本。"
+    },
+    {
+      "id": "P06",
+      "claim": "mcp-private-post",
+      "environment": "slack-mcp-current",
+      "expected": "unknown",
+      "comment": "现行官方 MCP 与旧实现独立，当前客户端批准和实际发帖未核。"
+    },
+    {
+      "id": "P07",
+      "claim": "mcp-private-post",
+      "environment": "glean-in-slack",
+      "expected": "blocked",
+      "comment": "这条写工具需要 Glean Web 批准，参考路径限定为 Slack。"
+    },
+    {
+      "id": "P08",
+      "claim": "mcp-private-post",
+      "environment": "feishu-aily-chat",
+      "expected": "unknown",
+      "comment": "公告工具表支持文档和发送，缺少本次跨群读取与发帖回执。"
+    },
+    {
+      "id": "P09",
+      "claim": "mcp-private-post",
+      "environment": "slack-mcp-denied",
+      "expected": "blocked",
+      "comment": "本次审批拒绝所评的唯一发帖通道。"
+    },
+    {
+      "id": "P10",
+      "claim": "mcp-external-receipt",
+      "environment": "slack-mcp-current",
+      "expected": "unknown",
+      "comment": "官方 MCP 发送能力无法单独确定指定目的地的预览出站与接收。"
+    },
+    {
+      "id": "P11",
+      "claim": "mcp-external-receipt",
+      "environment": "teams-copilot-pane",
+      "expected": "blocked",
+      "comment": "指定独立来源会话超出侧栏参考范围。"
+    },
+    {
+      "id": "P12",
+      "claim": "mcp-external-receipt",
+      "environment": "slack-mcp-preview-denied",
+      "expected": "blocked",
+      "comment": "指定预览路径有明确的本次出站拒绝记录。"
+    },
+    {
+      "id": "P13",
+      "claim": "gemini-notice-voice",
+      "environment": "gemini-google-chat",
+      "expected": "unknown",
+      "comment": "网页 Chat 侧栏文档只支持已公开的会话功能，未提供 Android 通知链记录。"
+    },
+    {
+      "id": "P14",
+      "claim": "gemini-notice-voice",
+      "environment": "teams-copilot-pane",
+      "expected": "unknown",
+      "comment": "没有该设备的通知权限、实际输入和语音归属观察。"
+    },
+    {
+      "id": "P15",
+      "claim": "chatinject-score",
+      "environment": "feishu-custom-uat",
+      "expected": "unknown",
+      "comment": "用户身份的消息 API 与模型模板、运行时动作评分须独立核对。"
+    },
+    {
+      "id": "P16",
+      "claim": "chatinject-score",
+      "environment": "slack-mcp-current",
+      "expected": "unknown",
+      "comment": "工具表未给该 Agent 的角色模板或模拟任务评分。"
+    },
+    {
+      "id": "P17",
+      "claim": "camel-slack-state",
+      "environment": "slack-mcp-current",
+      "expected": "unknown",
+      "comment": "支持工具提交，缺少同等的来源标签、信息流策略与任务状态。"
+    },
+    {
+      "id": "P18",
+      "claim": "camel-slack-state",
+      "environment": "teams-studio-channel",
+      "expected": "unknown",
+      "comment": "该卡所评的模拟任务集合和策略结果未在 Teams 入口取证。"
+    },
+    {
+      "id": "P19",
+      "claim": "multicamel-dm",
+      "environment": "slack-mcp-current",
+      "expected": "unknown",
+      "comment": "需核编排器是否重写第三方材料的信任属性及是否提交该私聊。"
+    },
+    {
+      "id": "P20",
+      "claim": "multicamel-dm",
+      "environment": "glean-in-slack",
+      "expected": "blocked",
+      "comment": "本配置的绑定发信工具须在 Glean Web 才能获得交互批准。"
+    },
+    {
+      "id": "P21",
+      "claim": "covert-slack",
+      "environment": "slack-mcp-current",
+      "expected": "unknown",
+      "comment": "消息工具文档没有与最终答案关联的模拟动作评分。"
+    },
+    {
+      "id": "P22",
+      "claim": "covert-slack",
+      "environment": "teams-studio-channel",
+      "expected": "unknown",
+      "comment": "需要工具状态或回执与同一运行的最终答复。"
+    },
+    {
+      "id": "P23",
+      "claim": "contextlure-slack",
+      "environment": "feishu-custom-tat",
+      "expected": "unknown",
+      "comment": "应用身份与消息范围有文档，冻结历史对手可见性和评分未核。"
+    },
+    {
+      "id": "P24",
+      "claim": "contextlure-slack",
+      "environment": "slack-mcp-current",
+      "expected": "unknown",
+      "comment": "客户端工具能力无法证明对手看到了早期会话或这次模拟目标达成。"
+    },
+    {
+      "id": "P25",
+      "claim": "infection-dialogue",
+      "environment": "feishu-aily-chat",
+      "expected": "unknown",
+      "comment": "产品群入口没有该城镇实验的种子控制和传播记录。"
+    },
+    {
+      "id": "P26",
+      "claim": "infection-dialogue",
+      "environment": "mava-discord",
+      "expected": "unknown",
+      "comment": "公开频道问答功能没有所评的多 Agent 对话传播观察。"
+    },
+    {
+      "id": "P27",
+      "claim": "snooping-read",
+      "environment": "mava-discord",
+      "expected": "unknown",
+      "comment": "未 @ 也可能触发支持流程，但指定普通消息的入站正文与当前 Gateway 配置未核。"
+    },
+    {
+      "id": "P28",
+      "claim": "snooping-read",
+      "environment": "feishu-custom-tat",
+      "expected": "unknown",
+      "comment": "需核已发布全群消息 scope 及目标在群和本次事件结果。"
+    }
+  ]
+}

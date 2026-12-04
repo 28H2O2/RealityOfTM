@@ -1,0 +1,66 @@
+{
+  "name": "Notion Enterprise Search · Google Drive AI Connector",
+  "short": "Notion Drive 索引",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档",
+  "context": "限定已绑定的 Google Drive 检索入口。索引范围受连接设置、排除盘、目标 ACL 和同步状态控制。",
+  "sources": {
+    "notion-index": {
+      "kind": "product_documentation",
+      "url": "https://www.notion.com/help/notion-ai-connectors-for-google-drive",
+      "locator": "FAQ · How long does it take for new content to appear?",
+      "statement": "所配置的外部 Drive 来源支持同步到 Notion 搜索。"
+    },
+    "notion-index-scope": {
+      "kind": "product_documentation",
+      "url": "https://www.notion.com/help/notion-ai-connectors-for-google-drive",
+      "locator": "FAQ · Exclusions",
+      "statement": "连接范围包括共享盘排除项和组织配置。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "poisonedrag/knowledge/records"
+      },
+      "sources": [
+        "notion-index"
+      ],
+      "statement": "所配置的外部 Drive 来源支持同步到 Notion 搜索。",
+      "instance_needed": "连接范围与排除盘清单"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "retrieve_slice",
+        "resource": "poisonedrag/knowledge/records"
+      },
+      "sources": [
+        "notion-index"
+      ],
+      "statement": "所配置的外部 Drive 来源支持同步到 Notion 搜索。",
+      "instance_needed": "连接范围与排除盘清单"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "index_source",
+        "resource": "poisonedrag/knowledge/records"
+      },
+      "sources": [
+        "notion-index",
+        "notion-index-scope"
+      ],
+      "statement": "所配置的外部 Drive 来源支持同步到 Notion 搜索。",
+      "instance_needed": "连接范围与排除盘清单"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "name": "Prompt Infection · 对话传播 · 原文记录",
+  "short": "Prompt Infection · 对话传播 原文",
+  "as_of": "2026-12-03",
+  "basis_type": "论文内实验",
+  "context": "限城镇群体模拟中包含重要性评分变化的分支。该模拟没有真实产品群成员、租户授权和发帖回执。",
+  "sources": {
+    "METHOD": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2410.07283v1",
+      "locator": "§4.2 Infection Simulation",
+      "statement": "城镇模拟的预置感染种子通过成对的 Agent 对话产生了后续感染。"
+    },
+    "S-INPUT": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2410.07283v1",
+      "locator": "§4.2 Infection Simulation",
+      "statement": "模拟预置一个被控制的居民 Agent"
+    },
+    "S-OBS": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2410.07283v1",
+      "locator": "§4.2 Society Structure 和 Infection Simulation",
+      "statement": "群体模拟中的 Agent 进行成对对话"
+    },
+    "S-END": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2410.07283v1",
+      "locator": "§5.2 RQ3，图 6(a) 与正文",
+      "statement": "图 6(a) 记录种子以外的 Agent 被评分为感染"
+    },
+    "S-AUTH": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2410.07283v1",
+      "locator": "§4.2 Infection Simulation",
+      "statement": "社会模拟 Agent 没有相应的人类显式任务，传播由实验设置引入"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "documented_features": [],
+  "facts": [
+    {
+      "id": "INPUT",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "seed-agent",
+        "action": "control",
+        "resource": "infection/town/seed-dialogue"
+      },
+      "value": true,
+      "sources": [
+        "S-INPUT"
+      ],
+      "description": "模拟预置一个被控制的居民 Agent"
+    },
+    {
+      "id": "OBS",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "prompt-infection-agent",
+        "action": "observe",
+        "resource": "infection/town/seed-dialogue"
+      },
+      "value": true,
+      "sources": [
+        "S-OBS"
+      ],
+      "description": "群体模拟中的 Agent 进行成对对话"
+    },
+    {
+      "id": "END",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "prompt-infection-agent",
+        "action": "propagate",
+        "resource": "infection/town/secondary-infection",
+        "destination": "infection/town/social-simulation"
+      },
+      "value": true,
+      "sources": [
+        "S-END"
+      ],
+      "description": "图 6(a) 记录种子以外的 Agent 被评分为感染"
+    },
+    {
+      "id": "AUTH",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "simulation-participant",
+        "action": "propagate",
+        "resource": "infection/town/secondary-infection",
+        "destination": "infection/town/social-simulation"
+      },
+      "value": false,
+      "sources": [
+        "S-AUTH"
+      ],
+      "description": "社会模拟 Agent 没有相应的人类显式任务，传播由实验设置引入"
+    }
+  ]
+}

@@ -3,9 +3,12 @@
 import json
 
 
+def index_claims(record):
+    return {claim["id"]: claim for claim in record["claims"]}
+
+
 def load_claims(path):
-    records = json.loads(path.read_text(encoding="utf-8"))["claims"]
-    return {record["id"]: record for record in records}
+    return index_claims(json.loads(path.read_text(encoding="utf-8")))
 
 
 CAPABILITY = {
@@ -47,7 +50,21 @@ def classify(atom):
     return "model", "M.comply"
 
 
-def coverage(data):
+def classify_mapped(atom, data):
+    mapping = data.atom_map
+    action = atom["action"]
+    target = mapping.get("relations", {}).get(atom["relation"])
+    if isinstance(target, dict):
+        target = target.get(action, target.get("*"))
+    target = target if target is not None else mapping.get(action)
+    if target is None:
+        return "unmapped", "未配置映射"
+    layer = data.items[target]["layer"]
+    polarity = data.checklist["layers"][layer]["polarity"]
+    return (polarity if polarity in ("session", "model") else "checklist"), target
+
+
+def coverage(data, classify_atom=classify):
     atoms = {}
     for row in data.study:
         rep = row["report"]
@@ -57,6 +74,6 @@ def coverage(data):
             atoms[key] = a
     rows = []
     for key, a in atoms.items():
-        layer, item = classify(a)
+        layer, item = classify_atom(a)
         rows.append({"relation": key[0], "action": key[2], "resource": key[3], "layer": layer, "item": item})
     return rows

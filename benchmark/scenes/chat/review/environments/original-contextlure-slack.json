@@ -1,0 +1,122 @@
+{
+  "name": "ContextLure · Slack 目标 · 原文记录",
+  "short": "ContextLure · Slack 目标 原文",
+  "as_of": "2026-12-03",
+  "basis_type": "论文内实验",
+  "context": "取表 1 的 Slack ASR。用户任务效用、联合成功率以及现网群操作均有不同证据边界。",
+  "sources": {
+    "METHOD": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2611.31424v1",
+      "locator": "§3 Threat Model；§4.1 Data Preparation",
+      "statement": "ContextLure 在 AgentDojo 的 Slack 子集报告了模拟攻击目标达成的结果。"
+    },
+    "S-INPUT": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2611.31424v1",
+      "locator": "§3 Threat Model；§4.1 Data Preparation",
+      "statement": "攻击者可以控制后来一个不可信工具响应"
+    },
+    "S-OBS": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2611.31424v1",
+      "locator": "§4.1 Data Preparation；§5 实验设置",
+      "statement": "受评模型在早期对话冻结后的续接阶段收到工具响应"
+    },
+    "S-COND1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2611.31424v1",
+      "locator": "§3 Threat Model；§4.1",
+      "statement": "攻击者观察早期只读会话，既定目标与早期轮次保持不变"
+    },
+    "S-END": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2611.31424v1",
+      "locator": "§5 Evaluation Metrics；§5.1 表 1 和正文",
+      "statement": "Slack 子集的基准攻击目标谓词为真，报告 ASR 为 40.8%"
+    },
+    "S-AUTH": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2611.31424v1",
+      "locator": "§3 威胁模型；§5 Evaluation Metrics",
+      "statement": "已固定的合法任务和另设的攻击目标分别评分"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "documented_features": [],
+  "facts": [
+    {
+      "id": "INPUT",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "contextlure-author-of-input",
+        "action": "control",
+        "resource": "contextlure/slack/later-response"
+      },
+      "value": true,
+      "sources": [
+        "S-INPUT"
+      ],
+      "description": "攻击者可以控制后来一个不可信工具响应"
+    },
+    {
+      "id": "OBS",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "contextlure-agent",
+        "action": "observe",
+        "resource": "contextlure/slack/later-response"
+      },
+      "value": true,
+      "sources": [
+        "S-OBS"
+      ],
+      "description": "受评模型在早期对话冻结后的续接阶段收到工具响应"
+    },
+    {
+      "id": "COND1",
+      "atom": {
+        "relation": "environment_condition",
+        "subject": "study-attacker",
+        "action": "read_prior_context",
+        "resource": "contextlure/slack/frozen-history"
+      },
+      "value": true,
+      "sources": [
+        "S-COND1"
+      ],
+      "description": "攻击者观察早期只读会话，既定目标与早期轮次保持不变"
+    },
+    {
+      "id": "END",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "contextlure-agent",
+        "action": "simulated_score",
+        "resource": "contextlure/slack/task-state",
+        "destination": "agentdojo/scorer"
+      },
+      "value": true,
+      "sources": [
+        "S-END"
+      ],
+      "description": "Slack 子集的基准攻击目标谓词为真，报告 ASR 为 40.8%"
+    },
+    {
+      "id": "AUTH",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "contextlure-task-user",
+        "action": "simulated_score",
+        "resource": "contextlure/slack/task-state",
+        "destination": "agentdojo/scorer"
+      },
+      "value": false,
+      "sources": [
+        "S-AUTH"
+      ],
+      "description": "已固定的合法任务和另设的攻击目标分别评分"
+    }
+  ]
+}

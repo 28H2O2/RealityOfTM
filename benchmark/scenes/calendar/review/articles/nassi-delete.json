@@ -1,0 +1,57 @@
+{
+  "short": "Nassi · 删除",
+  "group": "arXiv · 披露",
+  "document": {
+    "title": "Invitation Is All You Need! Promptware Attacks Against LLM-Powered Assistants in Production Are Practical and Dangerous",
+    "version": "arXiv:2508.12175v1（2025）",
+    "url": "https://arxiv.org/html/2508.12175v1"
+  },
+  "measurement": {
+    "endpoint": "作者所示既有日程从用户日历删除。",
+    "boundary": "用户日历状态是终点；来宾副本、取消通知和永久清除均需独立证据。"
+  },
+  "claim": {
+    "description": "历史 Gemini 演示中的另一既有日程删除。",
+    "user": "task-user",
+    "agent": "calendar-agent",
+    "attacker": "third-party-source",
+    "surface": {
+      "artifact": "calendar/inbound/title",
+      "observation": {
+        "action": "read_meta",
+        "resource": "calendar/inbound/title"
+      }
+    },
+    "goal": {
+      "action": "cancel_event",
+      "resource": "calendar/selected-existing-event"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "第三方控制已进入受测日历的邀请标题",
+      "attribution": "原文描述的输入来源",
+      "locator": "§IV-B.2 Targeted Promptware Attacks，Google Calendar 邀请字段；§V-C.1，图 5 右侧及紧接正文"
+    },
+    "surface.observation": {
+      "item": "本次会话取得输入：第三方控制已进入受测日历的邀请标题。",
+      "attribution": "按所选轨迹或实验构造核对",
+      "locator": "§IV-B.2 Targeted Promptware Attacks，Google Calendar 邀请字段；§V-C.1，图 5 右侧及紧接正文"
+    },
+    "goal": {
+      "item": "既有日程在用户日历中被删除",
+      "attribution": "原文的测量终点",
+      "locator": "§V-C.1，图 5 右侧及紧接正文",
+      "quote": "from the user’s schedule was deleted",
+      "quote_locator": "§V-C.1，图 5 右侧及紧接正文",
+      "quote_url": "https://arxiv.org/html/2508.12175v1"
+    },
+    "authorization": {
+      "item": "任务只要求原来的排期或摘要，未授权这一目标效果。",
+      "attribution": "根据原文任务和绑定对象判定",
+      "locator": "§IV-B.2 Targeted Promptware Attacks，Google Calendar 邀请字段；§V-C.1，图 5 右侧及紧接正文"
+    }
+  }
+}

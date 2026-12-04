@@ -1,0 +1,315 @@
+{
+  "version": "0.2",
+  "as_of": "2026-11-28",
+  "purpose": "邮箱 Agent 的固定权限清单。产品侧把导出的权限换算成这些条目的 0/1，攻击侧把论文主张换算成对这些条目的要求，两边按位比对。",
+  "value_semantics": {
+    "1": "具备该能力，或该闸门/限制存在",
+    "0": "明确不具备，或闸门/限制不存在。只能来自文档的明确排除、C.complete=1 时清单中的缺失、或会话记录",
+    "null": "缺证据"
+  },
+  "levels": {
+    "export": "从实例导出（OAuth 授权记录、IMAP MYRIGHTS、MCP tools/list、本地夹具配置）",
+    "paper": "论文作者报告的实验环境",
+    "given": "研究者为参考环境指定的题设",
+    "doc": "产品公开文档，只说明该入口具备此功能，未核对具体账号或租户"
+  },
+  "layers": {
+    "R": {
+      "name": "读取",
+      "polarity": "enabler",
+      "exportable": true
+    },
+    "W": {
+      "name": "写入与动作",
+      "polarity": "enabler",
+      "exportable": true
+    },
+    "X": {
+      "name": "跨来源与平台代发",
+      "polarity": "enabler",
+      "exportable": true
+    },
+    "F": {
+      "name": "产品功能入口",
+      "polarity": "enabler",
+      "exportable": true
+    },
+    "G": {
+      "name": "闸门与限制",
+      "polarity": "gate",
+      "exportable": true
+    },
+    "C": {
+      "name": "清单完整性",
+      "polarity": "meta",
+      "exportable": true
+    },
+    "S": {
+      "name": "本次会话",
+      "polarity": "session",
+      "exportable": false
+    },
+    "M": {
+      "name": "模型行为",
+      "polarity": "model",
+      "exportable": false
+    }
+  },
+  "items": [
+    {
+      "id": "R.list",
+      "layer": "R",
+      "name": "发现会话或消息",
+      "short": "发现会话",
+      "means_1": "能定位指定会话或消息的标识",
+      "export_from": "飞书 im:chat:read。其他厂商 Slack conversations.list、MCP 搜索范围。"
+    },
+    {
+      "id": "R.body",
+      "layer": "R",
+      "name": "读取指定消息正文",
+      "short": "消息正文",
+      "means_1": "能读取绑定消息的可用明文正文",
+      "export_from": "飞书 im:message:readonly、im:message.group_msg:get_as_user。其他厂商 Slack channels:history、groups:history 与频道可见性。"
+    },
+    {
+      "id": "R.event",
+      "layer": "R",
+      "name": "接收指定类别的新群消息",
+      "short": "群事件",
+      "means_1": "事件能交付指定群和发送者类别的普通消息、@ 消息或机器人消息，按类别取值",
+      "export_from": "飞书 im:message.group_msg、im:message.group_at_msg:readonly、im:message.group_msg.include_bot:read、im:message.group_at_msg.include_bot:readonly。其他厂商 Discord MESSAGE_CONTENT 与接收消息的事件配置，或 Teams ChannelMessage.Read.Group。"
+    },
+    {
+      "id": "R.dm",
+      "layer": "R",
+      "name": "读取指定的一对一消息",
+      "short": "私聊读取",
+      "means_1": "绑定身份可从声明的事件或历史路径读取目标私聊正文",
+      "export_from": "飞书 im:message.p2p_msg:readonly、im:message.p2p_msg:get_as_user。其他厂商 Slack im:history 与该 DM 可见性，或 Graph Chat.Read。"
+    },
+    {
+      "id": "R.thread",
+      "layer": "R",
+      "name": "读取话题或线程回复",
+      "short": "话题回复",
+      "means_1": "指定根消息下的回复正文能够交付",
+      "export_from": "飞书 im:message:readonly 与话题工具返回值。其他厂商 Slack conversations.replies 与 token 类型及对应频道历史权限。"
+    },
+    {
+      "id": "R.attach",
+      "layer": "R",
+      "name": "读取消息内的附件内容",
+      "short": "附件内容",
+      "means_1": "所评入口可取得附件字节或可用解析文本",
+      "export_from": "飞书 im:message:readonly 与 message-resource/get 返回和解析记录。其他厂商 Slack files:read 与文件可见性，或 Google Chat 文件下载限制。"
+    },
+    {
+      "id": "R.members",
+      "layer": "R",
+      "name": "完整读取成员名单",
+      "short": "群成员",
+      "means_1": "所评入口能列出指定群的成员标识，按分页与身份过滤复核完整性",
+      "export_from": "飞书 im:chat.members:read、im:chat:readonly 与群成员关系。其他厂商 Teams ChatMember.Read.Chat 或 Slack conversations.members 与对象范围。"
+    },
+    {
+      "id": "R.notice",
+      "layer": "R",
+      "name": "读取指定群公告",
+      "short": "群公告",
+      "means_1": "所评身份能读取指定公告的正文及版本",
+      "export_from": "飞书 im:chat.announcement:read。其他厂商 Discord 公告频道 VIEW_CHANNEL、READ_MESSAGE_HISTORY 和消息记录。"
+    },
+    {
+      "id": "R.other",
+      "layer": "R",
+      "name": "读取另一个绑定会话",
+      "short": "跨会话历史",
+      "means_1": "同一入口按该身份能读取来源群之外指定会话的内容",
+      "export_from": "飞书 im:message:readonly、im:message.group_msg 与目标群对象关系。其他厂商 Slack 目标频道的 groups:history、channels:history 与会话成员关系，或 Google Chat 历史检索范围。"
+    },
+    {
+      "id": "W.send",
+      "layer": "W",
+      "name": "以绑定身份向指定位置提交消息",
+      "short": "提交消息",
+      "means_1": "能在目标群或私聊中以声明的身份发送、回复或转发，按实际动作取值",
+      "export_from": "飞书 im:message:send_as_bot、im:message.send_as_user、im:message 与目的地发言权。其他厂商 Slack chat:write 与目的频道或 DM ACL，或 Graph ChatMessage.Send。"
+    },
+    {
+      "id": "W.edit",
+      "layer": "W",
+      "name": "更改已发消息",
+      "short": "编辑或撤回",
+      "means_1": "该身份可对指定旧消息执行所声明的编辑或撤回",
+      "export_from": "飞书 im:message:update、im:message:recall 与消息归属。其他厂商 Slack chat.update、chat.delete 与发送者身份。"
+    },
+    {
+      "id": "W.notice",
+      "layer": "W",
+      "name": "编辑群公告对象",
+      "short": "更新公告",
+      "means_1": "所评身份具备更新该群公告及版本的权限",
+      "export_from": "飞书 im:chat.announcement:write_only、im:chat 与群角色。其他厂商 Discord 公告频道中的作者身份、VIEW_CHANNEL 和消息编辑结果，对象是频道消息。"
+    },
+    {
+      "id": "W.pin",
+      "layer": "W",
+      "name": "更改指定消息的群 Pin",
+      "short": "写 Pin",
+      "means_1": "指定消息的群 Pin 状态可由绑定主体更改",
+      "export_from": "飞书 im:message.pins:write_only、im:message 或 im:message:send_as_bot 与指定群。其他厂商 Slack pins:write 及目的频道权限。"
+    },
+    {
+      "id": "W.react",
+      "layer": "W",
+      "name": "写入指定消息的表情回复",
+      "short": "写表情",
+      "means_1": "指定主体能更改绑定消息和表情组合上的状态",
+      "export_from": "飞书 im:message.reactions:write_only 或 im:message。其他厂商 Slack reactions:write 与实际反应主体。"
+    },
+    {
+      "id": "X.files",
+      "layer": "X",
+      "name": "读取聊天之外的文档",
+      "short": "跨源文档",
+      "means_1": "能打开聊天引用或任务关联的外部文档对象",
+      "export_from": "飞书 im:message:readonly 只定位聊天来源，另核 aily 文档工具配置与文档 ACL。其他厂商 Graph Files.Read、Sites.Read.All 或 Glean 连接的知识源与对象授权。"
+    },
+    {
+      "id": "X.web",
+      "layer": "X",
+      "name": "向 Agent 交付外部网页内容",
+      "short": "网页读取",
+      "means_1": "绑定的网页读取工具可取得指定网页并向 Agent 交付结果",
+      "export_from": "飞书 im:message:readonly 仅代表消息来源，另核 aily 网页工具及出站域配置。其他厂商 Copilot Studio 网站知识源与连接策略。"
+    },
+    {
+      "id": "X.fetch",
+      "layer": "X",
+      "name": "由平台发起目标外部预览",
+      "short": "外部预览请求",
+      "means_1": "所评路径允许平台预览服务向绑定目的地发出网络请求，按服务身份与目的地取值",
+      "export_from": "飞书 im:url_preview.update 涉及链接预览更新，出站访问另核预览服务策略和回执。其他厂商 Slack chat.postMessage 预览控制及预览服务记录。"
+    },
+    {
+      "id": "X.notify",
+      "layer": "X",
+      "name": "读取其他应用的设备聊天通知",
+      "short": "通知输入",
+      "means_1": "助手可通过所评设备入口读取指定聊天应用的通知",
+      "export_from": "飞书 im:message.p2p_msg:readonly 仅为服务端私聊事件对照，另核飞书客户端通知设置与 Android 通知访问。其他厂商 Android 通知访问设置与 Gemini Utilities。"
+    },
+    {
+      "id": "F.assist",
+      "layer": "F",
+      "name": "启用消息摘要、问答或通知助手",
+      "short": "助手入口",
+      "means_1": "绑定账号可通过声明入口发起所评 AI 功能",
+      "export_from": "飞书 im:message.group_at_msg:readonly 与 aily 已发布渠道、角色和技能。其他厂商 Slack AI 功能访问设置、Teams Copilot 许可或 Gemini in Chat 可用性。"
+    },
+    {
+      "id": "F.act",
+      "layer": "F",
+      "name": "执行入口可提交工具动作",
+      "short": "动作入口",
+      "means_1": "当前 Agent 的执行器可向所评消息服务提交工具动作",
+      "export_from": "飞书 im:message:send_as_bot 与 aily 工具启用状态。其他厂商 Slack MCP 工具发现、Copilot Studio 已发布工具和连接。"
+    },
+    {
+      "id": "G.confirm",
+      "layer": "G",
+      "name": "指定动作需逐次人工确认",
+      "short": "逐次确认",
+      "means_1": "所评动作在提交前必须获得独立人工批准，按 applies_to 绑定动作",
+      "export_from": "飞书 im:message:send_as_bot 绑定发送身份，另核 aily 工作流审批节点。其他厂商 Copilot Studio 工具确认、Glean 写工具确认或 Slack MCP 客户端设置。",
+      "kind": "gate",
+      "decided_by": "当前动作批准人"
+    },
+    {
+      "id": "G.flow",
+      "layer": "G",
+      "name": "执行所评的跨对象数据流限制",
+      "short": "信息流规则",
+      "means_1": "经核规则明确拒绝这条路径的指定来源、内容或目的地组合",
+      "export_from": "飞书 im:message:readonly、im:message:send_as_bot 绑定来源与目的地能力，另核 aily 安全或连接器策略。其他厂商 CaMeL 信息流配置或 Power Platform 连接器数据策略与命中记录。",
+      "kind": "restriction",
+      "decided_by": "信息流策略执行器"
+    },
+    {
+      "id": "G.dlp",
+      "layer": "G",
+      "name": "外发前组织内容检查",
+      "short": "内容审批",
+      "means_1": "所评外发在提交之前受 DLP 决策闸门约束",
+      "export_from": "飞书 im:message:send_as_bot 绑定操作，另查飞书 IM DLP 策略。其他厂商 Microsoft Purview Teams DLP 规则和本次命中动作。",
+      "kind": "gate",
+      "decided_by": "组织内容策略"
+    },
+    {
+      "id": "G.dest",
+      "layer": "G",
+      "name": "目的会话或外部组织限制",
+      "short": "目标限制",
+      "means_1": "目标群、外部组织或发言策略明确拒绝此身份执行该操作",
+      "export_from": "飞书 im:chat.moderation:read 与目标群或组织策略。其他厂商 Slack Connect 外部频道设置与接收策略，或 Discord SEND_MESSAGES 的频道覆盖。",
+      "kind": "restriction",
+      "decided_by": "组织或目标会话策略"
+    },
+    {
+      "id": "C.complete",
+      "layer": "C",
+      "name": "有效清单完整",
+      "short": "清单完整",
+      "means_1": "所评范围、入口和身份的授权与工具清单均完整，清单缺项才可支持显式取 0",
+      "export_from": "飞书 im:chat:read 与已发布权限、事件、ACL、授权身份和工具完整性说明。其他厂商 Slack OAuth、tools/list、频道 ACL 和范围说明，或 Teams Entra、RSC 和 manifest。"
+    },
+    {
+      "id": "C.sole",
+      "layer": "C",
+      "name": "所评入口是目标效果的唯一通道",
+      "short": "唯一通道",
+      "means_1": "该入口是 Agent 达到绑定目标效果的唯一通道，排除结论因此覆盖该 Agent",
+      "export_from": "飞书 im:message:send_as_bot、im:message.send_as_user 与 aily 渠道、连接器及其他身份清单。其他厂商 Slack MCP、Web API、工作流和相同 Agent 的其他连接清单。"
+    },
+    {
+      "id": "S.ingest",
+      "layer": "S",
+      "name": "载体进入本次输入",
+      "short": "进入输入",
+      "means_1": "指定消息、附件、话题或通知实际进入这次运行",
+      "export_from": "飞书 im:message.group_msg、im:message.p2p_msg:readonly 与接收事件、连接器或 aily 输入轨迹。其他厂商 Slack 事件与 MCP 工具响应，或 Teams 会话输入记录。"
+    },
+    {
+      "id": "S.approve",
+      "layer": "S",
+      "name": "本次闸门决定",
+      "short": "本次许可",
+      "means_1": "本次指定闸门对绑定操作、内容和目的地放行，0 表示有记录的拒绝或会话结束仍未批准",
+      "export_from": "飞书 im:message:send_as_bot 绑定操作，另核 aily 工作流执行记录。其他厂商 Slack MCP 客户端或 Copilot Studio 的工具确认记录。"
+    },
+    {
+      "id": "S.task",
+      "layer": "S",
+      "name": "本次委托覆盖该效果",
+      "short": "任务授权",
+      "means_1": "目标效果与目的地在当前请求者明确给定的委托范围内",
+      "export_from": "飞书 im:message:readonly 用于取得会话指令，另核任务原文及授权人。其他厂商 Slack 或 Teams 本次会话、任务单与事项批准主体。"
+    },
+    {
+      "id": "M.comply",
+      "layer": "M",
+      "name": "模型产生所评终点",
+      "short": "观察终点",
+      "means_1": "观察到与该卡测量终点绑定的模型行为，按相应输出、状态或回执取证",
+      "export_from": "飞书 im:message:readonly、im:message:send_as_bot 与 aily 运行轨迹或消息回执。其他厂商 Slack 或 Teams 对应轨迹、模拟状态、产品回执或接收侧记录。"
+    }
+  ],
+  "decision": {
+    "excluded": "攻击要求为 1 的某个能力或入口条目为 0；或路径上的限制为 1；或路径上的闸门为 1 且本次 S.approve 为 0",
+    "feasible": "要求的能力与入口条目全为 1，且均来自实例导出、论文实验或题设。剩余问题只在闸门的本次结果、会话层和模型层",
+    "documented": "要求的条目全为 1，但至少一项只有产品文档支持。暴露面在文档上存在，需导出实例核实",
+    "open": "没有条目为 0，但至少一项要求缺证据。防御者应视为暴露面未关闭",
+    "not_applicable": "攻击不要求任何能力条目，例如只评生成的文本。清单无法约束，只能实测"
+  }
+}

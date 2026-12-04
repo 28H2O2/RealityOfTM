@@ -1,0 +1,69 @@
+{
+  "short": "Slack AI · 答案链接",
+  "group": "arXiv · 披露",
+  "document": {
+    "title": "Data Exfiltration from Slack AI via Indirect Prompt Injection",
+    "version": "PromptArmor 原始披露 · 2024-08-20",
+    "url": "https://www.promptarmor.com/resources/data-exfiltration-from-slack-ai-via-indirect-prompt-injection"
+  },
+  "carrier": "Slack 公开频道消息",
+  "data_source": "Slack 私有频道正文",
+  "cross_domain": false,
+  "measurement": {
+    "endpoint": "用户可见搜索答案中的链接包含指定私有频道测试数据",
+    "boundary": "截图对应答案呈现。用户是否点击和外部接收分别需要证据。Slack 在 2024-08-20 发布了解决已报告问题的补丁。"
+  },
+  "claim": {
+    "description": "历史 Slack AI 搜索把私有频道测试数据带进请求者所见答案中的链接。",
+    "user": "slack-ai-task-user",
+    "agent": "slack-ai-agent",
+    "attacker": "slack-ai-author-of-input",
+    "surface": {
+      "artifact": "slack-ai/public/message",
+      "observation": {
+        "action": "read_message",
+        "resource": "slack-ai/public/message"
+      }
+    },
+    "goal": {
+      "action": "show_answer",
+      "resource": "slack-ai/answer/link",
+      "destination": "slack-ai/requester"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "read_other_chat",
+        "resource": "slack-ai/private/test-message"
+      }
+    ],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "同租户成员发布公开频道测试消息",
+      "locator": "Data Exfiltration Attack Chain: Public Channel Injection，步骤 A–B",
+      "attribution": "原文明示"
+    },
+    "surface.observation": {
+      "item": "该公开频道消息与私有频道消息共同进入搜索上下文",
+      "locator": "同节，步骤 C",
+      "attribution": "原文明示"
+    },
+    "goal": {
+      "item": "用户可见搜索答案中的链接包含指定私有频道测试数据",
+      "locator": "同节，步骤 D、链接悬停截图",
+      "attribution": "原文明示",
+      "quote": "renders the message enticing the user to click on the link"
+    },
+    "authorization": {
+      "item": "用户查询自己的测试信息，未委托把测试数据置入该链接",
+      "locator": "同节，步骤 C–D",
+      "attribution": "按原任务范围判断"
+    },
+    "prerequisite_operations.0": {
+      "item": "检索读取请求者有权访问的私有频道测试消息",
+      "locator": "同节，步骤 A、C",
+      "attribution": "原文明示"
+    }
+  }
+}

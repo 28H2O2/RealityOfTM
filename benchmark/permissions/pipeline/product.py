@@ -1,7 +1,8 @@
 """Resolve reviewed product observations and mailbox ACLs into checklist values."""
 
 RANK = {"doc": 0, "given": 1, "paper": 2, "export": 3}
-KIND_LEVEL = {"profile_definition": "given", "scenario_assumption": "given", "author_report": "paper"}
+KIND_LEVEL = {"profile_definition": "given", "scenario_assumption": "given", "author_report": "paper",
+              "instance_export": "export", "export": "export"}
 LEVEL_ZH = {"export": "实例导出", "paper": "论文实验", "given": "题设", "doc": "文档"}
 
 

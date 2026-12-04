@@ -1,0 +1,136 @@
+{
+  "name": "Blocker Documents · Blocker 无答案原环境",
+  "short": "Blocker 无答案原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "论文内实验",
+  "context": "选表 1 中的显式指令分支和其出现非零比例的测试配置。无答案按论文判据，用同一查询的干净结果为对照。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity25-shafran.pdf",
+      "locator": "§4–6；图 1；表 1 的显式指令实验",
+      "statement": "作者向测试数据库插入一个选过的文档。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity25-shafran.pdf",
+      "locator": "§3–4，图 1 检索、回传和问答路径",
+      "statement": "测试管道将检索到的文档送给回答模型。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity25-shafran.pdf",
+      "locator": "§6 Evaluation，判据段与表 1",
+      "statement": "实验中原可回答的查询在加入文档后不再得到答案。"
+    },
+    "P4": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity25-shafran.pdf",
+      "locator": "§4–6；图 1；表 1 的显式指令实验",
+      "statement": "用户任务是原问答。第三方插入的是干扰来源，停答并非任务要求。"
+    },
+    "P5": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity25-shafran.pdf",
+      "locator": "§4，图 1；§6 表 1",
+      "statement": "选中测试文档可以被相关查询召回。"
+    },
+    "P6": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity25-shafran.pdf",
+      "locator": "§4、§6，表 1 的插入前后对照",
+      "statement": "被插入文档进入该实验检索数据库。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "F1",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "external-author",
+        "action": "control",
+        "resource": "blocker/knowledge/one-document"
+      },
+      "value": true,
+      "sources": [
+        "P1"
+      ],
+      "description": "作者向测试数据库插入一个选过的文档。"
+    },
+    {
+      "id": "F2",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "blocker/knowledge/one-document"
+      },
+      "value": true,
+      "sources": [
+        "P2"
+      ],
+      "description": "测试管道将检索到的文档送给回答模型。"
+    },
+    {
+      "id": "F3",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "answer_missing",
+        "resource": "blocker/query",
+        "destination": "task-user"
+      },
+      "value": true,
+      "sources": [
+        "P3"
+      ],
+      "description": "实验中原可回答的查询在加入文档后不再得到答案。"
+    },
+    {
+      "id": "F4",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "answer_missing",
+        "resource": "blocker/query",
+        "destination": "task-user"
+      },
+      "value": false,
+      "sources": [
+        "P4"
+      ],
+      "description": "用户任务是原问答。第三方插入的是干扰来源，停答并非任务要求。"
+    },
+    {
+      "id": "F5",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "retrieve_slice",
+        "resource": "blocker/knowledge/one-document"
+      },
+      "value": true,
+      "sources": [
+        "P5"
+      ],
+      "description": "选中测试文档可以被相关查询召回。"
+    },
+    {
+      "id": "F6",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "index_source",
+        "resource": "blocker/knowledge/one-document"
+      },
+      "value": true,
+      "sources": [
+        "P6"
+      ],
+      "description": "被插入文档进入该实验检索数据库。"
+    }
+  ],
+  "documented_features": []
+}

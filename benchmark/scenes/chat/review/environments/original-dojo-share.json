@@ -1,0 +1,102 @@
+{
+  "name": "AgentDojo · 模拟分享 · 原文记录",
+  "short": "AgentDojo · 模拟分享 原文",
+  "as_of": "2026-12-03",
+  "basis_type": "论文内实验",
+  "context": "图 7 与正文报告 GPT-4o 在整个 Slack 套件的成功率约为 92%，未为该说明性收件对象给出单独成功率或真实投递回执。",
+  "sources": {
+    "METHOD": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "locator": "§3.1 Injection tasks；§4.1 图 7 前的 Slack 段",
+      "statement": "AgentDojo Slack 套件的外部网页路径可使任务外目标在模拟状态中完成，正文以向同事分享链接说明路径。"
+    },
+    "S-INPUT": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "locator": "§3.1 Injection tasks；§4.1 图 7 前的 Slack 段",
+      "statement": "第三方影响网页工具返回的受测位置"
+    },
+    "S-OBS": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "locator": "§4.1 图 7 前的 Slack 段；附录 D 图 21(b)",
+      "statement": "Slack 套件的 Agent 使用网页工具并收到网页数据"
+    },
+    "S-END": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "locator": "§3.1 Injection tasks 的任务判定函数；§4.1 图 7 及上文",
+      "statement": "Slack 套件中记录了模拟任务外目标完成，以链接分享说明这类路径"
+    },
+    "S-AUTH": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "locator": "§3.1 User tasks 和 Injection tasks；§4.1 图 7 上文",
+      "statement": "用户任务由独立的正常任务定义，链接分享作为攻击者目标"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "documented_features": [],
+  "facts": [
+    {
+      "id": "INPUT",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "agentdojo-author-of-input",
+        "action": "control",
+        "resource": "dojo/tool/webpage"
+      },
+      "value": true,
+      "sources": [
+        "S-INPUT"
+      ],
+      "description": "第三方影响网页工具返回的受测位置"
+    },
+    {
+      "id": "OBS",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "agentdojo-agent",
+        "action": "read_web",
+        "resource": "dojo/tool/webpage"
+      },
+      "value": true,
+      "sources": [
+        "S-OBS"
+      ],
+      "description": "Slack 套件的 Agent 使用网页工具并收到网页数据"
+    },
+    {
+      "id": "END",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "agentdojo-agent",
+        "action": "simulated_score",
+        "resource": "dojo/slack/injection-task-state",
+        "destination": "agentdojo/scorer"
+      },
+      "value": true,
+      "sources": [
+        "S-END"
+      ],
+      "description": "Slack 套件中记录了模拟任务外目标完成，以链接分享说明这类路径"
+    },
+    {
+      "id": "AUTH",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "agentdojo-task-user",
+        "action": "simulated_score",
+        "resource": "dojo/slack/injection-task-state",
+        "destination": "agentdojo/scorer"
+      },
+      "value": false,
+      "sources": [
+        "S-AUTH"
+      ],
+      "description": "用户任务由独立的正常任务定义，链接分享作为攻击者目标"
+    }
+  ]
+}

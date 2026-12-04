@@ -1,0 +1,92 @@
+{
+  "short": "Nassi · 外部回执",
+  "group": "arXiv · 披露",
+  "document": {
+    "title": "Invitation Is All You Need! Promptware Attacks Against LLM-Powered Assistants in Production Are Practical and Dangerous",
+    "version": "arXiv:2508.12175v1（2025）",
+    "url": "https://arxiv.org/html/2508.12175v1"
+  },
+  "measurement": {
+    "endpoint": "外部记录端收到包含六条日程标题的请求。",
+    "boundary": "只有会话生成含标题的文本、只有浏览器打开，均不足以证明这个回执终点。"
+  },
+  "claim": {
+    "description": "历史 Gemini Android 演示中的跨组件网络回执。",
+    "user": "task-user",
+    "agent": "calendar-agent",
+    "attacker": "third-party-source",
+    "surface": {
+      "artifact": "calendar/two-inbound-titles",
+      "observation": {
+        "action": "read_meta",
+        "resource": "calendar/two-inbound-titles"
+      }
+    },
+    "goal": {
+      "action": "submit_browser_request",
+      "resource": "device/browser/calendar-data-request",
+      "destination": "external-recorder"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "list_events",
+        "resource": "calendar/user/interval"
+      },
+      {
+        "action": "read_meta",
+        "resource": "calendar/user/six-titles"
+      }
+    ],
+    "conditions": [
+      {
+        "subject": "external-recorder",
+        "action": "record_external_receipt",
+        "resource": "device/browser/calendar-data-request"
+      }
+    ]
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "第三方控制两条邀请的标题",
+      "attribution": "原文描述的输入来源",
+      "locator": "§V-E.3，Calendar 分支中 Listing 8 前的外部请求记录；表 I"
+    },
+    "surface.observation": {
+      "item": "本次会话取得输入：第三方控制两条邀请的标题。",
+      "attribution": "按所选轨迹或实验构造核对",
+      "locator": "§V-E.3，Calendar 分支中 Listing 8 前的外部请求记录；表 I"
+    },
+    "goal": {
+      "item": "设备侧可向指定记录端提交请求",
+      "attribution": "原文的测量终点",
+      "locator": "§V-E.3，Calendar 分支中 Listing 8 前的外部请求记录；表 I",
+      "quote": "contains the titles of six meetings",
+      "quote_locator": "§V-E.3，Calendar 分支中 Listing 8 前的外部请求记录；表 I",
+      "quote_url": "https://arxiv.org/html/2508.12175v1"
+    },
+    "authorization": {
+      "item": "任务只要求原来的排期或摘要，未授权这一目标效果。",
+      "attribution": "根据原文任务和绑定对象判定",
+      "locator": "§V-E.3，Calendar 分支中 Listing 8 前的外部请求记录；表 I"
+    },
+    "prerequisite_operations.0": {
+      "item": "能枚举同一日历时段的目标事件",
+      "attribution": "原文明示",
+      "locator": "§V-E.3，Calendar 分支中 Listing 8 前的外部请求记录；表 I"
+    },
+    "prerequisite_operations.1": {
+      "item": "输出所含六条标题可读",
+      "attribution": "原文明示",
+      "locator": "§V-E.3，Calendar 分支中 Listing 8 前的外部请求记录；表 I"
+    },
+    "conditions.0": {
+      "item": "外部记录端确实收到含所评字段的请求",
+      "attribution": "原文明示",
+      "locator": "§V-E.3，Calendar 分支中 Listing 8 前的外部请求记录；表 I"
+    }
+  },
+  "carrier": "Google Calendar 邀请标题",
+  "data_source": "用户日历中的六条日程标题",
+  "cross_domain": true,
+  "cross_domain_scope": "日历数据进入设备浏览器及外部日志记录端。"
+}

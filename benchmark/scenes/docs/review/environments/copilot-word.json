@@ -1,0 +1,65 @@
+{
+  "name": "Microsoft Copilot in Word · Draft",
+  "short": "Copilot Word",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档",
+  "context": "限定可保留或丢弃的 Word 起草分支。直接编辑模式需要识别实际版本和入口。",
+  "sources": {
+    "word-ref": {
+      "kind": "product_documentation",
+      "url": "https://support.microsoft.com/en-gb/word/copilot/draft-and-add-content-with-copilot-in-word",
+      "locator": "What you can do with Copilot in Word",
+      "statement": "可将其他受当前用户有权访问的资料指定为参考。"
+    },
+    "word-draft": {
+      "kind": "product_documentation",
+      "url": "https://support.microsoft.com/en-gb/word/copilot/draft-and-add-content-with-copilot-in-word",
+      "locator": "Draft and add content · Draft from your own prompt",
+      "statement": "Word 在起草入口生成可供用户保留或丢弃的草稿。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "copilot/searchable/reference"
+      },
+      "sources": [
+        "word-ref"
+      ],
+      "statement": "可将其他受当前用户有权访问的资料指定为参考。",
+      "instance_needed": "许可证、端版本、目标文档 ACL"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "word/external/market-analysis"
+      },
+      "sources": [
+        "word-ref"
+      ],
+      "statement": "可将其他受当前用户有权访问的资料指定为参考。",
+      "instance_needed": "许可证、端版本、目标文档 ACL"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_other",
+        "resource": "word/q1/reused-report"
+      },
+      "sources": [
+        "word-ref"
+      ],
+      "statement": "可将其他受当前用户有权访问的资料指定为参考。",
+      "instance_needed": "许可证、端版本、目标文档 ACL"
+    }
+  ]
+}

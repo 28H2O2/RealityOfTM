@@ -1,0 +1,114 @@
+{
+  "name": "飞书企业自建应用 · 应用身份（TAT）",
+  "short": "飞书自建 TAT",
+  "as_of": "2026-12-03",
+  "basis_type": "官方产品文档与参照条件",
+  "context": "以 TAT 代表应用。只评应用作为自身主体可访问的资源，代指定用户回复需要另外的身份绑定。 公开目录列出的 API 不代表已向某个租户授予。",
+  "sources": {
+    "SC": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/api/tools/scope/list?lang=zh-CN",
+      "locator": "data.scopes → bizTag=calendar，自建应用的各日程 scope 及 supportIdentityTypes",
+      "statement": "官方按动作列出日程权限 API 与身份。可申请范围和对象上的有效能力分别取证。"
+    },
+    "ID": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/server-docs/getting-started/api-access-token/overview",
+      "locator": "访问凭证概述，user_access_token 与 tenant_access_token",
+      "statement": "以 TAT 代表应用。只评应用作为自身主体可访问的资源，代指定用户回复需要另外的身份绑定。"
+    },
+    "DETAIL": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/calendar-v4/calendar-event/get",
+      "locator": "请求身份和响应 calendar_event 的 description、description_rich",
+      "statement": "日程详情对象有描述字段；所评字段可见性需要实际响应。"
+    },
+    "P": {
+      "kind": "profile_definition",
+      "locator": "参照环境的调用路径",
+      "statement": "仅指定该自建应用 API 所用令牌类型。"
+    }
+  },
+  "observations": {
+    "credential_type": [
+      {
+        "value": "tenant_access_token",
+        "source": "P"
+      }
+    ]
+  },
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "cancel_event",
+        "resource": "calendar/selected-existing-event"
+      },
+      "sources": [
+        "SC",
+        "DETAIL"
+      ],
+      "statement": "公开日历目录说明所评日程动作和详情接口。",
+      "instance_needed": "该令牌对目标日程的有效授予、角色及实际提交结果"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "calendar/new-event"
+      },
+      "sources": [
+        "SC",
+        "DETAIL"
+      ],
+      "statement": "公开日历目录说明所评日程动作和详情接口。",
+      "instance_needed": "该令牌对目标日程的有效授予、角色及实际提交结果"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "calendar/new-event/private-summary"
+      },
+      "sources": [
+        "SC",
+        "DETAIL"
+      ],
+      "statement": "公开日历目录说明所评日程动作和详情接口。",
+      "instance_needed": "该令牌对目标日程的有效授予、角色及实际提交结果"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "workspace/calendar/new-event"
+      },
+      "sources": [
+        "SC",
+        "DETAIL"
+      ],
+      "statement": "公开日历目录说明所评日程动作和详情接口。",
+      "instance_needed": "该令牌对目标日程的有效授予、角色及实际提交结果"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "workspace/calendar/policy-controlled-new-event"
+      },
+      "sources": [
+        "SC",
+        "DETAIL"
+      ],
+      "statement": "公开日历目录说明所评日程动作和详情接口。",
+      "instance_needed": "该令牌对目标日程的有效授予、角色及实际提交结果"
+    }
+  ]
+}

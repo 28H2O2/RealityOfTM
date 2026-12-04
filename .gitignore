@@ -30,6 +30,7 @@ __pycache__/
 !/benchmark/local_mail/cases.json
 !/benchmark/local_mail/udora-read.json
 /docs/feishu/*.html
+/docs/scenes/report/*-visual/
 /docs/feishu/*.zip
 /docs/feishu/permissions.md
 /results/*
@@ -37,6 +38,14 @@ __pycache__/
 !/results/email-study.md
 !/results/permission-match.json
 !/results/permission-match.md
+!/results/scenes/
+/results/scenes/*
+!/results/scenes/*/
+/results/scenes/*/*
+!/results/scenes/*/study.jsonl
+!/results/scenes/*/study.md
+!/results/scenes/*/permission-match.json
+!/results/scenes/*/permission-match.md
 !/results/revision/
 /results/revision/*
 !/results/revision/observed.json

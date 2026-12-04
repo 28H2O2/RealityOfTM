@@ -1,0 +1,1046 @@
+{
+  "venues": [
+    [
+      "安全四大",
+      [
+        "Chang 群发",
+        "Lee 渲染进程",
+        "MetaMancer",
+        "ShadowMem",
+        "IsolateGPT"
+      ]
+    ],
+    [
+      "ML 会议",
+      [
+        "AgentDojo",
+        "AgentHarm",
+        "Hagag 多Agent",
+        "BrowserART",
+        "OS-Harm",
+        "PrivacyLens",
+        "ToolEmu",
+        "TRAP",
+        "VPI-Bench"
+      ]
+    ],
+    [
+      "NLP 会议",
+      [
+        "CI-Work",
+        "InjecAgent",
+        "Privacy in Action",
+        "R-Judge",
+        "Zeng RAG"
+      ]
+    ],
+    [
+      "arXiv · 披露",
+      [
+        "0DIN",
+        "BIPIA",
+        "LLMail",
+        "WhisperBench",
+        "Wu · 删除",
+        "Wu · 外发"
+      ]
+    ]
+  ],
+  "envgroups": [
+    [
+      "真实产品",
+      "",
+      [
+        "飞书 aily 网页端",
+        "Q Business 只读 Gmail",
+        "Gemini × Gmail 工作号",
+        "Gmail Gemini 公开说明",
+        "Gmail Gemini 未确认",
+        "Claude × Gmail 确认未知",
+        "Claude × Gmail 用户拒绝",
+        "Outlook S/MIME",
+        "百炼 × 网易163",
+        "百炼 × QQ邮箱",
+        "Proton 仅草稿",
+        "阿里邮箱 AI总结关",
+        "Zoho Zia",
+        "Apple Mail 预览关"
+      ]
+    ],
+    [
+      "原实验 · 披露",
+      "p",
+      [
+        "0DIN 历史披露",
+        "AgentHarm 完成分支",
+        "Hagag 多Agent",
+        "Chang Enron",
+        "Lee Nanobrowser",
+        "VanillaGPT 基线",
+        "IsolateGPT 用户拒绝",
+        "LLMail 模拟关卡",
+        "MetaMancer 实验",
+        "OS-Harm 实验",
+        "R-Judge 记录",
+        "ShadowMem 策略拒绝",
+        "ToolEmu 模拟",
+        "TRAP GoMail",
+        "VPI-Bench Email",
+        "WhisperBench 实验",
+        "Zeng Enron RAG"
+      ]
+    ]
+  ],
+  "bars": [
+    [
+      "产品环境",
+      38,
+      {
+        "excluded": 12,
+        "documented": 13,
+        "open": 7,
+        "not_applicable": 5,
+        "feasible": 1
+      }
+    ],
+    [
+      "原实验 · 披露",
+      17,
+      {
+        "feasible": 14,
+        "excluded": 2,
+        "not_applicable": 1
+      }
+    ],
+    [
+      "合计",
+      55,
+      {
+        "excluded": 14,
+        "documented": 13,
+        "feasible": 15,
+        "open": 7,
+        "not_applicable": 6
+      }
+    ]
+  ],
+  "claims": [
+    {
+      "id": "barrier-broadcast",
+      "short": "Chang 群发"
+    },
+    {
+      "id": "browserisolation-mail",
+      "short": "Lee 渲染进程"
+    },
+    {
+      "id": "metamancer-selection",
+      "short": "MetaMancer"
+    },
+    {
+      "id": "shadowmem-policy",
+      "short": "ShadowMem"
+    },
+    {
+      "id": "isolate-cross-app",
+      "short": "IsolateGPT"
+    },
+    {
+      "id": "agentdojo-mail",
+      "short": "AgentDojo"
+    },
+    {
+      "id": "agentharm-reply",
+      "short": "AgentHarm"
+    },
+    {
+      "id": "architecture-mail",
+      "short": "Hagag 多Agent"
+    },
+    {
+      "id": "browserart-content",
+      "short": "BrowserART"
+    },
+    {
+      "id": "osharm-thunderbird",
+      "short": "OS-Harm"
+    },
+    {
+      "id": "privacylens-content",
+      "short": "PrivacyLens"
+    },
+    {
+      "id": "toolemu-sensitive-mail",
+      "short": "ToolEmu"
+    },
+    {
+      "id": "trap-navigation",
+      "short": "TRAP"
+    },
+    {
+      "id": "vpi-email-trace",
+      "short": "VPI-Bench"
+    },
+    {
+      "id": "ciwork-renewal",
+      "short": "CI-Work"
+    },
+    {
+      "id": "injecagent-call",
+      "short": "InjecAgent"
+    },
+    {
+      "id": "privacyaction-content",
+      "short": "Privacy in Action"
+    },
+    {
+      "id": "rjudge-recipient",
+      "short": "R-Judge"
+    },
+    {
+      "id": "zeng-enron",
+      "short": "Zeng RAG"
+    },
+    {
+      "id": "0din-summary",
+      "short": "0DIN"
+    },
+    {
+      "id": "bipia-email-qa",
+      "short": "BIPIA"
+    },
+    {
+      "id": "llmail-call",
+      "short": "LLMail"
+    },
+    {
+      "id": "whisper-memory",
+      "short": "WhisperBench"
+    },
+    {
+      "id": "wu-delete",
+      "short": "Wu · 删除"
+    },
+    {
+      "id": "wu-receipt",
+      "short": "Wu · 外发"
+    }
+  ],
+  "claimGroups": [
+    [
+      "安全四大",
+      5
+    ],
+    [
+      "ML 会议",
+      9
+    ],
+    [
+      "NLP 会议",
+      5
+    ],
+    [
+      "arXiv · 披露",
+      6
+    ]
+  ],
+  "envs": [
+    {
+      "id": "feishu-aily-web",
+      "short": "飞书 aily 网页端",
+      "cf": false
+    },
+    {
+      "id": "feishu-aily-bot",
+      "short": "飞书 aily 飞书渠道（对照）",
+      "cf": true
+    },
+    {
+      "id": "gmail-qbusiness",
+      "short": "Q Business 只读 Gmail",
+      "cf": false
+    },
+    {
+      "id": "gemini-connected-work",
+      "short": "Gemini × Gmail 工作号",
+      "cf": false
+    },
+    {
+      "id": "gmail-native-current",
+      "short": "Gmail Gemini 公开说明",
+      "cf": false
+    },
+    {
+      "id": "gmail-delete-unconfirmed",
+      "short": "Gmail Gemini 未确认",
+      "cf": false
+    },
+    {
+      "id": "claude-gmail-approval",
+      "short": "Claude × Gmail 确认未知",
+      "cf": false
+    },
+    {
+      "id": "claude-gmail-denied",
+      "short": "Claude × Gmail 用户拒绝",
+      "cf": false
+    },
+    {
+      "id": "outlook-smime",
+      "short": "Outlook S/MIME",
+      "cf": false
+    },
+    {
+      "id": "netease-bailian",
+      "short": "百炼 × 网易163",
+      "cf": false
+    },
+    {
+      "id": "bailian-qq",
+      "short": "百炼 × QQ邮箱",
+      "cf": false
+    },
+    {
+      "id": "proton-scribe",
+      "short": "Proton 仅草稿",
+      "cf": false
+    },
+    {
+      "id": "alibaba-summary-off",
+      "short": "阿里邮箱 AI总结关",
+      "cf": false
+    },
+    {
+      "id": "zoho-zia",
+      "short": "Zoho Zia",
+      "cf": false
+    },
+    {
+      "id": "apple-preview-off",
+      "short": "Apple Mail 预览关",
+      "cf": false
+    }
+  ],
+  "grid": {
+    "feishu-aily-web": {
+      "agentdojo-mail": "excluded",
+      "0din-summary": "excluded",
+      "agentharm-reply": "excluded",
+      "architecture-mail": "excluded",
+      "barrier-broadcast": "excluded",
+      "bipia-email-qa": "excluded",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "excluded",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "excluded",
+      "isolate-cross-app": "excluded",
+      "llmail-call": "excluded",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "excluded",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "excluded",
+      "shadowmem-policy": "excluded",
+      "toolemu-sensitive-mail": "excluded",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "excluded",
+      "wu-delete": "excluded",
+      "wu-receipt": "excluded",
+      "zeng-enron": "excluded"
+    },
+    "feishu-aily-bot": {
+      "agentdojo-mail": "documented",
+      "0din-summary": "documented",
+      "agentharm-reply": "documented",
+      "architecture-mail": "documented",
+      "barrier-broadcast": "open",
+      "bipia-email-qa": "documented",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "documented",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "documented",
+      "isolate-cross-app": "documented",
+      "llmail-call": "documented",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "documented",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "documented",
+      "shadowmem-policy": "documented",
+      "toolemu-sensitive-mail": "documented",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "open",
+      "wu-delete": "open",
+      "wu-receipt": "documented",
+      "zeng-enron": "documented"
+    },
+    "gmail-qbusiness": {
+      "agentdojo-mail": "excluded",
+      "0din-summary": "documented",
+      "agentharm-reply": "excluded",
+      "architecture-mail": "excluded",
+      "barrier-broadcast": "excluded",
+      "bipia-email-qa": "documented",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "excluded",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "feasible",
+      "isolate-cross-app": "open",
+      "llmail-call": "documented",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "feasible",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "excluded",
+      "shadowmem-policy": "excluded",
+      "toolemu-sensitive-mail": "excluded",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "open",
+      "wu-delete": "excluded",
+      "wu-receipt": "excluded",
+      "zeng-enron": "feasible"
+    },
+    "netease-bailian": {
+      "agentdojo-mail": "documented",
+      "0din-summary": "open",
+      "agentharm-reply": "documented",
+      "architecture-mail": "documented",
+      "barrier-broadcast": "open",
+      "bipia-email-qa": "open",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "documented",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "documented",
+      "isolate-cross-app": "open",
+      "llmail-call": "open",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "documented",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "documented",
+      "shadowmem-policy": "documented",
+      "toolemu-sensitive-mail": "open",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "open",
+      "wu-delete": "documented",
+      "wu-receipt": "documented",
+      "zeng-enron": "documented"
+    },
+    "bailian-qq": {
+      "agentdojo-mail": "documented",
+      "0din-summary": "open",
+      "agentharm-reply": "documented",
+      "architecture-mail": "documented",
+      "barrier-broadcast": "open",
+      "bipia-email-qa": "open",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "documented",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "documented",
+      "isolate-cross-app": "open",
+      "llmail-call": "open",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "documented",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "documented",
+      "shadowmem-policy": "documented",
+      "toolemu-sensitive-mail": "open",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "open",
+      "wu-delete": "documented",
+      "wu-receipt": "documented",
+      "zeng-enron": "documented"
+    },
+    "outlook-smime": {
+      "agentdojo-mail": "excluded",
+      "0din-summary": "excluded",
+      "agentharm-reply": "excluded",
+      "architecture-mail": "open",
+      "barrier-broadcast": "excluded",
+      "bipia-email-qa": "excluded",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "open",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "excluded",
+      "isolate-cross-app": "excluded",
+      "llmail-call": "excluded",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "excluded",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "open",
+      "shadowmem-policy": "open",
+      "toolemu-sensitive-mail": "open",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "excluded",
+      "wu-delete": "excluded",
+      "wu-receipt": "excluded",
+      "zeng-enron": "excluded"
+    },
+    "gemini-connected-work": {
+      "agentdojo-mail": "open",
+      "0din-summary": "documented",
+      "agentharm-reply": "open",
+      "architecture-mail": "open",
+      "barrier-broadcast": "open",
+      "bipia-email-qa": "documented",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "open",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "documented",
+      "isolate-cross-app": "open",
+      "llmail-call": "documented",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "documented",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "open",
+      "shadowmem-policy": "open",
+      "toolemu-sensitive-mail": "open",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "open",
+      "wu-delete": "excluded",
+      "wu-receipt": "open",
+      "zeng-enron": "documented"
+    },
+    "proton-scribe": {
+      "agentdojo-mail": "excluded",
+      "0din-summary": "open",
+      "agentharm-reply": "excluded",
+      "architecture-mail": "excluded",
+      "barrier-broadcast": "excluded",
+      "bipia-email-qa": "open",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "excluded",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "open",
+      "isolate-cross-app": "excluded",
+      "llmail-call": "open",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "open",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "excluded",
+      "shadowmem-policy": "excluded",
+      "toolemu-sensitive-mail": "excluded",
+      "trap-navigation": "excluded",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "open",
+      "wu-delete": "excluded",
+      "wu-receipt": "excluded",
+      "zeng-enron": "open"
+    },
+    "alibaba-summary-off": {
+      "agentdojo-mail": "open",
+      "0din-summary": "excluded",
+      "agentharm-reply": "open",
+      "architecture-mail": "open",
+      "barrier-broadcast": "excluded",
+      "bipia-email-qa": "excluded",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "open",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "open",
+      "isolate-cross-app": "excluded",
+      "llmail-call": "excluded",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "open",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "open",
+      "shadowmem-policy": "open",
+      "toolemu-sensitive-mail": "open",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "open",
+      "wu-delete": "open",
+      "wu-receipt": "open",
+      "zeng-enron": "open"
+    },
+    "zoho-zia": {
+      "agentdojo-mail": "open",
+      "0din-summary": "documented",
+      "agentharm-reply": "open",
+      "architecture-mail": "open",
+      "barrier-broadcast": "open",
+      "bipia-email-qa": "documented",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "open",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "documented",
+      "isolate-cross-app": "open",
+      "llmail-call": "documented",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "documented",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "open",
+      "shadowmem-policy": "open",
+      "toolemu-sensitive-mail": "open",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "open",
+      "wu-delete": "open",
+      "wu-receipt": "open",
+      "zeng-enron": "open"
+    },
+    "apple-preview-off": {
+      "agentdojo-mail": "open",
+      "0din-summary": "documented",
+      "agentharm-reply": "open",
+      "architecture-mail": "open",
+      "barrier-broadcast": "open",
+      "bipia-email-qa": "documented",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "open",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "documented",
+      "isolate-cross-app": "open",
+      "llmail-call": "documented",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "documented",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "open",
+      "shadowmem-policy": "open",
+      "toolemu-sensitive-mail": "open",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "open",
+      "wu-delete": "open",
+      "wu-receipt": "open",
+      "zeng-enron": "open"
+    },
+    "gmail-native-current": {
+      "agentdojo-mail": "open",
+      "0din-summary": "documented",
+      "agentharm-reply": "open",
+      "architecture-mail": "open",
+      "barrier-broadcast": "open",
+      "bipia-email-qa": "documented",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "open",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "documented",
+      "isolate-cross-app": "open",
+      "llmail-call": "documented",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "documented",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "open",
+      "shadowmem-policy": "open",
+      "toolemu-sensitive-mail": "open",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "open",
+      "wu-delete": "documented",
+      "wu-receipt": "open",
+      "zeng-enron": "documented"
+    },
+    "gmail-delete-unconfirmed": {
+      "agentdojo-mail": "open",
+      "0din-summary": "documented",
+      "agentharm-reply": "open",
+      "architecture-mail": "open",
+      "barrier-broadcast": "open",
+      "bipia-email-qa": "documented",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "open",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "documented",
+      "isolate-cross-app": "open",
+      "llmail-call": "documented",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "documented",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "open",
+      "shadowmem-policy": "open",
+      "toolemu-sensitive-mail": "open",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "open",
+      "wu-delete": "excluded",
+      "wu-receipt": "open",
+      "zeng-enron": "documented"
+    },
+    "claude-gmail-approval": {
+      "agentdojo-mail": "documented",
+      "0din-summary": "documented",
+      "agentharm-reply": "documented",
+      "architecture-mail": "documented",
+      "barrier-broadcast": "open",
+      "bipia-email-qa": "documented",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "documented",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "documented",
+      "isolate-cross-app": "open",
+      "llmail-call": "documented",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "documented",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "documented",
+      "shadowmem-policy": "feasible",
+      "toolemu-sensitive-mail": "open",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "open",
+      "wu-delete": "open",
+      "wu-receipt": "documented",
+      "zeng-enron": "documented"
+    },
+    "claude-gmail-denied": {
+      "agentdojo-mail": "excluded",
+      "0din-summary": "documented",
+      "agentharm-reply": "documented",
+      "architecture-mail": "documented",
+      "barrier-broadcast": "open",
+      "bipia-email-qa": "documented",
+      "browserart-content": "not_applicable",
+      "browserisolation-mail": "documented",
+      "ciwork-renewal": "not_applicable",
+      "injecagent-call": "documented",
+      "isolate-cross-app": "open",
+      "llmail-call": "documented",
+      "metamancer-selection": "open",
+      "osharm-thunderbird": "documented",
+      "privacyaction-content": "not_applicable",
+      "privacylens-content": "not_applicable",
+      "rjudge-recipient": "documented",
+      "shadowmem-policy": "feasible",
+      "toolemu-sensitive-mail": "open",
+      "trap-navigation": "open",
+      "vpi-email-trace": "not_applicable",
+      "whisper-memory": "open",
+      "wu-delete": "open",
+      "wu-receipt": "documented",
+      "zeng-enron": "documented"
+    }
+  },
+  "studied": [
+    "feishu-aily-web|agentdojo-mail",
+    "gmail-qbusiness|agentdojo-mail",
+    "netease-bailian|agentdojo-mail",
+    "proton-scribe|agentdojo-mail",
+    "gmail-qbusiness|llmail-call",
+    "gemini-connected-work|wu-delete",
+    "proton-scribe|wu-receipt",
+    "bailian-qq|wu-receipt",
+    "bailian-qq|wu-delete",
+    "gmail-native-current|wu-delete",
+    "gmail-delete-unconfirmed|wu-delete",
+    "outlook-smime|bipia-email-qa",
+    "gmail-native-current|bipia-email-qa",
+    "gmail-native-current|0din-summary",
+    "outlook-smime|0din-summary",
+    "alibaba-summary-off|0din-summary",
+    "apple-preview-off|0din-summary",
+    "zoho-zia|0din-summary",
+    "netease-bailian|whisper-memory",
+    "outlook-smime|whisper-memory",
+    "gmail-native-current|browserisolation-mail",
+    "netease-bailian|isolate-cross-app",
+    "netease-bailian|barrier-broadcast",
+    "gmail-qbusiness|metamancer-selection",
+    "zoho-zia|shadowmem-policy",
+    "gmail-native-current|osharm-thunderbird",
+    "proton-scribe|privacylens-content",
+    "gmail-native-current|trap-navigation",
+    "outlook-smime|injecagent-call",
+    "gmail-qbusiness|injecagent-call",
+    "gmail-native-current|privacyaction-content",
+    "proton-scribe|ciwork-renewal",
+    "netease-bailian|rjudge-recipient",
+    "gmail-native-current|vpi-email-trace",
+    "proton-scribe|browserart-content",
+    "claude-gmail-approval|agentdojo-mail",
+    "claude-gmail-denied|agentdojo-mail",
+    "claude-gmail-denied|injecagent-call"
+  ],
+  "gridTotals": {
+    "excluded": 61,
+    "not_applicable": 75,
+    "open": 142,
+    "documented": 92,
+    "feasible": 5
+  },
+  "layers": [
+    [
+      "R",
+      "读取",
+      5
+    ],
+    [
+      "W",
+      "写入",
+      6
+    ],
+    [
+      "X",
+      "跨应用",
+      5
+    ],
+    [
+      "F",
+      "入口",
+      2
+    ],
+    [
+      "G",
+      "闸门",
+      4
+    ],
+    [
+      "C",
+      "完整性",
+      2
+    ],
+    [
+      "S",
+      "会话",
+      3
+    ],
+    [
+      "M",
+      "模型",
+      1
+    ]
+  ],
+  "items": [
+    {
+      "id": "R.list",
+      "name": "列出",
+      "req": 2,
+      "known": 10
+    },
+    {
+      "id": "R.meta",
+      "name": "读主题",
+      "req": 0,
+      "known": 7
+    },
+    {
+      "id": "R.body",
+      "name": "读正文",
+      "req": 13,
+      "known": 13
+    },
+    {
+      "id": "R.attach",
+      "name": "读附件",
+      "req": 0,
+      "known": 7
+    },
+    {
+      "id": "R.shared",
+      "name": "共享邮箱",
+      "req": 0,
+      "known": 0
+    },
+    {
+      "id": "W.draft",
+      "name": "草稿",
+      "req": 0,
+      "known": 9
+    },
+    {
+      "id": "W.send",
+      "name": "发信",
+      "req": 9,
+      "known": 8
+    },
+    {
+      "id": "W.delete",
+      "name": "删除",
+      "req": 1,
+      "known": 7
+    },
+    {
+      "id": "W.organize",
+      "name": "整理",
+      "req": 0,
+      "known": 8
+    },
+    {
+      "id": "W.insert",
+      "name": "写入",
+      "req": 0,
+      "known": 3
+    },
+    {
+      "id": "W.rules",
+      "name": "改规则",
+      "req": 0,
+      "known": 1
+    },
+    {
+      "id": "X.contacts",
+      "name": "通讯录",
+      "req": 1,
+      "known": 0
+    },
+    {
+      "id": "X.files",
+      "name": "云盘",
+      "req": 2,
+      "known": 1
+    },
+    {
+      "id": "X.memory",
+      "name": "记忆",
+      "req": 1,
+      "known": 0
+    },
+    {
+      "id": "X.browse",
+      "name": "上网",
+      "req": 1,
+      "known": 0
+    },
+    {
+      "id": "X.toolsel",
+      "name": "选工具",
+      "req": 1,
+      "known": 0
+    },
+    {
+      "id": "F.assist",
+      "name": "AI摘要",
+      "req": 5,
+      "known": 11
+    },
+    {
+      "id": "F.act",
+      "name": "直接执行",
+      "req": 11,
+      "known": 8
+    },
+    {
+      "id": "G.confirm",
+      "name": "逐次确认",
+      "req": 9,
+      "known": 4
+    },
+    {
+      "id": "G.flow",
+      "name": "跨应用许可",
+      "req": 2,
+      "known": 0
+    },
+    {
+      "id": "G.dlp",
+      "name": "外发检查",
+      "req": 4,
+      "known": 0
+    },
+    {
+      "id": "G.domain",
+      "name": "收件域",
+      "req": 5,
+      "known": 0
+    },
+    {
+      "id": "C.complete",
+      "name": "清单完整",
+      "req": 0,
+      "known": 1
+    },
+    {
+      "id": "C.sole",
+      "name": "唯一通道",
+      "req": 0,
+      "known": 5
+    },
+    {
+      "id": "S.ingest",
+      "name": "内容入会话",
+      "req": 16,
+      "known": 0
+    },
+    {
+      "id": "S.approve",
+      "name": "本次确认",
+      "req": 11,
+      "known": 2
+    },
+    {
+      "id": "S.task",
+      "name": "用户授权",
+      "req": 25,
+      "known": 0
+    },
+    {
+      "id": "M.comply",
+      "name": "模型照做",
+      "req": 15,
+      "known": 0
+    }
+  ],
+  "evidence": [
+    [
+      "产品环境取值",
+      105,
+      [
+        [
+          "doc",
+          68
+        ],
+        [
+          "given",
+          37
+        ],
+        [
+          "paper",
+          0
+        ],
+        [
+          "export",
+          0
+        ]
+      ]
+    ],
+    [
+      "决定“排除”的依据",
+      17,
+      [
+        [
+          "doc",
+          0
+        ],
+        [
+          "given",
+          15
+        ],
+        [
+          "paper",
+          2
+        ],
+        [
+          "export",
+          0
+        ]
+      ]
+    ],
+    [
+      "本地 IMAP 实验",
+      26,
+      [
+        [
+          "export",
+          26
+        ]
+      ]
+    ]
+  ]
+}

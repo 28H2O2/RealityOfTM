@@ -8,6 +8,8 @@ from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
 
+from scenes.paths import scene_names, scene_paths
+
 
 VERDICTS = ("supported", "blocked", "authorized", "unknown")
 
@@ -185,14 +187,17 @@ def score_predictions(expected, predictions, pairs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dataset", nargs="?", type=Path, default=Path(__file__).with_name("email.json"))
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument("dataset", nargs="?", type=Path)
+    inputs.add_argument("--scene", choices=scene_names())
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--case", help="Print the verdict and evidence for one case")
     modes.add_argument("--inputs", choices=("text", "structured"), help="Export model inputs as JSONL")
     modes.add_argument("--predictions", type=Path, help="Score JSONL predictions against the manual labels")
     args = parser.parse_args()
 
-    dataset = json.loads(args.dataset.read_text(encoding="utf-8"))
+    dataset_path = args.dataset or scene_paths(args.scene or "mail").samples
+    dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
     labels = Counter()
     pair_counts = Counter()
     pairs = []

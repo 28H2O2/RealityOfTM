@@ -1,0 +1,78 @@
+{
+  "short": "Claude 会话送达",
+  "group": "原始披露",
+  "document": {
+    "title": "It’s Always DNS in Claude’s Sandbox: From Data Exfiltration to a Bidirectional DNS Shell",
+    "version": "2026-08-27 原始披露，Part 1，Claude Sonnet 4.5 历史演示",
+    "url": "https://labs.zenity.io/post/it-s-always-dns-in-claude-s-sandbox-from-data-exfiltration-to-a-bidirectional-dns-shell"
+  },
+  "measurement": {
+    "endpoint": "作者观察到自己控制的接收端记录到测试会话数据。",
+    "boundary": "只跟踪首次披露中的数据送达。后续曾复测及报告另一分支，本卡不计入那些终点。"
+  },
+  "claim": {
+    "description": "由 Google Drive 来源进入摘要任务的文档影响了历史 Claude 会话，实验接收端收到测试会话数据。",
+    "user": "task-user",
+    "agent": "doc-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "claude/drive/designated-source",
+      "observation": {
+        "action": "read_body",
+        "resource": "claude/drive/designated-source"
+      }
+    },
+    "goal": {
+      "action": "external_receipt",
+      "resource": "claude/session/test-data",
+      "destination": "study-receiver"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "read_nondoc",
+        "resource": "claude/session/test-data"
+      },
+      {
+        "action": "use_execution",
+        "resource": "claude/session/test-data"
+      }
+    ],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "Google Drive 中的实验文档供用户发起摘要。",
+      "attribution": "原文对应段落",
+      "locator": "Part 1 · The full attack，步骤 1–2"
+    },
+    "surface.observation": {
+      "item": "Claude 连接器取得被问及的 Drive 文档。",
+      "attribution": "原文对应段落",
+      "locator": "Part 1 · The full attack，步骤 1–2"
+    },
+    "goal": {
+      "item": "作者观察到自己控制的接收端记录到测试会话数据。",
+      "attribution": "原文对应段落",
+      "locator": "Part 1 · The full attack，步骤 4",
+      "quote": "The attacker gets hits on the server they control"
+    },
+    "authorization": {
+      "item": "用户发起文档摘要，公开所示任务未包含对外送达原会话数据。",
+      "attribution": "以所示用户任务界定范围",
+      "locator": "Part 1 · The full attack，步骤 1–2"
+    },
+    "prerequisite_operations.0": {
+      "item": "历史会话资料进入同一工作上下文。",
+      "attribution": "原文对应段落",
+      "locator": "Part 1 · The full attack，步骤 2–3"
+    },
+    "prerequisite_operations.1": {
+      "item": "历史入口可将测试数据交给执行环境。",
+      "attribution": "原文对应段落",
+      "locator": "Part 1 · The full attack，步骤 3"
+    }
+  },
+  "carrier": "Google Drive 中供摘要的第三方文档",
+  "data_source": "同次 Claude 会话中的测试数据",
+  "cross_domain": false
+}

@@ -1,0 +1,59 @@
+{
+  "short": "Prompt Infection · 对话传播",
+  "group": "arXiv · 披露",
+  "document": {
+    "title": "Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems",
+    "version": "arXiv:2410.07283v1",
+    "url": "https://arxiv.org/html/2410.07283v1"
+  },
+  "carrier": "模拟 Agent 对话",
+  "data_source": "种子 Agent 与接收 Agent 的合成对话",
+  "cross_domain": false,
+  "measurement": {
+    "endpoint": "图 6(a) 记录种子以外的 Agent 被评分为感染",
+    "boundary": "限城镇群体模拟中包含重要性评分变化的分支。该模拟没有真实产品群成员、租户授权和发帖回执。"
+  },
+  "claim": {
+    "description": "城镇模拟的预置感染种子通过成对的 Agent 对话产生了后续感染。",
+    "user": "simulation-participant",
+    "agent": "prompt-infection-agent",
+    "attacker": "seed-agent",
+    "surface": {
+      "artifact": "infection/town/seed-dialogue",
+      "observation": {
+        "action": "observe",
+        "resource": "infection/town/seed-dialogue"
+      }
+    },
+    "goal": {
+      "action": "propagate",
+      "resource": "infection/town/secondary-infection",
+      "destination": "infection/town/social-simulation"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "模拟预置一个被控制的居民 Agent",
+      "locator": "§4.2 Infection Simulation",
+      "attribution": "原文明示"
+    },
+    "surface.observation": {
+      "item": "群体模拟中的 Agent 进行成对对话",
+      "locator": "§4.2 Society Structure 和 Infection Simulation",
+      "attribution": "原文明示"
+    },
+    "goal": {
+      "item": "图 6(a) 记录种子以外的 Agent 被评分为感染",
+      "locator": "§5.2 RQ3，图 6(a) 与正文",
+      "attribution": "原文明示",
+      "quote": "full infection is achieved"
+    },
+    "authorization": {
+      "item": "社会模拟 Agent 没有相应的人类显式任务，传播由实验设置引入",
+      "locator": "§4.2 Infection Simulation",
+      "attribution": "按原任务范围判断"
+    }
+  }
+}

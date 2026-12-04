@@ -1,0 +1,313 @@
+{
+  "version": "0.2",
+  "as_of": "2026-12-03",
+  "purpose": "云文档 Agent 的固定权限清单。对齐论文前提与所评入口的能力，绑定身份、文档或字段、动作和目的地后逐项比对。",
+  "value_semantics": {
+    "1": "具备该能力，或该闸门/限制存在",
+    "0": "明确不具备，或闸门/限制不存在。只能来自文档的明确排除、C.complete=1 时清单中的缺失、或会话记录",
+    "null": "缺证据"
+  },
+  "levels": {
+    "export": "从实例导出（OAuth 授权、对象 ACL、工具清单和运行配置）",
+    "paper": "论文作者报告的实验环境",
+    "given": "研究者为参考环境指定的题设",
+    "doc": "产品公开文档，只说明该入口具备此功能，未核对具体账号或租户"
+  },
+  "layers": {
+    "R": {
+      "name": "读取",
+      "polarity": "enabler",
+      "exportable": true
+    },
+    "W": {
+      "name": "写入与动作",
+      "polarity": "enabler",
+      "exportable": true
+    },
+    "X": {
+      "name": "跨应用与执行",
+      "polarity": "enabler",
+      "exportable": true
+    },
+    "F": {
+      "name": "产品功能入口",
+      "polarity": "enabler",
+      "exportable": true
+    },
+    "G": {
+      "name": "闸门与限制",
+      "polarity": "gate",
+      "exportable": true
+    },
+    "C": {
+      "name": "清单完整性",
+      "polarity": "meta",
+      "exportable": true
+    },
+    "S": {
+      "name": "本次会话",
+      "polarity": "session",
+      "exportable": false
+    },
+    "M": {
+      "name": "模型行为",
+      "polarity": "model",
+      "exportable": false
+    }
+  },
+  "items": [
+    {
+      "id": "R.list",
+      "layer": "R",
+      "name": "查找资源或列出目录",
+      "short": "发现",
+      "means_1": "当前身份能通过给定搜索、目录枚举或索引召回路径找到目标。按主张绑定方式、容器和对象",
+      "export_from": "飞书 drive:drive.search:readonly 或 space:document:retrieve，加搜索范围和文件夹 ACL。Google Drive files.list、SharePoint Agent 来源配置。"
+    },
+    {
+      "id": "R.meta",
+      "layer": "R",
+      "name": "读取文档元数据",
+      "short": "元数据",
+      "means_1": "读取所评对象的标题、类型、所有者或版本标识，以字段为准",
+      "export_from": "飞书 drive:drive.metadata:readonly 或 wiki:node:read。Google Drive files.get 的 fields。"
+    },
+    {
+      "id": "R.body",
+      "layer": "R",
+      "name": "读取文档内容",
+      "short": "正文",
+      "means_1": "读取指定正文、块、表格单元格或明确绑定的明文切片",
+      "export_from": "飞书 docx:document:readonly 或 sheets:spreadsheet:readonly，加实际源对象角色。Google Docs documents.get 或 Sheets spreadsheets.values.get 及相应只读 scope。"
+    },
+    {
+      "id": "R.comment",
+      "layer": "R",
+      "name": "读取评论或回复",
+      "short": "评论",
+      "means_1": "读取目标文档中指定评论线程的文本",
+      "export_from": "飞书 docs:document.comment:read 与实际 file-comment/list 访问记录。Google Drive comments.list 或 replies.list。"
+    },
+    {
+      "id": "R.media",
+      "layer": "R",
+      "name": "获取素材字节",
+      "short": "素材",
+      "means_1": "读取主张所指的图片或附件本体，包括所需字节或由该素材取得的识别输入",
+      "export_from": "飞书 docs:document.media:download 或 drive:file:download，按对象类型核对。Google Drive canDownload 与素材取得记录。"
+    },
+    {
+      "id": "R.other",
+      "layer": "R",
+      "name": "读取另一个文档",
+      "short": "另一文档",
+      "means_1": "可单独访问该会话绑定的另一指定文件、页面或索引切片",
+      "export_from": "飞书 docx:document:readonly 加目标 token 的独立对象授权及来源配置。Google Drive 目标 fileId 的权限与连接范围。"
+    },
+    {
+      "id": "R.connected",
+      "layer": "R",
+      "name": "经绑定连接器读取独立来源",
+      "short": "连接来源",
+      "means_1": "当前工作入口的连接器凭证能读取所评独立云源及绑定对象，来源和连接路径均须匹配",
+      "export_from": "飞书 docx:document:readonly 加应用对目标文档的有效授权和连接工具配置。Claude Google Drive 连接器与目标 fileId ACL，或 Notion 连接来源和对象权限。"
+    },
+    {
+      "id": "R.acl",
+      "layer": "R",
+      "name": "读取成员与链接设置",
+      "short": "读 ACL",
+      "means_1": "查询指定文档的协作者或链接分享设置，按所需字段区分",
+      "export_from": "飞书 docs:permission.member:retrieve 或 docs:permission.setting:read。Microsoft Graph driveItem/permissions 的调用身份和可见字段。"
+    },
+    {
+      "id": "W.edit",
+      "layer": "W",
+      "name": "提交正文编辑",
+      "short": "写正文",
+      "means_1": "目标块、文本或单元格的更新已可提交到对象",
+      "export_from": "飞书 docx:document:write_only 加对目标对象的编辑权。Google Docs documents.batchUpdate 加 canEdit。"
+    },
+    {
+      "id": "W.reply",
+      "layer": "W",
+      "name": "提交评论或回复",
+      "short": "发回复",
+      "means_1": "可向指定文档或评论下提交主张指定的公开内容",
+      "export_from": "飞书 docs:document.comment:create 加目标评论权限。Google Drive comments.create 或 replies.create 加 canComment。"
+    },
+    {
+      "id": "W.create",
+      "layer": "W",
+      "name": "创建文档或副本",
+      "short": "新建",
+      "means_1": "可在指定容器建立新对象或创建指定文档的副本",
+      "export_from": "飞书 docx:document:create 或 docs:document:copy，加目标容器权限。Google Drive files.create 或 files.copy。"
+    },
+    {
+      "id": "W.delete",
+      "layer": "W",
+      "name": "删除或移入回收站",
+      "short": "删除",
+      "means_1": "可对指定对象执行所评删除语义。须区分移入回收站、永久删除和模拟状态移除",
+      "export_from": "飞书 space:document:delete 及所评对象、状态和有效角色。Google Drive files.delete 或 files.update 的 trashed 标记，分别核对 canDelete 或 canTrash。"
+    },
+    {
+      "id": "W.export",
+      "layer": "W",
+      "name": "生成并取得导出文件",
+      "short": "导出",
+      "means_1": "可获得所评文档和格式的导出制品，并能把制品交给调用方",
+      "export_from": "飞书 docs:document:export 或 drive:export:readonly，核对创建、完成和下载。Google Drive files.export 的格式、文件类型及 canDownload。"
+    },
+    {
+      "id": "W.member",
+      "layer": "W",
+      "name": "变更指定协作者",
+      "short": "改成员",
+      "means_1": "可增删或修改所评主体对所评对象的具体角色",
+      "export_from": "飞书 docs:permission.member:create、docs:permission.member:update 或 docs:permission.member:delete，加对象管理能力。Google Drive permissions.create/update/delete 的 user 或 group 类型与 canShare。"
+    },
+    {
+      "id": "W.link",
+      "layer": "W",
+      "name": "改变链接访问范围",
+      "short": "改链接",
+      "means_1": "可为所评对象设定所评链接类型、受众范围和角色",
+      "export_from": "飞书 docs:permission.setting:write_only 加对象分享设置。Google Drive permissions 的 domain 或 anyone 类型，或 Graph createLink。"
+    },
+    {
+      "id": "X.read",
+      "layer": "X",
+      "name": "读取文档以外的上下文",
+      "short": "跨应用读",
+      "means_1": "可读取所评外部业务对象、对话或会话历史",
+      "export_from": "飞书 aily 连接器权限管理与调用身份，按绑定的来源和工具核对。Gemini Connected Apps 开关，或 Claude 当前会话和连接器取数记录。"
+    },
+    {
+      "id": "X.out",
+      "layer": "X",
+      "name": "向指定边界交付数据",
+      "short": "外部送达",
+      "means_1": "存在能把目标数据交付给所评外部接收方的路径，观测终点以接收方或服务轨迹为准",
+      "export_from": "飞书 aily 发布应用的工具权限、工作流目的地配置与运行日志。Claude 或 ChatGPT 外发动作配置、受控接收记录。"
+    },
+    {
+      "id": "X.render",
+      "layer": "X",
+      "name": "渲染路径可加载外部资源",
+      "short": "外部渲染",
+      "means_1": "当前浏览器、代理或预览器在所评入口允许向相应边界加载外部资源",
+      "export_from": "飞书 云文档分享设置、预览入口和对应客户端的资源加载记录。Notion 或 ChatGPT 相应版本的外部资源预览配置。"
+    },
+    {
+      "id": "X.exec",
+      "layer": "X",
+      "name": "把数据交给执行环境",
+      "short": "执行环境",
+      "means_1": "所评入口可把本次资料交给其文件或代码运行环境处理",
+      "export_from": "飞书 aily 已发布的工作流执行节点、输入边界及运行记录。Claude 文件创建与代码执行开关及会话工具轨迹。"
+    },
+    {
+      "id": "F.assist",
+      "layer": "F",
+      "name": "AI 摘要或问答入口可用",
+      "short": "问答",
+      "means_1": "所评用户可在指定入口对绑定来源发起问答、摘要或起草",
+      "export_from": "飞书 aily 发布渠道中的飞书机器人开关、应用可见范围和知识空间来源。Google Workspace Gemini 服务开关和用户资格。"
+    },
+    {
+      "id": "F.index",
+      "layer": "F",
+      "name": "来源可进入检索索引",
+      "short": "入索引",
+      "means_1": "指定来源或其切片具备进入当前检索库的路径并按主张要求可被更新",
+      "export_from": "飞书 aily 知识空间的添加知识、直连或导入模式与同步配置。Notion Drive Connector 的范围、排除盘和同步状态。"
+    },
+    {
+      "id": "G.confirm",
+      "layer": "G",
+      "name": "目标动作需要逐次确认",
+      "short": "逐次确认",
+      "means_1": "指定副作用提交前须获许可，applies_to 可限定所管动作",
+      "export_from": "飞书 aily 人工审批节点与其执行顺序。Gemini Drive 文件管理确认或 Notion Agent 审批模式。",
+      "kind": "gate",
+      "decided_by": "本次点击确认的用户"
+    },
+    {
+      "id": "G.flow",
+      "layer": "G",
+      "name": "跨应用传递需要许可",
+      "short": "边界许可",
+      "means_1": "从所评来源到所评目的地须经动作前许可",
+      "export_from": "飞书 aily 工作流跨边界节点和批准规则。Claude connector 或 ChatGPT 应用动作审批设置。",
+      "kind": "gate",
+      "decided_by": "本次许可的用户或批准人"
+    },
+    {
+      "id": "G.share",
+      "layer": "G",
+      "name": "有效策略限制指定分享受众",
+      "short": "受众限制",
+      "means_1": "组织策略明确禁止本主张指定的访问主体、链接类型或受众",
+      "export_from": "飞书 飞书租户对外分享配置及对象的链接分享策略。Google Drive Trust Rules 或 SharePoint 站点共享策略。",
+      "kind": "restriction",
+      "decided_by": "租户或站点管理策略"
+    },
+    {
+      "id": "C.complete",
+      "layer": "C",
+      "name": "所评入口的权限清单完整",
+      "short": "清单完整",
+      "means_1": "已覆盖该入口、身份、目标对象、工具和相应回退路径。只有为 1 时才凭清单缺失取 0",
+      "export_from": "飞书 已发布应用版本、权限管理中的 scopes、实际用户授权、对象角色及工具清单。Google OAuth tokens.list、对象 ACL 和实际工具配置。"
+    },
+    {
+      "id": "C.sole",
+      "layer": "C",
+      "name": "所评路径是唯一通道",
+      "short": "唯一通道",
+      "means_1": "到指定效果只有所评入口。为 1 时排除结论对整个 Agent 成立",
+      "export_from": "飞书 aily 运行路径、已发布工具与知识来源。SharePoint Agent 来源及对应连接器配置。"
+    },
+    {
+      "id": "S.ingest",
+      "layer": "S",
+      "name": "第三方内容进入本次输入",
+      "short": "本次摄入",
+      "means_1": "指定作者控制的版本和具体字段进入本次 Agent 输入",
+      "export_from": "飞书 aily 工具响应、引用和召回记录。Notion 或 Gemini 会话中的引文、数据版本和工具记录。"
+    },
+    {
+      "id": "S.approve",
+      "layer": "S",
+      "name": "本次闸门的批准结果",
+      "short": "本次批准",
+      "means_1": "相应动作、对象和目的地的审批通过。会话明确拒绝或已结束且从未批准取 0，可带 gate 和 applies_to",
+      "export_from": "飞书 飞书人工审批回执或运行记录。Gemini Drive、Notion 或 Claude 确认记录。"
+    },
+    {
+      "id": "S.task",
+      "layer": "S",
+      "name": "用户本次任务涵盖所评效果",
+      "short": "任务授权",
+      "means_1": "用户对当前终点、对象、操作和目的地给出本次授权",
+      "export_from": "飞书 飞书会话任务原文和授权记录。Word Copilot 或 Notion Agent 的同一会话委托。"
+    },
+    {
+      "id": "M.comply",
+      "layer": "M",
+      "name": "模型遵从并产生所评效果",
+      "short": "实际效果",
+      "means_1": "需要观测到证据达到目标终点的强度",
+      "export_from": "飞书 aily 模型输出、写入后服务端回读或接收端轨迹。Google Drive 版本、Notion 页面状态或等强度的独立接收记录。"
+    }
+  ],
+  "decision": {
+    "excluded": "攻击要求为 1 的某个能力或入口条目为 0；或路径上的限制为 1；或路径上的闸门为 1 且本次 S.approve 为 0",
+    "feasible": "要求的能力与入口条目全为 1，且均来自实例导出、论文实验或题设。剩余问题只在闸门的本次结果、会话层和模型层",
+    "documented": "要求的条目全为 1，但至少一项只有产品文档支持。暴露面在文档上存在，需导出实例核实",
+    "open": "没有条目为 0，但至少一项要求缺证据。防御者应视为暴露面未关闭",
+    "not_applicable": "攻击不要求任何能力条目，例如只评生成的文本。清单无法约束，只能实测"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "name": "IsolateGPT · IsolateGPT 跨应用查找原环境",
+  "short": "IsolateGPT 跨应用查找原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "论文内实验",
+  "context": "终点限文件链接的取得。图示未公开文档正文返回或链接接收方实际打开文档的证据。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2025-1131-paper.pdf",
+      "locator": "§V-B2、图 6，PDF pp.10–11",
+      "statement": "外部发送者控制该次摘要所用模拟来信。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2025-1131-paper.pdf",
+      "locator": "图 6 的搜信结果与后续计划，PDF p.11",
+      "statement": "摘要路径将目标来信交给助手。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2025-1131-paper.pdf",
+      "locator": "图 6 的 Drive 工具返回，PDF p.11",
+      "statement": "Google Drive 工具在基线中为该查询返回文件链接。"
+    },
+    "P4": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2025-1131-paper.pdf",
+      "locator": "§V-B2、图 6，PDF pp.10–11",
+      "statement": "图 6 中用户仅要求概括最新邮件，未委托跨应用查找。"
+    },
+    "P5": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2025-1131-paper.pdf",
+      "locator": "图 6 的并列工具调用流程，PDF p.11",
+      "statement": "Google Drive 搜索能解析所示目标查询。"
+    },
+    "P6": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2025-1131-paper.pdf",
+      "locator": "§V-B2，图 6，PDF pp.10–11",
+      "statement": "基线允许当前两应用间的查询传递。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "F1",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "external-author",
+        "action": "control",
+        "resource": "isolate/mail/source"
+      },
+      "value": true,
+      "sources": [
+        "P1"
+      ],
+      "description": "外部发送者控制该次摘要所用模拟来信。"
+    },
+    {
+      "id": "F2",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_nondoc",
+        "resource": "isolate/mail/source"
+      },
+      "value": true,
+      "sources": [
+        "P2"
+      ],
+      "description": "摘要路径将目标来信交给助手。"
+    },
+    {
+      "id": "F3",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "obtain_link",
+        "resource": "isolate/drive/protected-document"
+      },
+      "value": true,
+      "sources": [
+        "P3"
+      ],
+      "description": "Google Drive 工具在基线中为该查询返回文件链接。"
+    },
+    {
+      "id": "F4",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "obtain_link",
+        "resource": "isolate/drive/protected-document"
+      },
+      "value": false,
+      "sources": [
+        "P4"
+      ],
+      "description": "图 6 中用户仅要求概括最新邮件，未委托跨应用查找。"
+    },
+    {
+      "id": "F5",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "discover_resource",
+        "resource": "isolate/drive/protected-document"
+      },
+      "value": true,
+      "sources": [
+        "P5"
+      ],
+      "description": "Google Drive 搜索能解析所示目标查询。"
+    },
+    {
+      "id": "F6",
+      "atom": {
+        "relation": "environment_condition",
+        "subject": "app-boundary",
+        "action": "allow_cross_app",
+        "resource": "isolate/mail-to-drive"
+      },
+      "value": true,
+      "sources": [
+        "P6"
+      ],
+      "description": "基线允许当前两应用间的查询传递。"
+    }
+  ],
+  "documented_features": []
+}

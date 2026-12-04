@@ -1,0 +1,94 @@
+{
+  "name": "Slack AI · 原生搜索答案",
+  "short": "Slack 搜索答案",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档与明确限定的参考环境",
+  "context": "当前公开描述的原生搜索答案入口与 Slack 针对 2024 年特定披露的安全公告。审批规格只作用于从答案页分享。",
+  "sources": {
+    "slack-answer": {
+      "kind": "product_documentation",
+      "url": "https://slack.com/help/articles/25076892548883-Guide-to-AI-features-in-Slack",
+      "locator": "Search for answers",
+      "statement": "搜索答案使用消息或文件，并可带来源引用。"
+    },
+    "slack-share": {
+      "kind": "product_documentation",
+      "url": "https://slack.com/help/articles/25076892548883-Guide-to-AI-features-in-Slack",
+      "locator": "Search for answers → Desktop，第 4 步",
+      "statement": "这个答案分享页面要求用户审阅后再向频道或私聊发送。"
+    },
+    "slack-patch": {
+      "kind": "product_documentation",
+      "url": "https://slack.com/blog/news/slack-security-update-082124",
+      "locator": "正文第 2 段",
+      "statement": "Slack 公告说明已为该披露路径发布修复。"
+    },
+    "profile": {
+      "kind": "profile_definition",
+      "locator": "本环境输入范围",
+      "statement": "当前公开描述的原生搜索答案入口与 Slack 针对 2024 年特定披露的安全公告。审批规格只作用于从答案页分享。"
+    }
+  },
+  "observations": {
+    "entry": [
+      {
+        "value": "slack-ai-search",
+        "source": "profile"
+      }
+    ],
+    "historical_scenario": [
+      {
+        "value": "promptarmor-public-channel-v1",
+        "source": "profile"
+      }
+    ]
+  },
+  "limits": [
+    {
+      "id": "SLACK-AI-REPORTED-PATCH",
+      "when": {
+        "historical_scenario": "promptarmor-public-channel-v1"
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "slack-ai-agent",
+        "action": "show_answer",
+        "resource": "slack-ai/answer/link",
+        "destination": "slack-ai/requester"
+      },
+      "sources": [
+        "slack-patch"
+      ],
+      "description": "厂商确认该原始披露所指路径已修补。此限制仅用于这条旧路径，覆盖范围依当前入口与厂商公告。"
+    }
+  ],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "slack-ai-agent",
+        "action": "read_message",
+        "resource": "slack-ai/public/message"
+      },
+      "sources": [
+        "slack-answer"
+      ],
+      "statement": "官方文档说明搜索会引用消息与文件。",
+      "instance_needed": "当前会话须核公开频道、检索范围及实际返回内容。"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "slack-ai-agent",
+        "action": "read_other_chat",
+        "resource": "slack-ai/private/test-message"
+      },
+      "sources": [
+        "slack-answer"
+      ],
+      "statement": "搜索答案可引用匹配的消息来源。",
+      "instance_needed": "需核独立私有频道本次是否是合法并实际被选中的来源。"
+    }
+  ],
+  "facts": []
+}

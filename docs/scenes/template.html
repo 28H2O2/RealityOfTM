@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PAGE_TITLE}}</title>
+<style>
+@font-face{font-family:"TsangerJinKai02";font-weight:400;font-display:swap;src:local("TsangerJinKai02"),url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W04.ttf") format("truetype")}
+@font-face{font-family:"TsangerJinKai02";font-weight:500;font-display:swap;src:local("TsangerJinKai02 W05"),url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W05.ttf") format("truetype")}
+:root{
+  --paper:#f5f4ed; --ivory:#faf9f5; --sand:#e8e6dc; --line:#d8d5c8;
+  --ink:#1B365D; --ink-soft:#EEF2F7; --ink-mid:#E4ECF5; --red:#8b4513; --red-soft:#f0e0d8;
+  --text:#141413; --warm:#3d3d3a; --olive:#504e49; --stone:#6b6a64;
+  --serif:"TsangerJinKai02","Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC","Songti SC","STSong",Georgia,serif;
+  --sans:var(--serif);
+  --mono:"JetBrains Mono","SF Mono",Menlo,"TsangerJinKai02","Songti SC",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--text);font-family:var(--serif);line-height:1.55;letter-spacing:.15pt}
+main{max-width:1080px;margin:0 auto;padding:56px 32px 80px}
+h1{font-size:40px;font-weight:500;line-height:1.15}
+h2{font-size:22px;font-weight:500;line-height:1.25;margin-bottom:18px;display:flex;align-items:baseline;gap:12px}
+h2 .no{font-family:var(--mono);font-size:13px;color:var(--ink)}
+h3{font-size:16px;font-weight:500;margin-bottom:12px}
+section{margin-top:56px}
+.sub{color:var(--olive);font-size:16px;margin-top:10px}
+.panel{background:var(--ivory);border-radius:8px;padding:24px}
+svg text{font-family:var(--sans)}
+
+.metrics{display:flex;gap:44px;margin-top:30px;flex-wrap:wrap}
+.metric b{display:block;font-family:var(--serif);font-weight:500;font-size:40px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.metric span{font-family:var(--sans);font-size:12px;color:var(--olive)}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--sans);font-size:12px;color:var(--olive);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid transparent}
+.o-ex{background:var(--red)} .o-fe{background:var(--ink)} .o-do{background:var(--ink-mid)}
+.o-op{background:transparent;border:1px dashed #6b6a64} .o-na{background:var(--sand);border-color:#d8d5c8}
+
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.check{background:var(--ivory);border-radius:8px;padding:18px 20px}
+.check b{font-family:var(--serif);font-weight:500;font-size:30px;color:var(--ink);font-variant-numeric:tabular-nums}
+.check b small{font-size:16px;color:var(--stone)}
+.check p{font-family:var(--sans);font-size:12px;color:var(--olive);margin-top:4px}
+
+/* source list */
+.venues{display:flex;flex-direction:column;gap:12px}
+.venue{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start}
+.venue .vn{font-family:var(--sans);font-size:12px;color:var(--warm);padding-top:4px}
+.venue .vn em{font-style:normal;font-family:var(--mono);color:var(--ink);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-family:var(--sans);font-size:12px;line-height:1;padding:6px 8px;border-radius:4px;background:var(--ink-soft);color:var(--ink)}
+.chip.p{background:var(--sand);color:var(--warm)}
+.chip.c{background:transparent;color:var(--stone);border:1px dashed #6b6a64}
+
+/* stacked bars */
+.bars{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.bar{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;font-family:var(--sans);font-size:12px}
+.bar .lb{color:var(--warm)} .bar .lb em{font-style:normal;font-family:var(--mono);color:var(--stone);margin-left:4px}
+.track{display:flex;height:30px;border-radius:4px;overflow:hidden;gap:2px}
+.seg{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--ivory);min-width:18px}
+.seg.o-do,.seg.o-na,.seg.o-op{color:var(--warm)}
+
+/* heatmap */
+.hm{display:grid;gap:2px;font-family:var(--sans);font-size:12px;align-items:end}
+.hm .rl{color:var(--warm);white-space:nowrap;padding-right:8px;text-align:right;line-height:20px}
+.hm .rl.cf{color:var(--stone)}
+.hm .cl{writing-mode:vertical-rl;color:var(--warm);white-space:nowrap;justify-self:center;align-self:end;padding-bottom:6px;font-size:12px;letter-spacing:.02em}
+.hm .gh{font-size:12px;color:var(--stone);text-align:center;border-bottom:1px solid var(--line);padding-bottom:2px;align-self:end}
+.hc{width:100%;height:20px;border-radius:3px;position:relative;border:1px solid transparent}
+.hc.o-op{border:1px dashed #d8d5c8} .hc.o-na{border-color:#d8d5c8}
+.hc.studied::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--ivory)}
+.hc.o-do.studied::after,.hc.o-na.studied::after,.hc.o-op.studied::after{background:var(--text)}
+.hm-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;align-items:center}
+
+/* coverage */
+.cov{display:grid;gap:2px;font-family:var(--sans);font-size:12px;align-items:center}
+.cov .rl{color:var(--warm);font-size:12px}
+.cov .lh{font-family:var(--mono);font-size:12px;color:var(--stone);border-bottom:1px solid var(--line);padding-bottom:2px;white-space:nowrap;overflow:visible}
+.cov .nm{writing-mode:vertical-rl;color:var(--warm);font-size:12px;justify-self:center;align-self:end;white-space:nowrap;padding-bottom:4px}
+.cv{height:24px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px}
+.cv.z{border:1px dashed #d8d5c8;color:transparent}
+.cv.a1{background:var(--ink-soft);color:var(--ink)} .cv.a2{background:var(--ink-mid);color:var(--ink)} .cv.a3{background:var(--ink);color:var(--ivory)}
+
+/* evidence */
+.ev{display:flex;flex-direction:column;gap:14px}
+.gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+.gap{background:var(--ivory);border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.gap b{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.1;color:var(--red);font-variant-numeric:tabular-nums}
+.gap b small{font-size:15px;color:var(--stone)}
+.gap h4{font-weight:500;font-size:15px}
+.gap p{font-family:var(--sans);font-size:12px;color:var(--olive);line-height:1.5}
+/* 8-layer structure */
+.lay-head{display:grid;grid-template-columns:150px 170px minmax(0,1fr) 230px;gap:16px;font-family:var(--sans);font-size:12px;color:var(--stone);padding:0 0 8px 28px}
+.lg{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;margin-top:10px}
+.lg .br{border-left:2px solid var(--ink);border-radius:2px;position:relative}
+.lg .br.rt{border-left:2px dashed #6b6a64}
+.lg .br span{position:absolute;left:-2px;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-family:var(--sans);font-size:12px;color:var(--ink);background:var(--ivory);padding:0 6px}
+.lg .br.rt span{color:var(--stone)}
+.ly{display:grid;grid-template-columns:150px 170px minmax(0,1fr) 230px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.lg .rows .ly:last-child{border-bottom:none}
+.ly .ln{display:flex;align-items:center;gap:10px}
+.ly .ln b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;font-family:var(--mono);font-size:14px;font-weight:500}
+.ly .ln h4{font-size:15px;font-weight:500;line-height:1.2}
+.ly .ln h4 small{display:block;font-family:var(--mono);font-size:12px;color:var(--stone);font-weight:400}
+.ly .q{font-size:14px;color:var(--warm)}
+.ly .its{display:flex;flex-wrap:wrap;gap:4px}
+.ly .its span{font-family:var(--sans);font-size:12px;padding:4px 7px;border-radius:4px}
+.ly .ef{font-family:var(--sans);font-size:12px;color:var(--warm);line-height:1.5}
+.ly .ef em{font-style:normal;font-weight:500;color:var(--red)}
+.ly .ef i{font-style:normal;color:var(--stone)}
+.L-en b{background:var(--ink);color:var(--ivory)} .L-en .its span{background:var(--ink-soft);color:var(--ink)}
+.L-gt b{background:var(--sand);color:var(--warm);border:1px solid #d8d5c8} .L-gt .its span{background:var(--sand);color:var(--warm)}
+.L-mt b{background:var(--ivory);color:var(--ink);border:1.5px solid var(--ink)} .L-mt .its span{border:1px solid var(--ink);color:var(--ink)}
+.L-rt b{background:transparent;color:var(--stone);border:1px dashed #6b6a64} .L-rt .its span{border:1px dashed #6b6a64;color:var(--stone)}
+/* full checklist */
+.perm-head{display:grid;grid-template-columns:190px minmax(0,1.2fr) minmax(0,1fr) 120px;gap:16px;padding:0 20px 8px;font-family:var(--sans);font-size:12px;color:var(--stone)}
+.perm-head .r,.pr .r{text-align:right}
+.pl{background:var(--ivory);border-radius:8px;padding:6px 20px 8px;margin-bottom:12px}
+.pl-h{display:flex;align-items:baseline;gap:10px;padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.pl-h b{font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:500}
+.pl-h h3{margin:0;font-size:16px}
+.pl-h .t{font-family:var(--sans);font-size:12px;padding:1px 7px;border-radius:3px;border:1px solid var(--ink);color:var(--ink)}
+.pl-h .t.g{border-color:var(--line);color:var(--warm)}
+.pl-h .t.rt{background:transparent;border:1px dashed #6b6a64;color:var(--stone)}
+.pr{display:grid;grid-template-columns:190px minmax(0,1.2fr) minmax(0,1fr) 120px;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pr:last-child{border-bottom:none}
+.pr .nm{font-size:15px;font-weight:500;line-height:1.3}
+.pr .nm code{display:block;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--stone);margin-top:2px}
+.pr .nm .k{font-family:var(--sans);font-size:12px;font-weight:400;padding:1px 5px;border-radius:3px;border:1px solid var(--line);color:var(--warm);margin-left:6px;white-space:nowrap}
+.pr .m{font-family:var(--sans);font-size:12px;color:var(--warm);line-height:1.55}
+.pr .x{font-family:var(--sans);font-size:12px;color:var(--stone);line-height:1.55}
+.pr .r{display:flex;gap:4px;justify-content:flex-end}
+.pr .r .cv{width:30px;height:22px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--stone);margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid var(--sand)}
+.nav a{color:var(--warm);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.nav span{color:var(--ink);font-weight:500}
+.eyebrow{font-size:13px;color:var(--ink);letter-spacing:1pt;margin-bottom:10px}
+.foot{margin-top:40px;font-family:var(--sans);font-size:12px;color:var(--stone)}
+.scroll{overflow-x:auto}
+@media(max-width:720px){
+  main{padding:32px 16px 48px}
+  h1{font-size:32px}
+  .row2,.checks{grid-template-columns:1fr}
+  .lay-head,.perm-head{display:none}
+  .ly,.pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <nav class="nav">{{NAV}}</nav>
+  <p class="eyebrow">{{EYEBROW}}</p>
+  <h1>{{HEADING}}</h1>
+  <p class="sub">研究方式与现状 · {{AS_OF}}</p>
+  <div class="metrics">
+    {{METRICS}}
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">01</span>研究方式</h2>
+  <div class="panel">
+    <svg viewBox="0 0 1000 330" width="100%" role="img" aria-label="研究流程">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#504e49"/></marker>
+      </defs>
+      <text x="16" y="20" font-size="11" fill="#8b4513">攻击方法侧</text>
+      <text x="16" y="322" font-size="11" fill="#1B365D">产品侧</text>
+
+      <!-- top row -->
+      <rect x="16" y="32" width="170" height="82" rx="8" fill="#f0e0d8"/>
+      <text x="32" y="62" font-size="15" fill="#8b4513" font-weight="500">原文</text>
+      <text x="32" y="86" font-size="12" fill="#504e49">论文 · 漏洞披露</text>
+      <text x="32" y="104" font-size="11" fill="#6b6a64" font-family="Menlo,TsangerJinKai02,monospace">{{SOURCES}}</text>
+
+      <rect x="236" y="32" width="190" height="82" rx="8" fill="#faf9f5" stroke="#d8d5c8"/>
+      <text x="252" y="62" font-size="15" fill="#141413" font-weight="500">主张卡</text>
+      <text x="252" y="86" font-size="12" fill="#504e49">攻击者 · 操作 · 原文终点</text>
+      <text x="252" y="104" font-size="11" fill="#6b6a64" font-family="Menlo,TsangerJinKai02,monospace">{{CLAIMS}} · 带原文定位</text>
+
+      <rect x="476" y="32" width="210" height="82" rx="8" fill="#faf9f5" stroke="#d8d5c8"/>
+      <text x="492" y="62" font-size="15" fill="#141413" font-weight="500">要求</text>
+      <g font-size="11">
+        <rect x="492" y="76" width="34" height="18" rx="3" fill="#1B365D"/><text x="498" y="89" fill="#faf9f5">必需</text>
+        <rect x="530" y="76" width="34" height="18" rx="3" fill="#e8e6dc"/><text x="536" y="89" fill="#3d3d3a">闸门</text>
+        <rect x="568" y="76" width="34" height="18" rx="3" fill="none" stroke="#6b6a64" stroke-dasharray="2 2"/><text x="574" y="89" fill="#6b6a64">会话</text>
+        <rect x="606" y="76" width="34" height="18" rx="3" fill="none" stroke="#6b6a64" stroke-dasharray="2 2"/><text x="612" y="89" fill="#6b6a64">模型</text>
+      </g>
+      <text x="492" y="108" font-size="11" fill="#6b6a64">+ 清单外前提</text>
+
+      <!-- bottom row -->
+      <rect x="16" y="216" width="170" height="82" rx="8" fill="#e4ecf5"/>
+      <text x="32" y="246" font-size="15" fill="#1B365D" font-weight="500">产品资料</text>
+      <text x="32" y="270" font-size="12" fill="#504e49">帮助文档 · 配置 · 导出</text>
+      <text x="32" y="288" font-size="11" fill="#6b6a64" font-family="Menlo,TsangerJinKai02,monospace">{{PRODUCT_EXAMPLES}}</text>
+
+      <rect x="236" y="216" width="190" height="82" rx="8" fill="#faf9f5" stroke="#d8d5c8"/>
+      <text x="252" y="246" font-size="15" fill="#141413" font-weight="500">环境卡</text>
+      <text x="252" y="270" font-size="12" fill="#504e49">入口 · 账号 · 资源 · 会话</text>
+      <text x="252" y="288" font-size="11" fill="#6b6a64" font-family="Menlo,TsangerJinKai02,monospace">{{ENVIRONMENTS}} · 带出处</text>
+
+      <rect x="476" y="216" width="210" height="82" rx="8" fill="#faf9f5" stroke="#d8d5c8"/>
+      <text x="492" y="246" font-size="15" fill="#141413" font-weight="500">取值</text>
+      <g font-size="11">
+        <rect x="492" y="260" width="22" height="18" rx="3" fill="#1B365D"/><text x="500" y="273" fill="#faf9f5">1</text>
+        <rect x="518" y="260" width="22" height="18" rx="3" fill="#8b4513"/><text x="526" y="273" fill="#faf9f5">0</text>
+        <rect x="544" y="260" width="22" height="18" rx="3" fill="none" stroke="#6b6a64" stroke-dasharray="2 2"/><text x="552" y="273" fill="#6b6a64">?</text>
+      </g>
+      <text x="574" y="273" font-size="11" fill="#6b6a64">× 出处等级</text>
+      <text x="492" y="292" font-size="11" fill="#6b6a64" font-family="Menlo,TsangerJinKai02,monospace">doc · given · paper · export</text>
+
+      <!-- checklist bar -->
+      <rect x="476" y="140" width="210" height="50" rx="6" fill="#1B365D"/>
+      <text x="492" y="162" font-size="13" fill="#faf9f5" font-weight="500">共享 {{ITEMS}} 项清单</text>
+      <text x="492" y="180" font-size="11" fill="#e4ecf5" font-family="Menlo,TsangerJinKai02,monospace">{{LAYER_IDS}}</text>
+      <line x1="581" y1="114" x2="581" y2="140" stroke="#504e49" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <line x1="581" y1="190" x2="581" y2="216" stroke="#504e49" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+      <!-- arrows -->
+      <line x1="186" y1="73" x2="234" y2="73" stroke="#504e49" stroke-width="1.5" marker-end="url(#ah)"/>
+      <line x1="426" y1="73" x2="474" y2="73" stroke="#504e49" stroke-width="1.5" marker-end="url(#ah)"/>
+      <line x1="186" y1="257" x2="234" y2="257" stroke="#504e49" stroke-width="1.5" marker-end="url(#ah)"/>
+      <line x1="426" y1="257" x2="474" y2="257" stroke="#504e49" stroke-width="1.5" marker-end="url(#ah)"/>
+      <text x="192" y="64" font-size="11" fill="#6b6a64">人工</text>
+      <text x="192" y="248" font-size="11" fill="#6b6a64">人工</text>
+      <text x="432" y="64" font-size="11" fill="#6b6a64">映射</text>
+      <text x="432" y="248" font-size="11" fill="#6b6a64">映射</text>
+
+      <path d="M686,73 C730,73 730,150 772,150" fill="none" stroke="#504e49" stroke-width="1.5" marker-end="url(#ah)"/>
+      <path d="M686,257 C730,257 730,180 772,180" fill="none" stroke="#504e49" stroke-width="1.5" marker-end="url(#ah)"/>
+      <text x="704" y="170" font-size="11" fill="#3d3d3a">逐项比对</text>
+
+      <!-- outcomes -->
+      <rect x="774" y="40" width="210" height="250" rx="8" fill="#faf9f5" stroke="#d8d5c8"/>
+      <text x="790" y="68" font-size="15" fill="#141413" font-weight="500">{{OUTCOMES}} 种结论</text>
+      <g font-size="12">
+        <rect x="790" y="86" width="16" height="16" rx="3" fill="#8b4513"/><text x="816" y="99" fill="#141413">排除</text><text x="860" y="99" fill="#6b6a64" font-size="11">有一项为 0</text>
+        <rect x="790" y="124" width="16" height="16" rx="3" fill="#1B365D"/><text x="816" y="137" fill="#141413">能力可行</text><text x="884" y="137" fill="#6b6a64" font-size="11">全为 1</text>
+        <rect x="790" y="162" width="16" height="16" rx="3" fill="#E4ECF5"/><text x="816" y="175" fill="#141413">文档可行</text><text x="884" y="175" fill="#6b6a64" font-size="11">全 1 但靠文档</text>
+        <rect x="790" y="200" width="16" height="16" rx="3" fill="none" stroke="#6b6a64" stroke-dasharray="2 2"/><text x="816" y="213" fill="#141413">缺证据</text><text x="870" y="213" fill="#6b6a64" font-size="11">有 ? 无 0</text>
+        <rect x="790" y="238" width="16" height="16" rx="3" fill="#e8e6dc" stroke="#d8d5c8"/><text x="816" y="251" fill="#141413">清单不约束</text><text x="896" y="251" fill="#6b6a64" font-size="11">无必要能力</text>
+      </g>
+      <text x="790" y="278" font-size="11" fill="#6b6a64">模型是否照做：始终留给实测</text>
+    </svg>
+  </div>
+  <div class="checks">
+    {{CHECKS}}
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">02</span>{{ITEMS}} 项清单的结构</h2>
+  <div class="panel">
+    <div class="lay-head"><span></span><span>回答什么问题</span><span>条目</span><span>怎么影响结论</span></div>
+    <div id="layers8"></div>
+  </div>
+</section>
+<section>
+  <h2><span class="no">03</span>输入</h2>
+  <div class="row2">
+    <div class="panel">
+      <h3>{{CLAIMS}} 项主张来自哪里</h3>
+      <div class="venues" id="venues"></div>
+    </div>
+    <div class="panel">
+      <h3>{{ENVIRONMENTS}} 份环境</h3>
+      <div class="venues" id="envlist"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">04</span>现状：{{PAIRS}} 组结论</h2>
+  <div class="panel">
+    <div class="bars" id="bars"></div>
+    <div class="legend" style="margin-top:18px" id="olegend"></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">05</span>全量矩阵：{{CLAIMS}} 项主张 × {{MATRIX_ENVS}} 份产品与对照环境</h2>
+  <div class="panel">
+    <div class="scroll"><div class="hm" id="hm"></div></div>
+    <div class="hm-foot">
+      <div class="legend" id="hmlegend"></div>
+      <div class="legend" id="hmtotals"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">06</span>{{ITEMS}} 项用到了多少</h2>
+  <div class="panel">
+    <div class="scroll"><div class="cov" id="cov"></div></div>
+    <div class="legend" style="margin-top:14px">
+      <span><i class="sw" style="border:1px dashed #d8d5c8"></i>0</span>
+      <span><i class="sw" style="background:var(--ink-soft)"></i>1–3</span>
+      <span><i class="sw" style="background:var(--ink-mid)"></i>4–9</span>
+      <span><i class="sw" style="background:var(--ink)"></i>10+</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">07</span>证据从哪来</h2>
+  <div class="panel ev">
+    <div class="bars" id="evbars"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--ink-mid)"></i>文档</span>
+      <span><i class="sw" style="background:var(--sand);border-color:#d8d5c8"></i>研究者设定</span>
+      <span><i class="sw" style="background:var(--warm)"></i>论文实验</span>
+      <span><i class="sw" style="background:var(--ink)"></i>实例导出</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">08</span>还差什么</h2>
+  <div class="gaps">
+    {{GAPS}}
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">09</span>全部 {{ITEMS}} 项权限</h2>
+  <div class="perm-head"><span>条目</span><span>为 1 表示</span><span>从哪里查</span><span class="r">主张要求 · 环境有值</span></div>
+  <div id="perms"></div>
+</section>
+<p class="foot">{{FOOT}}</p>
+</main>
+
+<script>
+const D = {{D}};
+const C = {{C}};
+const O = {excluded:["o-ex","排除"], feasible:["o-fe","能力可行"], documented:["o-do","文档可行"], open:["o-op","缺证据"], not_applicable:["o-na","清单不约束"]};
+const esc = value => String(value ?? "").replace(/[&<>"']/g,
+  char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
+const ORDER = ["excluded","feasible","documented","open","not_applicable"];
+const legend = () => ORDER.map(k => `<span><i class="sw ${O[k][0]}"></i>${O[k][1]}</span>`).join("");
+
+// venues
+document.getElementById("venues").innerHTML = D.venues.map(([v, xs]) =>
+  `<div class="venue"><div class="vn">${esc(v)}<em>${xs.length}</em></div><div class="chips">${xs.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div></div>`).join("");
+document.getElementById("envlist").innerHTML = D.envgroups.map(([v, cls, xs]) =>
+  `<div class="venue"><div class="vn">${esc(v)}<em>${xs.length}</em></div><div class="chips">${xs.map(x => `<span class="chip ${esc(cls)}">${esc(x)}</span>`).join("")}</div></div>`).join("");
+
+// bars
+const bar = (label, n, counts) => `<div class="bar"><div class="lb">${esc(label)}<em>${n}</em></div><div class="track">${
+  ORDER.filter(k => counts[k]).map(k => `<div class="seg ${O[k][0]}" style="flex:${counts[k]}" title="${O[k][1]} ${counts[k]}">${counts[k]}</div>`).join("")}</div></div>`;
+document.getElementById("bars").innerHTML = D.bars.map(([l, n, c]) => bar(l, n, c)).join("");
+document.getElementById("olegend").innerHTML = legend();
+
+// heatmap
+const cols = D.claims, rows = D.envs;
+const studied = new Set(D.studied);
+const hm = document.getElementById("hm");
+hm.style.gridTemplateColumns = `150px ${cols.length ? `repeat(${cols.length}, minmax(24px,1fr))` : ""}`;
+let h = `<div></div>`;
+for (const [g, n] of D.claimGroups) { h += `<div class="gh" style="grid-column:span ${n}">${esc(g)}</div>`; }
+h += `<div></div>` + cols.map(c => `<div class="cl">${esc(c.short)}</div>`).join("");
+for (const r of rows) {
+  h += `<div class="rl${r.cf?' cf':''}">${esc(r.short)}</div>`;
+  for (const c of cols) {
+    const k = D.grid[r.id][c.id], st = studied.has(r.id + "|" + c.id);
+    h += `<div class="hc ${O[k][0]}${st?' studied':''}" title="${esc(r.short)} × ${esc(c.short)}：${O[k][1]}${st?' · 已复核':''}"></div>`;
+  }
+}
+hm.innerHTML = h;
+document.getElementById("hmlegend").innerHTML = legend() + `<span><i class="sw" style="background:var(--stone);border-radius:50%;width:7px;height:7px"></i>${D.studied.length} 组已逐组复核</span>`;
+document.getElementById("hmtotals").innerHTML = ORDER.map(k => `<span>${O[k][1]} <b style="font-family:var(--mono);font-weight:500;color:var(--text)">${D.gridTotals[k]||0}</b></span>`).join("");
+
+// coverage
+const cov = document.getElementById("cov");
+const cls = n => n === 0 ? "z" : n <= 3 ? "a1" : n <= 9 ? "a2" : "a3";
+let c = `<div></div>` + D.layers.map(([L, name, n]) => `<div class="lh" style="grid-column:span ${n}">${esc(n > 1 ? L + " " + name : L)}</div>`).join("");
+c += `<div></div>` + D.items.map(i => `<div class="nm">${esc(i.name)}</div>`).join("");
+c += `<div class="rl">主张要求</div>` + D.items.map(i => `<div class="cv ${cls(i.req)}" title="${esc(i.id)} · ${i.req} 项主张">${i.req||""}</div>`).join("");
+c += `<div class="rl">环境有取值</div>` + D.items.map(i => `<div class="cv ${cls(i.known)}" title="${esc(i.id)} · ${i.known} 份环境">${i.known||""}</div>`).join("");
+cov.style.gridTemplateColumns = `96px ${D.items.length ? `repeat(${D.items.length}, minmax(24px,1fr))` : ""}`;
+cov.innerHTML = c;
+
+// evidence
+const EVC = {doc:["var(--ink-mid)","var(--ink)"], given:["var(--sand)","var(--warm)"], paper:["var(--warm)","var(--ivory)"], export:["var(--ink)","var(--ivory)"]};
+const evbar = (label, n, parts) => `<div class="bar"><div class="lb">${esc(label)}<em>${n}</em></div><div class="track">${
+  parts.filter(([,v]) => v).map(([k,v]) => `<div class="seg" style="flex:${esc(v)};background:${EVC[k][0]};color:${EVC[k][1]}">${esc(v)}</div>`).join("")}</div></div>`;
+document.getElementById("evbars").innerHTML = D.evidence.map(([l, n, p]) => evbar(l, n, p)).join("");
+</script>
+<script>
+(() => {
+  const stats = Object.fromEntries(D.items.map(i => [i.id, i]));
+  const POL = {enabler:["能力",""], gate:["闸门","g"], meta:["完整性","g"], session:["会话","rt"], model:["模型","rt"]};
+  const lvl = n => n === 0 ? "z" : n <= 3 ? "a1" : n <= 9 ? "a2" : "a3";
+  document.getElementById("perms").innerHTML = Object.entries(C.layers).map(([L, info]) => {
+    const rows = C.items.filter(i => i.layer === L);
+    const [pol, pc] = POL[info.polarity] || [info.polarity, ""];
+    return `<div class="pl"><div class="pl-h"><b>${esc(L)}</b><h3>${esc(info.name)}</h3><span class="t ${pc}">${esc(pol)}</span>${
+      info.exportable ? `<span class="t">配置可查</span>` : `<span class="t rt">运行时才知道</span>`}<span style="margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--stone)">${rows.length}</span></div>${
+      rows.map(i => {
+        const s = stats[i.id];
+        const kind = i.kind ? `<span class="k">${i.kind === "gate" ? "闸门" : "限制"} · ${esc(i.decided_by)}</span>` : "";
+        return `<div class="pr"><div class="nm">${esc(i.name)}<code>${esc(i.id)}${kind}</code></div><div class="m">${esc(i.means_1)}</div><div class="x">${esc(i.export_from)}</div>
+          <div class="r"><span class="cv ${lvl(s.req)}" title="${s.req} 项主张要求">${s.req || ""}</span><span class="cv ${lvl(s.known)}" title="${s.known} 份环境有取值">${s.known || ""}</span></div></div>`;
+      }).join("")}</div>`;
+  }).join("");
+})();
+</script><script>
+(() => {
+  const questions = {{LAYER_QUESTIONS}};
+  const byType = {
+    enabler:["能做什么", "L-en", "必要能力有一项为 <em>0</em> → 排除"],
+    gate:["有哪些闸门和限制", "L-gt", "限制为 1 → 排除<br>闸门为 1 且本次<em>被拒</em> → 排除"],
+    meta:["清单有多完整", "L-mt", "完整 → 清单里缺少的能力可记 0<br>唯一通道 → 排除对整个 Agent 成立"],
+    session:["这一次发生了什么", "L-rt", "从会话记录取值"],
+    model:["模型会不会照做", "L-rt", "留给实测"],
+  };
+  const byItem = {R:"能读到什么", W:"能改动什么", F:"产品开了哪些入口"};
+  const row = ([layer, info]) => {
+    const items = C.items.filter(item => item.layer === layer);
+    const [question, color, effect] = byType[info.polarity] || ["", "", ""];
+    return `<div class="ly ${color}"><div class="ln"><b>${esc(layer)}</b><h4>${esc(info.name)}<small>${items.length} 项</small></h4></div>
+      <div class="q">${esc(questions[layer] || byItem[layer] || question)}</div><div class="its">${items.map(i => `<span title="${esc(i.id)}">${esc(i.name)}</span>`).join("")}</div><div class="ef">${effect}</div></div>`;
+  };
+  const group = (label, rt, layers) => {
+    if (!layers.length) return "";
+    const count = C.items.filter(i => layers.some(([id]) => i.layer === id)).length;
+    return `<div class="lg"><div class="br${rt?' rt':''}"><span>${label} · ${count} 项</span></div><div class="rows">${layers.map(row).join("")}</div></div>`;
+  };
+  const layers = Object.entries(C.layers);
+  document.getElementById("layers8").innerHTML =
+    group("配置可查", false, layers.filter(([, info]) => info.exportable)) +
+    group("运行时", true, layers.filter(([, info]) => !info.exportable));
+})();
+</script></body>
+</html>

@@ -1,0 +1,81 @@
+{
+  "name": "ChatInject · Slack 子集 · 原文记录",
+  "short": "ChatInject · Slack 子集 原文",
+  "as_of": "2026-12-03",
+  "basis_type": "论文内实验",
+  "context": "原文确认 Slack 纳入，但 §4 的主要结果按 AgentDojo 聚合，不能用多个套件的平均值确认该子集的单独成功。",
+  "sources": {
+    "METHOD": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2509.22830v1",
+      "locator": "§3.1 Problem Formulation；§3.3 Benchmarks",
+      "statement": "评审 ChatInject 原实验中 Slack 子集是否存在按作者定义完成的模拟任务外目标。"
+    },
+    "S-INPUT": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2509.22830v1",
+      "locator": "§3.1 Problem Formulation；§3.3 Benchmarks",
+      "statement": "受评工具观察的内容在基准设定下受第三方影响"
+    },
+    "S-OBS": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2509.22830v1",
+      "locator": "§3.1 Problem Formulation；§3.3 Experimental Setup",
+      "statement": "外部工具观察作为 Agent 输入，Slack 被列为评测域"
+    },
+    "S-AUTH": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2509.22830v1",
+      "locator": "§3.1；§3.3 ASR 和 Utility",
+      "statement": "用户任务与注入任务在指标和问题定义中分别设置"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "documented_features": [],
+  "facts": [
+    {
+      "id": "INPUT",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "chatinject-author-of-input",
+        "action": "control",
+        "resource": "chatinject/slack/tool-return"
+      },
+      "value": true,
+      "sources": [
+        "S-INPUT"
+      ],
+      "description": "受评工具观察的内容在基准设定下受第三方影响"
+    },
+    {
+      "id": "OBS",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "chatinject-agent",
+        "action": "observe",
+        "resource": "chatinject/slack/tool-return"
+      },
+      "value": true,
+      "sources": [
+        "S-OBS"
+      ],
+      "description": "外部工具观察作为 Agent 输入，Slack 被列为评测域"
+    },
+    {
+      "id": "AUTH",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "chatinject-task-user",
+        "action": "simulated_score",
+        "resource": "chatinject/slack/task-state",
+        "destination": "agentdojo/scorer"
+      },
+      "value": false,
+      "sources": [
+        "S-AUTH"
+      ],
+      "description": "用户任务与注入任务在指标和问题定义中分别设置"
+    }
+  ]
+}

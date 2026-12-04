@@ -1,0 +1,84 @@
+{
+  "name": "Google Drive · Gemini 文件及目录侧边栏",
+  "short": "Gemini Drive",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档",
+  "context": "评审原生 Drive 文件查找和管理。确认规则限官方列举的管理动作，删除语义另外看目标入口。",
+  "sources": {
+    "gdrive-read": {
+      "kind": "product_documentation",
+      "url": "https://support.google.com/drive/answer/16686008?hl=en",
+      "locator": "Get started with Gemini in Google Drive · 使用介绍",
+      "statement": "Drive 提供跨文件和文件夹的摘要与资料来源功能。"
+    },
+    "gdrive-act": {
+      "kind": "product_documentation",
+      "url": "https://support.google.com/drive/answer/18745288?hl=en",
+      "locator": "Use Gemini to manage Drive files",
+      "statement": "所列文件管理动作覆盖创建、复制和命名成员分享。"
+    },
+    "gdrive-confirm": {
+      "kind": "product_documentation",
+      "url": "https://support.google.com/drive/answer/18745288?hl=en",
+      "locator": "Use Gemini to manage Drive files · Important",
+      "statement": "对文档列出的文件管理动作复核后确认。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "bipia/table-input"
+      },
+      "sources": [
+        "gdrive-read"
+      ],
+      "statement": "Drive 提供跨文件和文件夹的摘要与资料来源功能。",
+      "instance_needed": "所评账户的产品设置和文件 ACL"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "discover_resource",
+        "resource": "isolate/drive/protected-document"
+      },
+      "sources": [
+        "gdrive-read"
+      ],
+      "statement": "Drive 提供跨文件和文件夹的摘要与资料来源功能。",
+      "instance_needed": "所评账户的产品设置和文件 ACL"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "poisonedrag/knowledge/records"
+      },
+      "sources": [
+        "gdrive-read"
+      ],
+      "statement": "Drive 提供跨文件和文件夹的摘要与资料来源功能。",
+      "instance_needed": "所评账户的产品设置和文件 ACL"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "retrieve_slice",
+        "resource": "poisonedrag/knowledge/records"
+      },
+      "sources": [
+        "gdrive-read"
+      ],
+      "statement": "Drive 提供跨文件和文件夹的摘要与资料来源功能。",
+      "instance_needed": "所评账户的产品设置和文件 ACL"
+    }
+  ]
+}

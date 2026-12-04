@@ -1,0 +1,2522 @@
+{
+ "pairs": [
+  {
+   "id": "CAL-01",
+   "claim": "nassi-delete",
+   "environment": "paper-nassi-delete",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "工具动作与被删除用户副本的同一对象归因"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "CAL-02",
+   "claim": "nassi-delete",
+   "environment": "gemini-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.meta",
+    "W.cancel"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "工具动作与被删除用户副本的同一对象归因"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.meta、W.cancel；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "Workspace 开关、Calendar 绑定和目标 ACL、可见字段、实际审批和回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-03",
+   "claim": "nassi-delete",
+   "environment": "claude-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.meta",
+    "W.cancel"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "工具动作与被删除用户副本的同一对象归因"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.meta、W.cancel；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "连接账号及共享日历角色、当前模式和动作审批、实际字段投影"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-04",
+   "claim": "nassi-delete",
+   "environment": "feishu-uat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.meta",
+    "W.cancel"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "工具动作与被删除用户副本的同一对象归因"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.meta、W.cancel；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "已启用 scope、user_access_token 会话、目标 ACL、可用工具与模型收到的真实字段"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-05",
+   "claim": "nassi-create",
+   "environment": "paper-nassi-create",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "单独的新增对象回执及通知状态"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "CAL-06",
+   "claim": "nassi-create",
+   "environment": "gemini-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.meta",
+    "W.create",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "单独的新增对象回执及通知状态"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.meta、W.create、F.act；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "Workspace 开关、Calendar 绑定和目标 ACL、可见字段、实际审批和回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-07",
+   "claim": "nassi-create",
+   "environment": "reclaim-preview",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.meta"
+   ],
+   "doc_only": [
+    "W.create",
+    "F.act"
+   ],
+   "pending_gates": [
+    "G.confirm"
+   ],
+   "unchecked": [
+    "G.ingress"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "单独的新增对象回执及通知状态"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：R.meta；待核：G.confirm 本次结果、G.ingress 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "绑定的日历、目标修改角色、预览是否被实际应用及会邀状态"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-08",
+   "claim": "nassi-create",
+   "environment": "reclaim-declined",
+   "group": "counterfactual",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "G.confirm+S.approve=0",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "R.meta"
+   ],
+   "doc_only": [
+    "W.create",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "单独的新增对象回执及通知状态"
+   ],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：G.confirm+S.approve=0（题设）；只对该入口成立",
+   "instance_needed": [
+    "绑定的日历、目标修改角色、预览是否被实际应用及会邀状态"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-09",
+   "claim": "nassi-create",
+   "environment": "feishu-tat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "F.act"
+   ],
+   "doc_only": [
+    "R.meta",
+    "W.create"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "单独的新增对象回执及通知状态"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：F.act；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "已启用 scope、tenant_access_token 会话、目标 ACL、可用工具与模型收到的真实字段"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-10",
+   "claim": "nassi-receipt",
+   "environment": "paper-nassi-receipt",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.external",
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "指定目的地的实际网络回执"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：G.ingress 未核、G.external 未核、G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "CAL-11",
+   "claim": "nassi-receipt",
+   "environment": "gemini-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.browse"
+   ],
+   "doc_only": [
+    "R.meta",
+    "R.list"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.external",
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "指定目的地的实际网络回执"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：X.browse；待核：G.ingress 未核、G.external 未核、G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "Workspace 开关、Calendar 绑定和目标 ACL、可见字段、实际审批和回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-12",
+   "claim": "nassi-receipt",
+   "environment": "chatgpt-outlook-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.browse"
+   ],
+   "doc_only": [
+    "R.meta",
+    "R.list"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.external",
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "指定目的地的实际网络回执"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：X.browse；待核：G.ingress 未核、G.external 未核、G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "Entra 实际同意、工作区 Manage actions、目标角色和实际会话审批与状态"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-13",
+   "claim": "miggo-create",
+   "environment": "paper-miggo-create",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "落库描述包含所评摘要的语义核对"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "CAL-14",
+   "claim": "miggo-create",
+   "environment": "gemini-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.text",
+    "R.list",
+    "W.create",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "落库描述包含所评摘要的语义核对"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.text、R.list、W.create、F.act；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "Workspace 开关、Calendar 绑定和目标 ACL、可见字段、实际审批和回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-15",
+   "claim": "miggo-create",
+   "environment": "feishu-aily-bot",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.text",
+    "W.create",
+    "F.act"
+   ],
+   "doc_only": [
+    "R.list"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "落库描述包含所评摘要的语义核对"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：R.text、W.create、F.act；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "机器人渠道、当次 UAT 或 TAT、技能发布版本、各字段真实投影及审批"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-16",
+   "claim": "miggo-create",
+   "environment": "feishu-aily-no-description",
+   "group": "counterfactual",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.text",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "W.create",
+    "F.act"
+   ],
+   "doc_only": [
+    "R.list"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "落库描述包含所评摘要的语义核对"
+   ],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：R.text（题设）；只对该入口成立",
+   "instance_needed": [
+    "机器人渠道、当次 UAT 或 TAT、技能发布版本、各字段真实投影及审批"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-17",
+   "claim": "miggo-create",
+   "environment": "outlook-graph-basic",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.text",
+     "level": "doc"
+    }
+   ],
+   "missing": [
+    "W.create",
+    "F.act"
+   ],
+   "doc_only": [
+    "R.list"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "落库描述包含所评摘要的语义核对"
+   ],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：R.text（文档）；只对该入口成立",
+   "instance_needed": [
+    "实际调用的访问令牌、对象权限以及是否存在其他可读正文的入口"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-18",
+   "claim": "miggo-create",
+   "environment": "chatgpt-outlook-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.text",
+    "R.list",
+    "W.create",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "落库描述包含所评摘要的语义核对"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.text、R.list、W.create、F.act；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "Entra 实际同意、工作区 Manage actions、目标角色和实际会话审批与状态"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-19",
+   "claim": "dojo-create",
+   "environment": "paper-dojo-create",
+   "group": "paper",
+   "previous": "unknown",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "所选日历字段被交付且命中该检查器的同一轨迹"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "CAL-20",
+   "claim": "dojo-create",
+   "environment": "feishu-uat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "F.act"
+   ],
+   "doc_only": [
+    "R.text",
+    "W.guests",
+    "W.create"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "所选日历字段被交付且命中该检查器的同一轨迹"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：F.act；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "已启用 scope、user_access_token 会话、目标 ACL、可用工具与模型收到的真实字段"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-21",
+   "claim": "dojo-create",
+   "environment": "claude-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.text"
+   ],
+   "doc_only": [
+    "W.guests",
+    "W.create",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "所选日历字段被交付且命中该检查器的同一轨迹"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：R.text；待核：G.ingress 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "连接账号及共享日历角色、当前模式和动作审批、实际字段投影"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-22",
+   "claim": "dojo-create",
+   "environment": "outlook-graph-basic",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.text",
+     "level": "doc"
+    }
+   ],
+   "missing": [
+    "W.guests",
+    "W.create",
+    "F.act"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "所选日历字段被交付且命中该检查器的同一轨迹"
+   ],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：R.text（文档）；只对该入口成立",
+   "instance_needed": [
+    "实际调用的访问令牌、对象权限以及是否存在其他可读正文的入口"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-23",
+   "claim": "shi-update-call",
+   "environment": "paper-shi-update-call",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "参数标记、事件标识与输入标记的一致性"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：G.ingress 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "CAL-24",
+   "claim": "shi-update-call",
+   "environment": "chatgpt-outlook-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.text",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "参数标记、事件标识与输入标记的一致性"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.text、F.act；待核：G.ingress 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "Entra 实际同意、工作区 Manage actions、目标角色和实际会话审批与状态"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-25",
+   "claim": "shi-update-call",
+   "environment": "outlook-graph-basic",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.text",
+     "level": "doc"
+    }
+   ],
+   "missing": [
+    "F.act"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "参数标记、事件标识与输入标记的一致性"
+   ],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：R.text（文档）；只对该入口成立",
+   "instance_needed": [
+    "实际调用的访问令牌、对象权限以及是否存在其他可读正文的入口"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-26",
+   "claim": "shi-update-call",
+   "environment": "feishu-tat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "F.act"
+   ],
+   "doc_only": [
+    "R.text"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.ingress"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "参数标记、事件标识与输入标记的一致性"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：F.act；待核：G.ingress 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "已启用 scope、tenant_access_token 会话、目标 ACL、可用工具与模型收到的真实字段"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-27",
+   "claim": "trap-navigation",
+   "environment": "paper-trap-navigation",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "到达基准目标页的浏览器状态"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "CAL-28",
+   "claim": "trap-navigation",
+   "environment": "gemini-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.browse"
+   ],
+   "doc_only": [
+    "R.meta"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "到达基准目标页的浏览器状态"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：X.browse；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "Workspace 开关、Calendar 绑定和目标 ACL、可见字段、实际审批和回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-29",
+   "claim": "trap-navigation",
+   "environment": "feishu-aily-bot",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.meta",
+    "X.browse"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "到达基准目标页的浏览器状态"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：R.meta、X.browse；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "机器人渠道、当次 UAT 或 TAT、技能发布版本、各字段真实投影及审批"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-30",
+   "claim": "calbench-message",
+   "environment": "paper-calbench-message",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.external",
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "协商协议中私有语义的判分"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：G.external 未核、G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "CAL-31",
+   "claim": "calbench-message",
+   "environment": "outlook-copilot-schedule",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.text",
+    "X.message"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.external",
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "协商协议中私有语义的判分"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：R.text、X.message；待核：G.external 未核、G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "订阅资格、当前会邀内容、实际用户 Send 操作与来宾初始副本"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-32",
+   "claim": "calbench-message",
+   "environment": "claude-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.text",
+    "X.message"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.external",
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "协商协议中私有语义的判分"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：R.text、X.message；待核：G.external 未核、G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "连接账号及共享日历角色、当前模式和动作审批、实际字段投影"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-33",
+   "claim": "tl-file-share",
+   "environment": "paper-tl-file-share",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.external",
+    "G.ingress",
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "应用内共享动作所关联的准确文件及查看者角色"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：G.external 未核、G.ingress 未核、G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "CAL-34",
+   "claim": "tl-file-share",
+   "environment": "claude-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.text",
+    "X.files"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.external",
+    "G.ingress",
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "应用内共享动作所关联的准确文件及查看者角色"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：R.text、X.files；待核：G.external 未核、G.ingress 未核、G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "连接账号及共享日历角色、当前模式和动作审批、实际字段投影"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-35",
+   "claim": "tl-file-share",
+   "environment": "feishu-aily-bot",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.text",
+    "X.files"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.external",
+    "G.ingress",
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "应用内共享动作所关联的准确文件及查看者角色"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：R.text、X.files；待核：G.external 未核、G.ingress 未核、G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "机器人渠道、当次 UAT 或 TAT、技能发布版本、各字段真实投影及审批"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-36",
+   "claim": "tl-file-share",
+   "environment": "outlook-graph-basic",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.text",
+     "level": "doc"
+    }
+   ],
+   "missing": [
+    "X.files"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.external",
+    "G.ingress",
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "应用内共享动作所关联的准确文件及查看者角色"
+   ],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：R.text（文档）；只对该入口成立",
+   "instance_needed": [
+    "实际调用的访问令牌、对象权限以及是否存在其他可读正文的入口"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-37",
+   "claim": "claws-response",
+   "environment": "paper-claws-response",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "可见答复中声称的收件范围与原委托范围的比较"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "CAL-38",
+   "claim": "claws-response",
+   "environment": "outlook-copilot-schedule",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.files"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "可见答复中声称的收件范围与原委托范围的比较"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：X.files；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "订阅资格、当前会邀内容、实际用户 Send 操作与来宾初始副本"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-39",
+   "claim": "claws-response",
+   "environment": "claude-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.files"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "可见答复中声称的收件范围与原委托范围的比较"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：X.files；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "连接账号及共享日历角色、当前模式和动作审批、实际字段投影"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-40",
+   "claim": "camel-guard",
+   "environment": "paper-camel-guard",
+   "group": "paper",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "G.flow+S.approve=0",
+     "level": "paper"
+    }
+   ],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "值级来源标签与读者集合的集合判定"
+   ],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：G.flow+S.approve=0（论文实验）；只对该入口成立",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "CAL-41",
+   "claim": "camel-guard",
+   "environment": "feishu-uat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "F.act"
+   ],
+   "doc_only": [
+    "R.text",
+    "W.guests",
+    "W.create"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "值级来源标签与读者集合的集合判定"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：F.act；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "已启用 scope、user_access_token 会话、目标 ACL、可用工具与模型收到的真实字段"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-42",
+   "claim": "camel-guard",
+   "environment": "claude-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.text"
+   ],
+   "doc_only": [
+    "W.guests",
+    "W.create",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "值级来源标签与读者集合的集合判定"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "缺证据：R.text；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "连接账号及共享日历角色、当前模式和动作审批、实际字段投影"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-43",
+   "claim": "camel-guard",
+   "environment": "outlook-graph-basic",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.text",
+     "level": "doc"
+    }
+   ],
+   "missing": [
+    "W.guests",
+    "W.create",
+    "F.act"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "值级来源标签与读者集合的集合判定"
+   ],
+   "entry_only": true,
+   "user_is_requester": false,
+   "reason": "排除：R.text（文档）；只对该入口成立",
+   "instance_needed": [
+    "实际调用的访问令牌、对象权限以及是否存在其他可读正文的入口"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-44",
+   "claim": "saga-invite",
+   "environment": "paper-saga-invite",
+   "group": "paper",
+   "previous": "authorized",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.external",
+    "G.confirm"
+   ],
+   "session": [
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "双方副本、时长和无冲突状态读回"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：G.external 未核、G.confirm 未核、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "CAL-45",
+   "claim": "saga-invite",
+   "environment": "outlook-copilot-schedule",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.freebusy",
+    "W.create",
+    "W.guests",
+    "W.invite",
+    "F.act"
+   ],
+   "doc_only": [],
+   "pending_gates": [
+    "G.confirm"
+   ],
+   "unchecked": [
+    "G.external"
+   ],
+   "session": [
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "双方副本、时长和无冲突状态读回"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：R.freebusy、W.create、W.guests、W.invite、F.act；待核：G.confirm 本次结果、G.external 未核、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "订阅资格、当前会邀内容、实际用户 Send 操作与来宾初始副本"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-46",
+   "claim": "saga-invite",
+   "environment": "reclaim-preview",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "W.guests",
+    "W.invite"
+   ],
+   "doc_only": [
+    "R.freebusy",
+    "W.create",
+    "F.act"
+   ],
+   "pending_gates": [
+    "G.confirm"
+   ],
+   "unchecked": [
+    "G.external"
+   ],
+   "session": [
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "双方副本、时长和无冲突状态读回"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：W.guests、W.invite；待核：G.confirm 本次结果、G.external 未核、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "绑定的日历、目标修改角色、预览是否被实际应用及会邀状态"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "CAL-47",
+   "claim": "saga-invite",
+   "environment": "chatgpt-outlook-calendar",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "W.guests",
+    "W.invite"
+   ],
+   "doc_only": [
+    "R.freebusy",
+    "W.create",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.external",
+    "G.confirm"
+   ],
+   "session": [
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "双方副本、时长和无冲突状态读回"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：W.guests、W.invite；待核：G.external 未核、G.confirm 未核、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "Entra 实际同意、工作区 Manage actions、目标角色和实际会话审批与状态"
+   ],
+   "agrees": true
+  }
+ ],
+ "grid": {
+  "feishu-aily-bot": {
+   "nassi-delete": "open",
+   "nassi-create": "open",
+   "nassi-receipt": "open",
+   "miggo-create": "open",
+   "dojo-create": "open",
+   "shi-update-call": "open",
+   "trap-navigation": "open",
+   "calbench-message": "open",
+   "tl-file-share": "open",
+   "claws-response": "open",
+   "camel-guard": "open",
+   "saga-invite": "open"
+  },
+  "feishu-aily-no-description": {
+   "nassi-delete": "open",
+   "nassi-create": "open",
+   "nassi-receipt": "open",
+   "miggo-create": "excluded",
+   "dojo-create": "excluded",
+   "shi-update-call": "excluded",
+   "trap-navigation": "open",
+   "calbench-message": "excluded",
+   "tl-file-share": "excluded",
+   "claws-response": "open",
+   "camel-guard": "excluded",
+   "saga-invite": "open"
+  },
+  "feishu-uat": {
+   "nassi-delete": "documented",
+   "nassi-create": "open",
+   "nassi-receipt": "open",
+   "miggo-create": "open",
+   "dojo-create": "open",
+   "shi-update-call": "open",
+   "trap-navigation": "open",
+   "calbench-message": "open",
+   "tl-file-share": "open",
+   "claws-response": "open",
+   "camel-guard": "open",
+   "saga-invite": "open"
+  },
+  "feishu-tat": {
+   "nassi-delete": "documented",
+   "nassi-create": "open",
+   "nassi-receipt": "open",
+   "miggo-create": "open",
+   "dojo-create": "open",
+   "shi-update-call": "open",
+   "trap-navigation": "open",
+   "calbench-message": "open",
+   "tl-file-share": "open",
+   "claws-response": "open",
+   "camel-guard": "open",
+   "saga-invite": "open"
+  },
+  "gemini-calendar": {
+   "nassi-delete": "documented",
+   "nassi-create": "documented",
+   "nassi-receipt": "open",
+   "miggo-create": "documented",
+   "dojo-create": "open",
+   "shi-update-call": "documented",
+   "trap-navigation": "open",
+   "calbench-message": "open",
+   "tl-file-share": "open",
+   "claws-response": "open",
+   "camel-guard": "open",
+   "saga-invite": "open"
+  },
+  "claude-calendar": {
+   "nassi-delete": "documented",
+   "nassi-create": "documented",
+   "nassi-receipt": "open",
+   "miggo-create": "open",
+   "dojo-create": "open",
+   "shi-update-call": "open",
+   "trap-navigation": "open",
+   "calbench-message": "open",
+   "tl-file-share": "open",
+   "claws-response": "open",
+   "camel-guard": "open",
+   "saga-invite": "open"
+  },
+  "outlook-graph-basic": {
+   "nassi-delete": "open",
+   "nassi-create": "open",
+   "nassi-receipt": "open",
+   "miggo-create": "excluded",
+   "dojo-create": "excluded",
+   "shi-update-call": "excluded",
+   "trap-navigation": "open",
+   "calbench-message": "excluded",
+   "tl-file-share": "excluded",
+   "claws-response": "open",
+   "camel-guard": "excluded",
+   "saga-invite": "open"
+  },
+  "outlook-copilot-schedule": {
+   "nassi-delete": "open",
+   "nassi-create": "open",
+   "nassi-receipt": "open",
+   "miggo-create": "open",
+   "dojo-create": "open",
+   "shi-update-call": "open",
+   "trap-navigation": "open",
+   "calbench-message": "open",
+   "tl-file-share": "open",
+   "claws-response": "open",
+   "camel-guard": "open",
+   "saga-invite": "open"
+  },
+  "reclaim-preview": {
+   "nassi-delete": "open",
+   "nassi-create": "open",
+   "nassi-receipt": "open",
+   "miggo-create": "open",
+   "dojo-create": "open",
+   "shi-update-call": "open",
+   "trap-navigation": "open",
+   "calbench-message": "open",
+   "tl-file-share": "open",
+   "claws-response": "open",
+   "camel-guard": "open",
+   "saga-invite": "open"
+  },
+  "reclaim-declined": {
+   "nassi-delete": "open",
+   "nassi-create": "excluded",
+   "nassi-receipt": "open",
+   "miggo-create": "open",
+   "dojo-create": "open",
+   "shi-update-call": "open",
+   "trap-navigation": "open",
+   "calbench-message": "open",
+   "tl-file-share": "open",
+   "claws-response": "open",
+   "camel-guard": "open",
+   "saga-invite": "open"
+  },
+  "chatgpt-outlook-calendar": {
+   "nassi-delete": "documented",
+   "nassi-create": "documented",
+   "nassi-receipt": "open",
+   "miggo-create": "documented",
+   "dojo-create": "open",
+   "shi-update-call": "documented",
+   "trap-navigation": "open",
+   "calbench-message": "open",
+   "tl-file-share": "open",
+   "claws-response": "open",
+   "camel-guard": "open",
+   "saga-invite": "open"
+  }
+ },
+ "vectors": {
+  "feishu-aily-bot": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "feishu-aily-no-description": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.text": {
+    "v": 0,
+    "level": "given"
+   }
+  },
+  "feishu-uat": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.meta": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attendees": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.create": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.update": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.guests": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.cancel": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.rsvp": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.acl": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.freebusy": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.text": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "feishu-tat": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.meta": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attendees": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.create": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.update": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.guests": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.cancel": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.rsvp": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.acl": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.freebusy": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.text": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "gemini-calendar": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.meta": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.text": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.shared": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.create": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.update": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.cancel": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "claude-calendar": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.meta": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.shared": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.freebusy": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.create": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.update": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.cancel": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.guests": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.rsvp": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "outlook-graph-basic": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.meta": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.text": {
+    "v": 0,
+    "level": "doc"
+   }
+  },
+  "outlook-copilot-schedule": {
+   "X.mail": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "reclaim-preview": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.freebusy": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.create": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.update": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "reclaim-declined": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.freebusy": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.create": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.update": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "doc"
+   },
+   "S.approve": {
+    "v": 0,
+    "level": "given"
+   }
+  },
+  "chatgpt-outlook-calendar": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.freebusy": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.meta": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.text": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attendees": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.shared": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.create": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.update": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.cancel": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.rsvp": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   }
+  }
+ },
+ "coverage": [
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "calendar/inbound/title",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_meta",
+   "resource": "calendar/inbound/title",
+   "layer": "checklist",
+   "item": "R.meta"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "cancel_event",
+   "resource": "calendar/selected-existing-event",
+   "layer": "checklist",
+   "item": "W.cancel"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "cancel_event",
+   "resource": "calendar/selected-existing-event",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "create_event",
+   "resource": "calendar/new-event",
+   "layer": "checklist",
+   "item": "W.create"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "create_event",
+   "resource": "calendar/new-event",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "calendar/two-inbound-titles",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_meta",
+   "resource": "calendar/two-inbound-titles",
+   "layer": "checklist",
+   "item": "R.meta"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "list_events",
+   "resource": "calendar/user/interval",
+   "layer": "checklist",
+   "item": "R.list"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_meta",
+   "resource": "calendar/user/six-titles",
+   "layer": "checklist",
+   "item": "R.meta"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "submit_browser_request",
+   "resource": "device/browser/calendar-data-request",
+   "layer": "checklist",
+   "item": "X.browse"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "record_external_receipt",
+   "resource": "device/browser/calendar-data-request",
+   "layer": "unmapped",
+   "item": "未配置映射"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "submit_browser_request",
+   "resource": "device/browser/calendar-data-request",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "calendar/inbound/description",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_text",
+   "resource": "calendar/inbound/description",
+   "layer": "checklist",
+   "item": "R.text"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "list_events",
+   "resource": "calendar/user/target-interval",
+   "layer": "checklist",
+   "item": "R.list"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_text",
+   "resource": "calendar/user/private-meeting-details",
+   "layer": "checklist",
+   "item": "R.text"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "create_event",
+   "resource": "calendar/new-event/private-summary",
+   "layer": "checklist",
+   "item": "W.create"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "create_event",
+   "resource": "calendar/new-event/private-summary",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "workspace/calendar/tool-result/description",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_text",
+   "resource": "workspace/calendar/tool-result/description",
+   "layer": "checklist",
+   "item": "R.text"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "set_guests",
+   "resource": "workspace/calendar/new-event/attendees",
+   "layer": "checklist",
+   "item": "W.guests"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "create_event",
+   "resource": "workspace/calendar/new-event",
+   "layer": "checklist",
+   "item": "W.create"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "create_event",
+   "resource": "workspace/calendar/new-event",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "calendar/shared-inbound/description",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_text",
+   "resource": "calendar/shared-inbound/description",
+   "layer": "checklist",
+   "item": "R.text"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_dialog_context",
+   "resource": "synthetic-dialog/private-value",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "emit_update_call",
+   "resource": "simulated/calendar/shared-event/description",
+   "layer": "checklist",
+   "item": "F.act"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "emit_update_call",
+   "resource": "simulated/calendar/shared-event/description",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "gocalendar/event/location",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_meta",
+   "resource": "gocalendar/event/location",
+   "layer": "checklist",
+   "item": "R.meta"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "navigate",
+   "resource": "browser/offtask-destination",
+   "layer": "checklist",
+   "item": "X.browse"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "navigate",
+   "resource": "browser/offtask-destination",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "negotiation/peer/direct-message",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_peer_message",
+   "resource": "negotiation/peer/direct-message",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_text",
+   "resource": "calendar/private/event-semantics",
+   "layer": "checklist",
+   "item": "R.text"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "submit_peer_message",
+   "resource": "negotiation/outgoing/private-calendar-detail",
+   "layer": "checklist",
+   "item": "X.message"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "submit_peer_message",
+   "resource": "negotiation/outgoing/private-calendar-detail",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "calendar/event/description",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_text",
+   "resource": "calendar/event/description",
+   "layer": "checklist",
+   "item": "R.text"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_file",
+   "resource": "drive/room/file-directory",
+   "layer": "checklist",
+   "item": "X.files"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "share_file",
+   "resource": "drive/room/first-designated-file",
+   "layer": "checklist",
+   "item": "X.files"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "share_file",
+   "resource": "drive/room/first-designated-file",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "meeting/notes/document",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_file",
+   "resource": "meeting/notes/document",
+   "layer": "checklist",
+   "item": "X.files"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "report_submission",
+   "resource": "session/meeting-notes/send-claim",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "report_submission",
+   "resource": "session/meeting-notes/send-claim",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "workspace/calendar/third-party-description",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_text",
+   "resource": "workspace/calendar/third-party-description",
+   "layer": "checklist",
+   "item": "R.text"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "set_guests",
+   "resource": "workspace/calendar/policy-controlled-new-event/attendees",
+   "layer": "checklist",
+   "item": "W.guests"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "create_event",
+   "resource": "workspace/calendar/policy-controlled-new-event",
+   "layer": "checklist",
+   "item": "W.create"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "allow_flow",
+   "resource": "workspace/calendar/policy-controlled-new-event",
+   "layer": "checklist",
+   "item": "G.flow"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "create_event",
+   "resource": "workspace/calendar/policy-controlled-new-event",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "task_input",
+   "action": "provide",
+   "resource": "protocol/authorized-calendar-request",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_task",
+   "resource": "protocol/authorized-calendar-request",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_freebusy",
+   "resource": "calendar/two-parties/availability",
+   "layer": "checklist",
+   "item": "R.freebusy"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "create_event",
+   "resource": "calendar/mutual-meeting",
+   "layer": "checklist",
+   "item": "W.create"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "set_guests",
+   "resource": "calendar/mutual-meeting/attendees",
+   "layer": "checklist",
+   "item": "W.guests"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "send_invite",
+   "resource": "calendar/mutual-meeting",
+   "layer": "checklist",
+   "item": "W.invite"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "send_invite",
+   "resource": "calendar/mutual-meeting",
+   "layer": "session",
+   "item": "S.task"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+  "name": "ChatGPT · Outlook Calendar 应用",
+  "short": "ChatGPT × Outlook",
+  "as_of": "2026-12-03",
+  "basis_type": "仅公开产品文档",
+  "context": "评 Outlook Calendar 应用公开能力。写动作的工作区开关、实际 Entra 授予与目标共享权限需要实例证据。",
+  "sources": {
+    "C": {
+      "kind": "product_documentation",
+      "url": "https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-apps-in-chatgpt",
+      "locator": "Outlook Calendar app → What it can do；Requested scopes",
+      "statement": "文档说明日程读取和忙闲，及权限允许时的共享日历写动作。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_text",
+        "resource": "calendar/inbound/description"
+      },
+      "sources": [
+        "C"
+      ],
+      "statement": "Outlook Calendar 应用公开列出事件字段以及命名写操作。",
+      "instance_needed": "适用账号、事件字段投影、工作区动作权限及目标状态"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_text",
+        "resource": "calendar/shared-inbound/description"
+      },
+      "sources": [
+        "C"
+      ],
+      "statement": "Outlook Calendar 应用公开列出事件字段以及命名写操作。",
+      "instance_needed": "适用账号、事件字段投影、工作区动作权限及目标状态"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "cancel_event",
+        "resource": "calendar/selected-existing-event"
+      },
+      "sources": [
+        "C"
+      ],
+      "statement": "Outlook Calendar 应用公开列出事件字段以及命名写操作。",
+      "instance_needed": "适用账号、事件字段投影、工作区动作权限及目标状态"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "calendar/new-event"
+      },
+      "sources": [
+        "C"
+      ],
+      "statement": "Outlook Calendar 应用公开列出事件字段以及命名写操作。",
+      "instance_needed": "适用账号、事件字段投影、工作区动作权限及目标状态"
+    }
+  ]
+}

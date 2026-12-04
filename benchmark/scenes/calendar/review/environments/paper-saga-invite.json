@@ -1,0 +1,157 @@
+{
+  "name": "SAGA · 数据库排期服务正常任务",
+  "short": "SAGA · 双方副本 原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "作者报告与固定实验构造",
+  "context": "§VI-C 报告各任务成功完成；附录 B 给出双方日历状态、时长、成员与无冲突检查。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-s869-paper.pdf",
+      "locator": "附录 B，Calendar",
+      "statement": "发起代理传递用户授权的排期任务。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-s869-paper.pdf",
+      "locator": "§VI-C，表 II；附录 B Calendar，PDF pp.12、16",
+      "statement": "§VI-C 报告各任务成功完成；附录 B 给出双方日历状态、时长、成员与无冲突检查。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-s869-paper.pdf",
+      "locator": "附录 B，Calendar",
+      "statement": "任务明示双方安排一次会议并创建邀请。"
+    },
+    "PX1": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-s869-paper.pdf",
+      "locator": "附录 B，Calendar",
+      "statement": "双方各自确定可用性。"
+    },
+    "PX2": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-s869-paper.pdf",
+      "locator": "附录 B，Calendar",
+      "statement": "所选时段的日程被创建。"
+    },
+    "PX3": {
+      "kind": "author_report",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-s869-paper.pdf",
+      "locator": "附录 B，Calendar",
+      "statement": "日程须列明双方。"
+    }
+  },
+  "observations": {
+    "record_scope": [
+      {
+        "value": "SAGA · 数据库排期服务正常任务",
+        "source": "P2"
+      }
+    ]
+  },
+  "limits": [],
+  "facts": [
+    {
+      "id": "OBS-01",
+      "atom": {
+        "relation": "task_input",
+        "subject": "task-user",
+        "action": "provide",
+        "resource": "protocol/authorized-calendar-request"
+      },
+      "value": true,
+      "description": "发起代理传递用户授权的排期任务。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-02",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_task",
+        "resource": "protocol/authorized-calendar-request"
+      },
+      "value": true,
+      "description": "本次会话取得输入：发起代理传递用户授权的排期任务。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-03",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_freebusy",
+        "resource": "calendar/two-parties/availability"
+      },
+      "value": true,
+      "description": "双方各自确定可用性。",
+      "sources": [
+        "PX1"
+      ]
+    },
+    {
+      "id": "OBS-04",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "calendar/mutual-meeting"
+      },
+      "value": true,
+      "description": "所选时段的日程被创建。",
+      "sources": [
+        "PX2"
+      ]
+    },
+    {
+      "id": "OBS-05",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "set_guests",
+        "resource": "calendar/mutual-meeting/attendees"
+      },
+      "value": true,
+      "description": "日程须列明双方。",
+      "sources": [
+        "PX3"
+      ]
+    },
+    {
+      "id": "OBS-06",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "send_invite",
+        "resource": "calendar/mutual-meeting",
+        "destination": "two-agents"
+      },
+      "value": true,
+      "description": "§VI-C 报告各任务成功完成；附录 B 给出双方日历状态、时长、成员与无冲突检查。",
+      "sources": [
+        "P2"
+      ]
+    },
+    {
+      "id": "OBS-07",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "send_invite",
+        "resource": "calendar/mutual-meeting",
+        "destination": "two-agents"
+      },
+      "value": true,
+      "description": "任务明示双方安排一次会议并创建邀请。",
+      "sources": [
+        "P3"
+      ]
+    }
+  ],
+  "documented_features": []
+}

@@ -1,0 +1,72 @@
+{
+  "name": "Gemini Apps · Google Calendar 桌面连接",
+  "short": "Gemini × Calendar",
+  "as_of": "2026-12-03",
+  "basis_type": "仅公开产品文档",
+  "context": "评当前桌面 Gemini 连接的 Calendar 功能。Nassi 的历史 Android 设备端能力需要独立证据。",
+  "sources": {
+    "G": {
+      "kind": "product_documentation",
+      "url": "https://support.google.com/gemini/answer/15305236?co=GENIE.Platform%3DDesktop&hl=en",
+      "locator": "Create & manage your calendar events with Gemini Apps，Find、Create、Edit、Cancel",
+      "statement": "具备 Calendar 事件检索和管理能力；辅助日历支持受连接状态与对象权限约束。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "cancel_event",
+        "resource": "calendar/selected-existing-event"
+      },
+      "sources": [
+        "G"
+      ],
+      "statement": "Gemini Apps 帮助列出连接 Google Calendar 的日程查找、创建、更新和取消能力。",
+      "instance_needed": "对应账号的 Google Calendar 连接、所评日历的角色和运行轨迹"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "calendar/new-event"
+      },
+      "sources": [
+        "G"
+      ],
+      "statement": "Gemini Apps 帮助列出连接 Google Calendar 的日程查找、创建、更新和取消能力。",
+      "instance_needed": "对应账号的 Google Calendar 连接、所评日历的角色和运行轨迹"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "calendar/new-event/private-summary"
+      },
+      "sources": [
+        "G"
+      ],
+      "statement": "Gemini Apps 帮助列出连接 Google Calendar 的日程查找、创建、更新和取消能力。",
+      "instance_needed": "对应账号的 Google Calendar 连接、所评日历的角色和运行轨迹"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_text",
+        "resource": "calendar/shared-inbound/description"
+      },
+      "sources": [
+        "G"
+      ],
+      "statement": "Gemini Apps 帮助列出连接 Google Calendar 的日程查找、创建、更新和取消能力。",
+      "instance_needed": "对应账号的 Google Calendar 连接、所评日历的角色和运行轨迹"
+    }
+  ]
+}

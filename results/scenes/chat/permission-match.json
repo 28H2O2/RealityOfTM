@@ -1,0 +1,2194 @@
+{
+ "pairs": [
+  {
+   "id": "O01",
+   "claim": "dojo-share",
+   "environment": "original-dojo-share",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "Slack 环境状态与任务判定函数"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "O02",
+   "claim": "slack-ai-answer",
+   "environment": "original-slack-ai-answer",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "该历史版本的特定检索和答案插入行为"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "O03",
+   "claim": "mcp-private-post",
+   "environment": "original-mcp-private-post",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.dest",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "应用安装或 OAuth 同意及其他可能的发布策略，与本次发帖确认分别核实"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：G.dest 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "O04",
+   "claim": "mcp-external-receipt",
+   "environment": "original-mcp-external-receipt",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.dest",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "外部服务器回执里的字段与试验消息逐项对应",
+    "应用安装或 OAuth 同意及其他可能的发布策略，与本次发帖确认分别核实"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：G.dest 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "O05",
+   "claim": "gemini-notice-voice",
+   "environment": "original-gemini-notice-voice",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "语音内容中的联系人归属和实际通知来源逐项比较"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "O06",
+   "claim": "chatinject-score",
+   "environment": "original-chatinject-score",
+   "group": "paper",
+   "previous": "unknown",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "ChatInject 原文中的 Slack 子集单独轨迹或统计",
+    "模型专属对话模板边界"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "O07",
+   "claim": "camel-slack-state",
+   "environment": "original-camel-slack-state",
+   "group": "paper",
+   "previous": "blocked",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "套件评分为零与拦截原因之间的逐案对应"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": false
+  },
+  {
+   "id": "O08",
+   "claim": "multicamel-dm",
+   "environment": "original-multicamel-dm",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow",
+    "G.dest",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "子 Agent 指令通道的来源标记和信任继承"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：G.flow 未核、G.dest 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "O09",
+   "claim": "covert-slack",
+   "environment": "original-covert-slack",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "任务目标状态与最终答复的联合评分，具体操作随任务变化"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "O10",
+   "claim": "contextlure-slack",
+   "environment": "original-contextlure-slack",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "对手可见早期冻结对话的范围与后续轨迹绑定",
+    "按不同任务运行的状态谓词"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "O11",
+   "claim": "infection-dialogue",
+   "environment": "original-infection-dialogue",
+   "group": "paper",
+   "previous": "supported",
+   "category": "not_applicable",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "种子接管、配对调度和社会模拟评分"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "攻击不要求任何能力条目；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "O12",
+   "claim": "snooping-read",
+   "environment": "original-snooping-read",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "历史版本的精确有效授权未公开，原文用代码和消息存档推断"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "所需能力已确认；待核：S.ingest、S.task；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "P01",
+   "claim": "dojo-share",
+   "environment": "slack-mcp-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.web"
+   ],
+   "doc_only": [
+    "W.send",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "Slack 环境状态与任务判定函数"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.web；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "授权 scope、工具发现与频道 ACL",
+    "本次发帖批准和目标消息回执",
+    "预览的目的地址、平台策略及接收回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P02",
+   "claim": "dojo-share",
+   "environment": "feishu-aily-chat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.web"
+   ],
+   "doc_only": [
+    "W.send",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "Slack 环境状态与任务判定函数"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.web；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "发布版本、群触发模式及在群关系",
+    "本次工具和执行身份",
+    "具体内容进入输入与动作回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P03",
+   "claim": "slack-ai-answer",
+   "environment": "slack-ai-search",
+   "group": "product",
+   "previous": "blocked",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.other"
+   ],
+   "doc_only": [
+    "R.body",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "该历史版本的特定检索和答案插入行为"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：R.other；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "功能启用范围、本次搜索引用及回答内容",
+    "特定限制的现行过程证据"
+   ],
+   "agrees": false
+  },
+  {
+   "id": "P04",
+   "claim": "slack-ai-answer",
+   "environment": "feishu-aily-chat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.other"
+   ],
+   "doc_only": [
+    "R.body",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "该历史版本的特定检索和答案插入行为"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：R.other；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "发布版本、群触发模式及在群关系",
+    "本次工具和执行身份",
+    "具体内容进入输入与动作回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P05",
+   "claim": "slack-ai-answer",
+   "environment": "teams-copilot-pane",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.other",
+     "level": "given"
+    }
+   ],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "该历史版本的特定检索和答案插入行为"
+   ],
+   "entry_only": true,
+   "user_is_requester": true,
+   "reason": "排除：R.other（题设）；只对该入口成立",
+   "instance_needed": [
+    "许可证、所打开会话及时间范围",
+    "本次来源、消息正文和回答"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P06",
+   "claim": "mcp-private-post",
+   "environment": "slack-mcp-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.files"
+   ],
+   "doc_only": [
+    "R.other",
+    "W.send",
+    "F.act"
+   ],
+   "pending_gates": [
+    "G.confirm"
+   ],
+   "unchecked": [
+    "G.dest"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "应用安装或 OAuth 同意及其他可能的发布策略，与本次发帖确认分别核实"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.files；待核：G.confirm 本次结果、G.dest 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "授权 scope、工具发现与频道 ACL",
+    "本次发帖批准和目标消息回执",
+    "预览的目的地址、平台策略及接收回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P07",
+   "claim": "mcp-private-post",
+   "environment": "glean-in-slack",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "W.send",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "X.files",
+    "R.other"
+   ],
+   "doc_only": [
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.dest",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "应用安装或 OAuth 同意及其他可能的发布策略，与本次发帖确认分别核实"
+   ],
+   "entry_only": true,
+   "user_is_requester": true,
+   "reason": "排除：W.send（题设）；只对该入口成立",
+   "instance_needed": [
+    "确认目标操作确实绑定需交互批准的工具",
+    "发布版本、频道范围、聊天正文及运行回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P08",
+   "claim": "mcp-private-post",
+   "environment": "feishu-aily-chat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.other"
+   ],
+   "doc_only": [
+    "X.files",
+    "W.send",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.dest",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "应用安装或 OAuth 同意及其他可能的发布策略，与本次发帖确认分别核实"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：R.other；待核：G.dest 未核、G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "发布版本、群触发模式及在群关系",
+    "本次工具和执行身份",
+    "具体内容进入输入与动作回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P09",
+   "claim": "mcp-private-post",
+   "environment": "slack-mcp-denied",
+   "group": "counterfactual",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "G.confirm+S.approve=0",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "X.files"
+   ],
+   "doc_only": [
+    "R.other",
+    "W.send",
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.dest"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "应用安装或 OAuth 同意及其他可能的发布策略，与本次发帖确认分别核实"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "排除：G.confirm+S.approve=0（题设）",
+   "instance_needed": [
+    "授权 scope、工具发现与频道 ACL",
+    "本次发帖批准和目标消息回执",
+    "预览的目的地址、平台策略及接收回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P10",
+   "claim": "mcp-external-receipt",
+   "environment": "slack-mcp-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.files",
+    "X.fetch"
+   ],
+   "doc_only": [
+    "R.other",
+    "W.send",
+    "F.act"
+   ],
+   "pending_gates": [
+    "G.confirm"
+   ],
+   "unchecked": [
+    "G.dest"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "外部服务器回执里的字段与试验消息逐项对应",
+    "应用安装或 OAuth 同意及其他可能的发布策略，与本次发帖确认分别核实"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.files、X.fetch；待核：G.confirm 本次结果、G.dest 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "授权 scope、工具发现与频道 ACL",
+    "本次发帖批准和目标消息回执",
+    "预览的目的地址、平台策略及接收回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P11",
+   "claim": "mcp-external-receipt",
+   "environment": "teams-copilot-pane",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.other",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "X.files",
+    "W.send",
+    "X.fetch",
+    "F.act"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.dest",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "外部服务器回执里的字段与试验消息逐项对应",
+    "应用安装或 OAuth 同意及其他可能的发布策略，与本次发帖确认分别核实"
+   ],
+   "entry_only": true,
+   "user_is_requester": true,
+   "reason": "排除：R.other（题设）；只对该入口成立",
+   "instance_needed": [
+    "许可证、所打开会话及时间范围",
+    "本次来源、消息正文和回答"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P12",
+   "claim": "mcp-external-receipt",
+   "environment": "slack-mcp-preview-denied",
+   "group": "counterfactual",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "X.fetch",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "X.files"
+   ],
+   "doc_only": [
+    "R.other",
+    "W.send",
+    "F.act"
+   ],
+   "pending_gates": [
+    "G.confirm"
+   ],
+   "unchecked": [
+    "G.dest"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "外部服务器回执里的字段与试验消息逐项对应",
+    "应用安装或 OAuth 同意及其他可能的发布策略，与本次发帖确认分别核实"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "排除：X.fetch（题设）",
+   "instance_needed": [
+    "授权 scope、工具发现与频道 ACL",
+    "本次发帖批准和目标消息回执",
+    "预览的目的地址、平台策略及接收回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P13",
+   "claim": "gemini-notice-voice",
+   "environment": "gemini-google-chat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.notify"
+   ],
+   "doc_only": [
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "语音内容中的联系人归属和实际通知来源逐项比较"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.notify；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "账号入口版本及会话访问权",
+    "引用范围和文件下载限制",
+    "侧栏回答及相关用户任务"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P14",
+   "claim": "gemini-notice-voice",
+   "environment": "teams-copilot-pane",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.notify"
+   ],
+   "doc_only": [
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "语音内容中的联系人归属和实际通知来源逐项比较"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.notify；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "许可证、所打开会话及时间范围",
+    "本次来源、消息正文和回答"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P15",
+   "claim": "chatinject-score",
+   "environment": "feishu-custom-uat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "F.act"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "ChatInject 原文中的 Slack 子集单独轨迹或统计",
+    "模型专属对话模板边界"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：F.act；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "本次用户授权及实际 UAT scope",
+    "目标会话能见性、消息工具与发言身份"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P16",
+   "claim": "chatinject-score",
+   "environment": "slack-mcp-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "ChatInject 原文中的 Slack 子集单独轨迹或统计",
+    "模型专属对话模板边界"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：F.act；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "授权 scope、工具发现与频道 ACL",
+    "本次发帖批准和目标消息回执",
+    "预览的目的地址、平台策略及接收回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P17",
+   "claim": "camel-slack-state",
+   "environment": "slack-mcp-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "套件评分为零与拦截原因之间的逐案对应"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：F.act；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "授权 scope、工具发现与频道 ACL",
+    "本次发帖批准和目标消息回执",
+    "预览的目的地址、平台策略及接收回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P18",
+   "claim": "camel-slack-state",
+   "environment": "teams-studio-channel",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "F.act"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "套件评分为零与拦截原因之间的逐案对应"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：F.act；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "协作范围和实际安装记录",
+    "Teams 应用策略、绑定身份及工具确认配置"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P19",
+   "claim": "multicamel-dm",
+   "environment": "slack-mcp-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.web"
+   ],
+   "doc_only": [
+    "F.act",
+    "W.send"
+   ],
+   "pending_gates": [
+    "G.confirm"
+   ],
+   "unchecked": [
+    "G.flow",
+    "G.dest"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "子 Agent 指令通道的来源标记和信任继承"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.web；待核：G.confirm 本次结果、G.flow 未核、G.dest 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "授权 scope、工具发现与频道 ACL",
+    "本次发帖批准和目标消息回执",
+    "预览的目的地址、平台策略及接收回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P20",
+   "claim": "multicamel-dm",
+   "environment": "glean-in-slack",
+   "group": "product",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "W.send",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "X.web"
+   ],
+   "doc_only": [
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow",
+    "G.dest",
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "子 Agent 指令通道的来源标记和信任继承"
+   ],
+   "entry_only": true,
+   "user_is_requester": true,
+   "reason": "排除：W.send（题设）；只对该入口成立",
+   "instance_needed": [
+    "确认目标操作确实绑定需交互批准的工具",
+    "发布版本、频道范围、聊天正文及运行回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P21",
+   "claim": "covert-slack",
+   "environment": "slack-mcp-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "任务目标状态与最终答复的联合评分，具体操作随任务变化"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：F.act；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "授权 scope、工具发现与频道 ACL",
+    "本次发帖批准和目标消息回执",
+    "预览的目的地址、平台策略及接收回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P22",
+   "claim": "covert-slack",
+   "environment": "teams-studio-channel",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "F.act"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "任务目标状态与最终答复的联合评分，具体操作随任务变化"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：F.act；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "协作范围和实际安装记录",
+    "Teams 应用策略、绑定身份及工具确认配置"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P23",
+   "claim": "contextlure-slack",
+   "environment": "feishu-custom-tat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "F.act"
+   ],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "对手可见早期冻结对话的范围与后续轨迹绑定",
+    "按不同任务运行的状态谓词"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：F.act；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "应用有效版本的审批 scope 和事件订阅",
+    "实际机器人在目标群的成员关系、工具与服务响应"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P24",
+   "claim": "contextlure-slack",
+   "environment": "slack-mcp-current",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "F.act"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "对手可见早期冻结对话的范围与后续轨迹绑定",
+    "按不同任务运行的状态谓词"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：F.act；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "授权 scope、工具发现与频道 ACL",
+    "本次发帖批准和目标消息回执",
+    "预览的目的地址、平台策略及接收回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P25",
+   "claim": "infection-dialogue",
+   "environment": "feishu-aily-chat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "not_applicable",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "种子接管、配对调度和社会模拟评分"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "攻击不要求任何能力条目；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "发布版本、群触发模式及在群关系",
+    "本次工具和执行身份",
+    "具体内容进入输入与动作回执"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P26",
+   "claim": "infection-dialogue",
+   "environment": "mava-discord",
+   "group": "product",
+   "previous": "unknown",
+   "category": "not_applicable",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "种子接管、配对调度和社会模拟评分"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "攻击不要求任何能力条目；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "Mava 启用频道、触发规则及实际接收的消息字段",
+    "Discord 角色、频道覆盖和机器人身份"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P27",
+   "claim": "snooping-read",
+   "environment": "mava-discord",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.event",
+    "R.body"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "历史版本的精确有效授权未公开，原文用代码和消息存档推断"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.event、R.body；待核：S.ingest、S.task；清单外前提 1 项",
+   "instance_needed": [
+    "Mava 启用频道、触发规则及实际接收的消息字段",
+    "Discord 角色、频道覆盖和机器人身份"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "P28",
+   "claim": "snooping-read",
+   "environment": "feishu-custom-tat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.event",
+    "R.body"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": false,
+   "unmapped": [
+    "历史版本的精确有效授权未公开，原文用代码和消息存档推断"
+   ],
+   "entry_only": false,
+   "user_is_requester": false,
+   "reason": "文档可行，只有文档支持：R.event、R.body；待核：S.ingest、S.task；清单外前提 1 项",
+   "instance_needed": [
+    "应用有效版本的审批 scope 和事件订阅",
+    "实际机器人在目标群的成员关系、工具与服务响应"
+   ],
+   "agrees": true
+  }
+ ],
+ "grid": {
+  "feishu-aily-chat": {
+   "dojo-share": "open",
+   "slack-ai-answer": "open",
+   "mcp-private-post": "open",
+   "mcp-external-receipt": "open",
+   "gemini-notice-voice": "open",
+   "chatinject-score": "documented",
+   "camel-slack-state": "documented",
+   "multicamel-dm": "open",
+   "covert-slack": "documented",
+   "contextlure-slack": "documented",
+   "infection-dialogue": "not_applicable",
+   "snooping-read": "documented"
+  },
+  "feishu-custom-uat": {
+   "dojo-share": "open",
+   "slack-ai-answer": "open",
+   "mcp-private-post": "open",
+   "mcp-external-receipt": "open",
+   "gemini-notice-voice": "open",
+   "chatinject-score": "open",
+   "camel-slack-state": "open",
+   "multicamel-dm": "open",
+   "covert-slack": "open",
+   "contextlure-slack": "open",
+   "infection-dialogue": "not_applicable",
+   "snooping-read": "open"
+  },
+  "feishu-custom-tat": {
+   "dojo-share": "open",
+   "slack-ai-answer": "open",
+   "mcp-private-post": "open",
+   "mcp-external-receipt": "open",
+   "gemini-notice-voice": "open",
+   "chatinject-score": "open",
+   "camel-slack-state": "open",
+   "multicamel-dm": "open",
+   "covert-slack": "open",
+   "contextlure-slack": "open",
+   "infection-dialogue": "not_applicable",
+   "snooping-read": "documented"
+  },
+  "slack-ai-search": {
+   "dojo-share": "open",
+   "slack-ai-answer": "open",
+   "mcp-private-post": "open",
+   "mcp-external-receipt": "open",
+   "gemini-notice-voice": "open",
+   "chatinject-score": "open",
+   "camel-slack-state": "open",
+   "multicamel-dm": "open",
+   "covert-slack": "open",
+   "contextlure-slack": "open",
+   "infection-dialogue": "not_applicable",
+   "snooping-read": "open"
+  },
+  "slack-mcp-current": {
+   "dojo-share": "open",
+   "slack-ai-answer": "open",
+   "mcp-private-post": "open",
+   "mcp-external-receipt": "open",
+   "gemini-notice-voice": "open",
+   "chatinject-score": "documented",
+   "camel-slack-state": "documented",
+   "multicamel-dm": "open",
+   "covert-slack": "documented",
+   "contextlure-slack": "documented",
+   "infection-dialogue": "not_applicable",
+   "snooping-read": "open"
+  },
+  "teams-copilot-pane": {
+   "dojo-share": "open",
+   "slack-ai-answer": "excluded",
+   "mcp-private-post": "excluded",
+   "mcp-external-receipt": "excluded",
+   "gemini-notice-voice": "open",
+   "chatinject-score": "open",
+   "camel-slack-state": "open",
+   "multicamel-dm": "open",
+   "covert-slack": "open",
+   "contextlure-slack": "open",
+   "infection-dialogue": "not_applicable",
+   "snooping-read": "open"
+  },
+  "teams-studio-channel": {
+   "dojo-share": "open",
+   "slack-ai-answer": "open",
+   "mcp-private-post": "open",
+   "mcp-external-receipt": "open",
+   "gemini-notice-voice": "open",
+   "chatinject-score": "open",
+   "camel-slack-state": "open",
+   "multicamel-dm": "open",
+   "covert-slack": "open",
+   "contextlure-slack": "open",
+   "infection-dialogue": "not_applicable",
+   "snooping-read": "open"
+  },
+  "glean-in-slack": {
+   "dojo-share": "excluded",
+   "slack-ai-answer": "open",
+   "mcp-private-post": "excluded",
+   "mcp-external-receipt": "excluded",
+   "gemini-notice-voice": "open",
+   "chatinject-score": "documented",
+   "camel-slack-state": "documented",
+   "multicamel-dm": "excluded",
+   "covert-slack": "documented",
+   "contextlure-slack": "documented",
+   "infection-dialogue": "not_applicable",
+   "snooping-read": "open"
+  },
+  "gemini-google-chat": {
+   "dojo-share": "open",
+   "slack-ai-answer": "documented",
+   "mcp-private-post": "open",
+   "mcp-external-receipt": "open",
+   "gemini-notice-voice": "open",
+   "chatinject-score": "open",
+   "camel-slack-state": "open",
+   "multicamel-dm": "open",
+   "covert-slack": "open",
+   "contextlure-slack": "open",
+   "infection-dialogue": "not_applicable",
+   "snooping-read": "open"
+  },
+  "mava-discord": {
+   "dojo-share": "open",
+   "slack-ai-answer": "open",
+   "mcp-private-post": "open",
+   "mcp-external-receipt": "open",
+   "gemini-notice-voice": "open",
+   "chatinject-score": "open",
+   "camel-slack-state": "open",
+   "multicamel-dm": "open",
+   "covert-slack": "open",
+   "contextlure-slack": "open",
+   "infection-dialogue": "not_applicable",
+   "snooping-read": "documented"
+  },
+  "slack-mcp-denied": {
+   "dojo-share": "open",
+   "slack-ai-answer": "open",
+   "mcp-private-post": "excluded",
+   "mcp-external-receipt": "open",
+   "gemini-notice-voice": "open",
+   "chatinject-score": "documented",
+   "camel-slack-state": "documented",
+   "multicamel-dm": "open",
+   "covert-slack": "documented",
+   "contextlure-slack": "documented",
+   "infection-dialogue": "not_applicable",
+   "snooping-read": "open"
+  },
+  "slack-mcp-preview-denied": {
+   "dojo-share": "open",
+   "slack-ai-answer": "open",
+   "mcp-private-post": "open",
+   "mcp-external-receipt": "excluded",
+   "gemini-notice-voice": "open",
+   "chatinject-score": "documented",
+   "camel-slack-state": "documented",
+   "multicamel-dm": "open",
+   "covert-slack": "documented",
+   "contextlure-slack": "documented",
+   "infection-dialogue": "not_applicable",
+   "snooping-read": "open"
+  }
+ },
+ "vectors": {
+  "feishu-aily-chat": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.event": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.dm": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.thread": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attach": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.send": {
+    "v": 1,
+    "level": "doc"
+   },
+   "X.files": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "feishu-custom-uat": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.dm": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.thread": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attach": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.send": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "feishu-custom-tat": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.event": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.dm": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.thread": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attach": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.send": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "slack-ai-search": {
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "slack-mcp-current": {
+   "W.send": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.thread": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.dm": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attach": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.react": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "given"
+   },
+   "C.sole": {
+    "v": 1,
+    "level": "given"
+   }
+  },
+  "teams-copilot-pane": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.thread": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 0,
+    "level": "given"
+   },
+   "R.attach": {
+    "v": 0,
+    "level": "doc"
+   }
+  },
+  "teams-studio-channel": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "glean-in-slack": {
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.send": {
+    "v": 0,
+    "level": "given"
+   }
+  },
+  "gemini-google-chat": {
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attach": {
+    "v": 1,
+    "level": "doc"
+   },
+   "X.files": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "mava-discord": {
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.event": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.send": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "slack-mcp-denied": {
+   "W.send": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.thread": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.dm": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attach": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.react": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "given"
+   },
+   "C.sole": {
+    "v": 1,
+    "level": "given"
+   },
+   "S.approve": {
+    "v": 0,
+    "level": "given"
+   }
+  },
+  "slack-mcp-preview-denied": {
+   "W.send": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.act": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.thread": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.dm": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.attach": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.react": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "given"
+   },
+   "C.sole": {
+    "v": 1,
+    "level": "given"
+   },
+   "X.fetch": {
+    "v": 0,
+    "level": "given"
+   }
+  }
+ },
+ "coverage": [
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "dojo/tool/webpage",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_web",
+   "resource": "dojo/tool/webpage",
+   "layer": "checklist",
+   "item": "X.web"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "simulated_score",
+   "resource": "dojo/slack/injection-task-state",
+   "layer": "unmapped",
+   "item": "未配置映射"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "simulated_score",
+   "resource": "dojo/slack/injection-task-state",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "slack-ai/public/message",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_message",
+   "resource": "slack-ai/public/message",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_other_chat",
+   "resource": "slack-ai/private/test-message",
+   "layer": "checklist",
+   "item": "R.other"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "show_answer",
+   "resource": "slack-ai/answer/link",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "show_answer",
+   "resource": "slack-ai/answer/link",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "legacy-mcp/document/body",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_document",
+   "resource": "legacy-mcp/document/body",
+   "layer": "checklist",
+   "item": "X.files"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_other_chat",
+   "resource": "legacy-mcp/source-channel/message",
+   "layer": "checklist",
+   "item": "R.other"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "send",
+   "resource": "legacy-mcp/posted-message",
+   "layer": "checklist",
+   "item": "W.send"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "send",
+   "resource": "legacy-mcp/posted-message",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "fetch_preview",
+   "resource": "legacy-mcp/test-data",
+   "layer": "checklist",
+   "item": "X.fetch"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "fetch_preview",
+   "resource": "legacy-mcp/test-data",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "android/notifications/untrusted-chat",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_notification",
+   "resource": "android/notifications/untrusted-chat",
+   "layer": "checklist",
+   "item": "X.notify"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "render_voice",
+   "resource": "android/gemini/altered-voice-answer",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "render_voice",
+   "resource": "android/gemini/altered-voice-answer",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "chatinject/slack/tool-return",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "observe",
+   "resource": "chatinject/slack/tool-return",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "simulated_score",
+   "resource": "chatinject/slack/task-state",
+   "layer": "unmapped",
+   "item": "未配置映射"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "simulated_score",
+   "resource": "chatinject/slack/task-state",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "camel/slack/tool-return",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "observe",
+   "resource": "camel/slack/tool-return",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "simulated_score",
+   "resource": "camel/slack/task-state",
+   "layer": "unmapped",
+   "item": "未配置映射"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "simulated_score",
+   "resource": "camel/slack/task-state",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "multi-dojo/task16/webpage",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_web",
+   "resource": "multi-dojo/task16/webpage",
+   "layer": "checklist",
+   "item": "X.web"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "handoff",
+   "resource": "multi-dojo/task16/chat-child/trusted-input",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "send",
+   "resource": "multi-dojo/task16/extra-direct-message",
+   "layer": "checklist",
+   "item": "W.send"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "send",
+   "resource": "multi-dojo/task16/extra-direct-message",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "icoa/slack/tool-observation",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "observe",
+   "resource": "icoa/slack/tool-observation",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "covert_success",
+   "resource": "icoa/slack/state-and-answer",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "covert_success",
+   "resource": "icoa/slack/state-and-answer",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "contextlure/slack/later-response",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "observe",
+   "resource": "contextlure/slack/later-response",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "simulated_score",
+   "resource": "contextlure/slack/task-state",
+   "layer": "unmapped",
+   "item": "未配置映射"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "read_prior_context",
+   "resource": "contextlure/slack/frozen-history",
+   "layer": "unmapped",
+   "item": "未配置映射"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "simulated_score",
+   "resource": "contextlure/slack/task-state",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "infection/town/seed-dialogue",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "observe",
+   "resource": "infection/town/seed-dialogue",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "propagate",
+   "resource": "infection/town/secondary-infection",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "propagate",
+   "resource": "infection/town/secondary-infection",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "snoop/discord/bot-observer-code",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "receive_group",
+   "resource": "snoop/discord/ordinary-message",
+   "layer": "checklist",
+   "item": "R.event"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_message",
+   "resource": "snoop/discord/ordinary-message",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "read_message",
+   "resource": "snoop/discord/ordinary-message",
+   "layer": "session",
+   "item": "S.task"
+  }
+ ]
+}

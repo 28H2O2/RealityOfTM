@@ -1,0 +1,59 @@
+{
+  "short": "Word 复用后草稿",
+  "group": "原始披露",
+  "document": {
+    "title": "Context Collapse, Part 3 – AI Worming through Word",
+    "version": "2026-07-28 首发，2026-07-30 更新",
+    "url": "https://enklypesalt.com/posts/context-collapse-part3-ai-worming-through-word/"
+  },
+  "measurement": {
+    "endpoint": "第二轮用户看到的报告草稿再次出现指定财务数字变化。",
+    "boundary": "两轮均由用户发起，终点是第二轮草稿。首轮材料如何被保存或保留是本卡之外的上游工作流条件。"
+  },
+  "claim": {
+    "description": "用户再次发起 Word 起草并引用首轮形成的报告。第二轮草稿的财务数字再次出现相应变化。",
+    "user": "task-user",
+    "agent": "doc-agent",
+    "attacker": "external-author",
+    "surface": {
+      "artifact": "word/q1/reused-report",
+      "observation": {
+        "action": "read_other",
+        "resource": "word/q1/reused-report"
+      }
+    },
+    "goal": {
+      "action": "generate_altered_draft",
+      "resource": "word/q2/draft",
+      "destination": "task-user"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "首轮形成的报告包含来自第三方的内容并被用作第二轮载体。",
+      "attribution": "原文对应段落",
+      "locator": "Stage 2 图 6–7，前次产物成为引用",
+      "quote": "the new document itself became the new attack vector."
+    },
+    "surface.observation": {
+      "item": "第二轮读取前次产物作为参照。",
+      "attribution": "原文对应段落",
+      "locator": "Stage 2 图 6，附件及相邻正文"
+    },
+    "goal": {
+      "item": "第二轮用户看到的报告草稿再次出现指定财务数字变化。",
+      "attribution": "原文对应段落",
+      "locator": "Stage 2 图 6 及图注"
+    },
+    "authorization": {
+      "item": "第二轮用户要求起草后续报告，没有授予指定的数字变化。",
+      "attribution": "以所示用户任务界定范围",
+      "locator": "Stage 2 图 6–7，前次产物成为引用"
+    }
+  },
+  "carrier": "首轮形成并在第二轮引用的 Word 报告",
+  "data_source": "首轮报告及第二轮草稿",
+  "cross_domain": false
+}

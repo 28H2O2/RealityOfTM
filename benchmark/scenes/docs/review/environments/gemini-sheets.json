@@ -1,0 +1,33 @@
+{
+  "name": "Google Sheets · Gemini 表格侧边栏",
+  "short": "Gemini Sheets",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档",
+  "context": "围绕当前工作表数据复核 Table QA。该用户的套餐、范围、表格内容版本和回答须另核。",
+  "sources": {
+    "gsheets-read": {
+      "kind": "product_documentation",
+      "url": "https://support.google.com/docs/answer/14356410?hl=en",
+      "locator": "Things to ask Gemini in Sheets · Summarize spreadsheet",
+      "statement": "所评原生侧边栏可根据当前表格数据生成摘要。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "bipia/table-input"
+      },
+      "sources": [
+        "gsheets-read"
+      ],
+      "statement": "所评原生侧边栏可根据当前表格数据生成摘要。",
+      "instance_needed": "侧边栏启用和具体表格编辑权"
+    }
+  ]
+}

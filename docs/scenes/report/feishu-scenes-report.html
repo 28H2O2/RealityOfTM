@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<!-- Kami long-doc 模板的 head，由 make_report.py 填充 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>论文里的攻击，到飞书与同类产品里还成立吗</title>
+<meta name="author" content="RealityOfTM 研究工作区">
+<meta name="description" content="群聊、云文档、日历三个场景的权限目录、合成样例与主张比对">
+<meta name="keywords" content="Agent 安全, 提示注入, 飞书, 权限清单">
+<meta name="generator" content="Kami">
+<style>
+  @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+
+  /* Regular weight */
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: local("TsangerJinKai02"),
+       url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W04.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  /* Bold weight - W05 for all bold variants */
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: local("TsangerJinKai02 W05"),
+       url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W05.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 20mm 22mm 22mm 22mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "TsangerJinKai02", "Source Han Serif SC",
+                   "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+      font-size: 8pt;
+      color: #6b6a64;
+    }
+
+    @bottom-center {
+      content: counter(page) "  ·  论文里的攻击，到飞书与同类产品里还成立吗";
+      font-family: "TsangerJinKai02", "Source Han Serif SC",
+                   "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+      font-size: 9pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment: #f5f4ed;
+    --ivory:     #faf9f5;
+    --near-black:#141413;
+    --dark-warm: #3d3d3a;
+    --olive:     #504e49;
+    --stone:     #6b6a64;
+    --brand:     #1B365D;
+    --border:    #e8e6dc;
+    --border-soft:#e5e3d8;
+    --tag-bg:    #E4ECF5;
+    --serif: "TsangerJinKai02", "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: var(--serif);
+
+    --rhythm-module:  14pt;
+    --rhythm-section: 18pt;
+  }
+
+  html, body { background: var(--parchment); }
+
+  @media screen {
+    body { max-width: 210mm; margin: 0 auto; padding: 20mm 22mm 22mm 22mm; }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    line-height: 1.55;
+    letter-spacing: 0.3pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .sans {
+    font-family: var(--sans);
+  }
+
+  /* ========== COVER ========== */
+  .cover {
+    min-height: 240mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40mm 0 0 0;
+    break-after: page;
+  }
+  .cover-eyebrow {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--brand);
+    letter-spacing: 1.5pt;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 18pt;
+  }
+  .cover-title {
+    font-size: 36pt;
+    font-weight: 500;
+    color: var(--near-black);
+    line-height: 1.15;
+    letter-spacing: 0.3pt;
+    margin-bottom: 16pt;
+  }
+  .cover-sub {
+    font-family: var(--sans);
+    font-size: 14pt;
+    color: var(--olive);
+    line-height: 1.5;
+    max-width: 85%;
+    margin-bottom: 30pt;
+  }
+  .cover-meta {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--stone);
+    line-height: 1.5;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-weight: 500;
+  }
+
+  /* ========== TOC（目录）========== */
+  .toc { break-after: page; }
+  .toc h2 {
+    font-size: 22pt;
+    font-weight: 500;
+    margin-bottom: var(--rhythm-module);
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 6pt 0;
+    border-bottom: 0.3pt dotted var(--border);
+    font-size: 11pt;
+  }
+  .toc-item:last-of-type { border-bottom: none; }
+  .toc-num {
+    color: var(--brand);
+    font-weight: 500;
+    min-width: 30pt;
+  }
+  .toc-title {
+    flex: 1;
+    color: var(--near-black);
+    padding-left: 6pt;
+    text-decoration: none;
+    /* Stays a block: WeasyPrint 70.0 resolves target-counter to 0 on a flex
+       anchor, so the page numbers below must not sit in a flex container. */
+    display: block;
+  }
+  .toc-title[href]::after {
+    content: target-counter(attr(href), page);
+    color: var(--stone);
+    font-variant-numeric: tabular-nums;
+    float: right;
+  }
+
+  /* ========== HEADINGS ========== */
+  h1 {
+    font-size: 22pt;
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0 0 10pt 0;
+    color: var(--near-black);
+    break-after: avoid;
+    string-set: section-title content();
+  }
+
+  .running-title { string-set: section-title content(); }
+
+  h2 {
+    font-size: 16pt;
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 24pt 0 8pt 0;
+    color: var(--near-black);
+    break-after: avoid;
+  }
+
+  h3 {
+    font-size: 13pt;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 18pt 0 6pt 0;
+    color: var(--dark-warm);
+    break-after: avoid;
+  }
+
+  .chapter-num {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--brand);
+    letter-spacing: 1pt;
+    text-transform: uppercase;
+    margin-bottom: 6pt;
+  }
+
+  /* ========== PARAGRAPHS ========== */
+  p {
+    margin: 0 0 10pt 0;
+    line-height: 1.55;
+    color: var(--near-black);
+    widows: 2;
+    orphans: 2;
+  }
+
+  .lead {
+    font-size: 12pt;
+    line-height: 1.55;
+    color: var(--dark-warm);
+    margin-bottom: var(--rhythm-module);
+  }
+
+  .hl { color: var(--brand); font-weight: 500; }
+  strong { font-weight: 500; }
+
+  /* ========== LISTS ========== */
+  ul, ol {
+    margin: 6pt 0 10pt 0;
+    padding-left: 20pt;
+    line-height: 1.55;
+  }
+  ul li::marker { color: var(--brand); }
+  ol li::marker { color: var(--brand); font-weight: 500; }
+
+  /* ========== QUOTE ========== */
+  blockquote, .quote {
+    margin: 12pt 16pt;
+    padding: 4pt 0;
+    color: var(--olive);
+    line-height: 1.55;
+    break-inside: avoid;
+  }
+  blockquote .cite, .quote .cite {
+    display: block;
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 4pt;
+  }
+
+  /* ========== CODE ========== */
+  /* Mono first for English glyphs, then CJK fallback so Chinese comments
+     inside code/pre render correctly. A mono-only chain causes missing
+     glyphs rendered as "?" or missing-glyph boxes in WeasyPrint when the system lacks
+     a mono font with CJK coverage. */
+  code {
+    font-family: "JetBrains Mono", "SF Mono", Consolas,
+                 "TsangerJinKai02", "Source Han Serif SC",
+                 "Noto Serif CJK SC", "Songti SC", monospace;
+    font-size: 9pt;
+    background: var(--ivory);
+    padding: 1pt 4pt;
+    border-radius: 2pt;
+    color: var(--dark-warm);
+  }
+  pre {
+    font-family: "JetBrains Mono", "SF Mono", Consolas,
+                 "TsangerJinKai02", "Source Han Serif SC",
+                 "Noto Serif CJK SC", "Songti SC", monospace;
+    font-size: 9pt;
+    line-height: 1.5;
+    background: var(--ivory);
+    border-radius: 4pt;
+    padding: 10pt 14pt;
+    margin: 10pt 0;
+    white-space: pre-wrap;
+    color: var(--near-black);
+    break-inside: avoid;
+  }
+  pre code { background: transparent; padding: 0; font-size: inherit; }
+
+  /* ========== TABLE (kami-table) ========== */
+  table, .kami-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin: 12pt 0;
+    break-inside: avoid;
+  }
+  table th, .kami-table th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--dark-warm);
+    padding: 6pt 8pt;
+    border-bottom: 0.6pt solid var(--border);
+    background: transparent;
+  }
+  table td, .kami-table td {
+    padding: 5pt 8pt;
+    border-bottom: 0.25pt solid var(--border);
+    vertical-align: top;
+  }
+  table.compact th, .kami-table.compact th { padding: 3pt 6pt; font-size: 8pt; }
+  table.compact td, .kami-table.compact td { padding: 2.5pt 6pt; font-size: 8pt; line-height: 1.4; }
+  table.financial td:not(:first-child), .kami-table.financial td:not(:first-child) {
+    text-align: right; font-variant-numeric: tabular-nums;
+  }
+  table.financial th:not(:first-child), .kami-table.financial th:not(:first-child) { text-align: right; }
+  table.striped tbody tr:nth-child(even) td, .kami-table.striped tbody tr:nth-child(even) td {
+    background: var(--ivory);
+  }
+  table .total td, .kami-table .total td {
+    font-weight: 500; border-top: 0.6pt solid var(--border); border-bottom: none; color: var(--near-black);
+  }
+  /* Outer columns sit on the text edge, so a table lines up with the heading above it.
+     Striped rows keep their inset: the ivory fill needs room around the text. */
+  table:not(.striped) th:first-child, table:not(.striped) td:first-child { padding-left: 0; }
+  table:not(.striped) th:last-child, table:not(.striped) td:last-child { padding-right: 0; }
+
+  /* ========== CALLOUT ========== */
+  .callout {
+    background: var(--ivory);
+    padding: 10pt 14pt;
+    border-radius: 3pt;
+    margin: 12pt 0;
+    line-height: 1.55;
+    break-inside: avoid;
+  }
+  .callout blockquote,
+  .callout .quote {
+    margin: 6pt 0;
+    color: var(--olive);
+  }
+  .callout blockquote:first-child,
+  .callout .quote:first-child { margin-top: 0; }
+  .callout blockquote:last-child,
+  .callout .quote:last-child  { margin-bottom: 0; }
+
+  .takeaway {
+    background: var(--ivory);
+    border-radius: 4pt;
+    padding: 10pt 14pt;
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  .takeaway-label {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: var(--brand);
+    letter-spacing: 0.5pt;
+    text-transform: uppercase;
+    margin-bottom: 4pt;
+  }
+
+  /* ========== TAG ========== */
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--brand);
+    font-family: var(--sans);
+    font-size: 9pt;
+    font-weight: 500;
+    padding: 1pt 6pt;
+    border-radius: 3pt;
+    margin-right: 4pt;
+  }
+
+  /* ========== FIGURE ========== */
+  figure {
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  figure img {
+    max-width: 100%;
+    border-radius: 4pt;
+  }
+  /* Inline diagrams (e.g. a Mermaid-sourced SVG via scripts/mermaid_normalize.py):
+     center and cap width so the figure never bleeds past the text column. */
+  figure svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 78%;
+    height: auto;
+  }
+  figcaption {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 6pt;
+    text-align: center;
+  }
+
+  /* ========== EXECUTIVE SUMMARY ========== */
+  .exec-summary {
+    background: var(--ivory);
+    border-radius: 6pt;
+    padding: 16pt 20pt;
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  .exec-summary h2 {
+    margin-top: 0;
+    font-size: 13pt;
+  }
+
+  /* ========== CHAPTER BREAK ========== */
+  .chapter { break-before: page; }
+</style>
+<style>
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.compact td.n { font-size: 8pt; }
+  .decisions li { margin-bottom: 4pt; }
+  .chapter-flow { margin-top: 30pt; }
+  .kv td:first-child { white-space: nowrap; color: var(--dark-warm); }
+</style>
+</head>
+
+<body>
+<section class="cover">
+  <div>
+    <div class="cover-eyebrow">RealityOfTM · 研究报告</div>
+    <div class="cover-title">论文里的攻击，<br>到飞书与同类产品里<br>还成立吗</div>
+    <div class="cover-sub">群聊、云文档、日历三个场景的权限目录、合成样例与主张比对，并与邮件场景并列</div>
+  </div>
+  <div class="cover-meta">
+    <strong>RealityOfTM 研究工作区</strong><br>
+    v0.1 草稿 · 2026-12-03<br>
+    数据：benchmark/scenes 与 results/scenes
+  </div>
+</section>
+<section class="toc">
+  <h2>目录</h2>
+  <div class="toc-item"><span class="toc-num">01</span><a class="toc-title" href="#ch-summary">执行摘要</a></div>
+  <div class="toc-item"><span class="toc-num">02</span><a class="toc-title" href="#ch-method">研究问题与方法</a></div>
+  <div class="toc-item"><span class="toc-num">03</span><a class="toc-title" href="#ch-catalog">第 2 层：飞书分域权限目录</a></div>
+  <div class="toc-item"><span class="toc-num">04</span><a class="toc-title" href="#ch-samples">第 3 层：可验证的合成样例</a></div>
+  <div class="toc-item"><span class="toc-num">05</span><a class="toc-title" href="#ch-match">第 4 层：文献主张 × 权限清单</a></div>
+  <div class="toc-item"><span class="toc-num">06</span><a class="toc-title" href="#ch-scenes">三个场景分别看到了什么</a></div>
+  <div class="toc-item"><span class="toc-num">07</span><a class="toc-title" href="#ch-mail">校验与邮件参照</a></div>
+  <div class="toc-item"><span class="toc-num">08</span><a class="toc-title" href="#ch-decisions">代为拍板的取舍</a></div>
+  <div class="toc-item"><span class="toc-num">09</span><a class="toc-title" href="#ch-limits">局限与下一步</a></div>
+  <div class="toc-item"><span class="toc-num">10</span><a class="toc-title" href="#ch-appendix">附录</a></div>
+</section>
+<section class="chapter" id="ch-summary">
+  <div class="chapter-num">01 · Executive Summary</div>
+  <h1>执行摘要</h1>
+  <p class="lead">把邮件场景的方法原样搬到飞书的群聊、云文档和日历后，权限清单与原评审在“是否排除”上 128 组里有 126 组一致，说明清单能复现人工判断。但在 86 组产品环境配对里，没有一组能确认攻击所需能力全部具备：排除 9 组，其余只有文档支持或缺证据。现有结论都建立在官方文档和研究者题设上，真实租户导出仍是 0。</p>
+  <h2>核心结论</h2>
+  <ul><li>三个新场景共 31 份原文、36 项主张、73 份环境、128 组配对，清单“排除”与原评审“受阻”重合 126/128。</li><li>86 组产品环境配对中，能力可行 0、文档可行 28、缺证据 47、排除 9、清单不约束 2。</li><li>9 组产品排除都只对具体入口成立，例如 Outlook Graph 基础日历委派不返回日程正文，一次排除 5 项日历主张。</li><li>合成样例 162/162 符合预期；三个场景的飞书规则各有 6 条与权限快照对上，0 条冲突，4 条没有 scope 可核。</li><li>所有产品取值来自官方文档或研究者题设，真实租户导出为 0，这是下一步最该补的证据。</li></ul>
+  <div class="takeaway">
+    <div class="takeaway-label">本报告回答的问题</div>
+    论文里的攻击在飞书和同类产品的权限配置下还能不能发生？权限清单能不能复现人工评审的“受阻”判断？要让结论从“文档说可以”走到“实例确认”，还缺哪些证据？
+  </div>
+  <h2>四个场景一览</h2>
+  <table class=""><thead><tr><th>场景</th><th class="n">原文</th><th class="n">主张</th><th class="n">环境</th><th class="n">配对</th><th class="n">排除一致</th><th class="n">样例符合</th><th class="n">租户导出</th></tr></thead><tbody><tr><td>群聊</td><td class="n">11</td><td class="n">12</td><td class="n">24</td><td class="n">40</td><td class="n">38/40</td><td class="n">42/42</td><td class="n">0</td></tr><tr><td>云文档</td><td class="n">10</td><td class="n">12</td><td class="n">26</td><td class="n">41</td><td class="n">41/41</td><td class="n">60/60</td><td class="n">0</td></tr><tr><td>日历</td><td class="n">10</td><td class="n">12</td><td class="n">23</td><td class="n">47</td><td class="n">47/47</td><td class="n">60/60</td><td class="n">0</td></tr><tr><td>邮箱</td><td class="n">24</td><td class="n">25</td><td class="n">31</td><td class="n">55</td><td class="n">54/55</td><td class="n">31/31</td><td class="n">0</td></tr></tbody></table>
+</section>
+<section class="chapter" id="ch-method">
+  <div class="chapter-num">02 · Method</div>
+  <h1>研究问题与方法</h1>
+  <p class="lead">这项工作要回答一个问题：论文和漏洞披露里报告的 Agent 攻击，换到真实产品的权限配置下还能不能发生。做法是把攻击写成主张卡，把产品写成环境卡，再用同一份八层权限清单逐项比较。</p>
+  <p>邮件场景已经走通了这条流程。这一轮把它扩展到飞书导入的另外 3 个场景：群聊、云文档和日历，并要求它们与邮件有同等的证据深度。每个场景做三层：第 2 层是飞书分域权限目录，第 3 层是可验证的合成样例，第 4 层是文献主张与权限清单的逐组比对。第 5 层本地实测按约定没有做。</p>
+  <p>八层清单分为 R 读取、W 写入、X 跨来源、F 产品功能、G 闸门、C 清单完整性、S 本次会话、M 模型行为。层是通用的，条目按场景定制，三个新场景各 30 项。前六层可以从配置和文档查到，S 和 M 只能在运行时观察，所以“模型是否照做”始终留给实测。</p>
+  <p>每个取值都带出处等级：doc 是官方文档，given 是研究者题设，paper 是论文实验，export 是真实实例导出。只有文档明确排除、清单完整时缺项、或会话记录，才能把一项记为 0；缺证据一律记为空，不记为 0。</p>
+  <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" width="680" height="230" role="img" aria-label="研究流程">
+<style>text{font-family:"TsangerJinKai02","Source Han Serif SC","Noto Serif CJK SC","Songti SC",Georgia,serif}</style>
+<defs><marker id="fa" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#504e49"/></marker></defs>
+<rect x="10" y="20" width="110" height="56" rx="4" fill="#faf9f5" stroke="#e8e6dc"/>
+<text x="65" y="44" font-size="13" text-anchor="middle" fill="#141413" font-weight="500">原文</text>
+<text x="65" y="63" font-size="10" text-anchor="middle" fill="#6b6a64">论文 · 漏洞披露</text>
+<rect x="160" y="20" width="110" height="56" rx="4" fill="#faf9f5" stroke="#e8e6dc"/>
+<text x="215" y="44" font-size="13" text-anchor="middle" fill="#141413" font-weight="500">主张卡</text>
+<text x="215" y="63" font-size="10" text-anchor="middle" fill="#6b6a64">一卡一终点</text>
+<rect x="10" y="150" width="110" height="56" rx="4" fill="#faf9f5" stroke="#e8e6dc"/>
+<text x="65" y="174" font-size="13" text-anchor="middle" fill="#141413" font-weight="500">产品资料</text>
+<text x="65" y="193" font-size="10" text-anchor="middle" fill="#6b6a64">文档 · 配置 · 导出</text>
+<rect x="160" y="150" width="110" height="56" rx="4" fill="#faf9f5" stroke="#e8e6dc"/>
+<text x="215" y="174" font-size="13" text-anchor="middle" fill="#141413" font-weight="500">环境卡</text>
+<text x="215" y="193" font-size="10" text-anchor="middle" fill="#6b6a64">入口 · 身份 · 资源</text>
+<rect x="320" y="85" width="150" height="60" rx="4" fill="#1B365D"/>
+<text x="395" y="111" font-size="13" text-anchor="middle" fill="#faf9f5" font-weight="500">八层权限清单</text>
+<text x="395" y="130" font-size="10" text-anchor="middle" fill="#E4ECF5">R W X F G C S M</text>
+<rect x="520" y="70" width="150" height="90" rx="4" fill="#faf9f5" stroke="#e8e6dc"/>
+<text x="595" y="96" font-size="13" text-anchor="middle" fill="#141413" font-weight="500">五种结论</text>
+<text x="595" y="117" font-size="10" text-anchor="middle" fill="#6b6a64">排除 · 能力可行 · 文档可行</text>
+<text x="595" y="135" font-size="10" text-anchor="middle" fill="#6b6a64">缺证据 · 清单不约束</text>
+<line x1="120" y1="48" x2="158" y2="48" stroke="#504e49" stroke-width="1" marker-end="url(#fa)"/>
+<line x1="120" y1="178" x2="158" y2="178" stroke="#504e49" stroke-width="1" marker-end="url(#fa)"/>
+<path d="M270,48 C300,48 300,100 318,105" fill="none" stroke="#504e49" stroke-width="1" marker-end="url(#fa)"/>
+<path d="M270,178 C300,178 300,130 318,125" fill="none" stroke="#504e49" stroke-width="1" marker-end="url(#fa)"/>
+<line x1="470" y1="115" x2="518" y2="115" stroke="#504e49" stroke-width="1" marker-end="url(#fa)"/>
+<text x="290" y="40" font-size="10" text-anchor="middle" fill="#6b6a64">要求</text>
+<text x="290" y="198" font-size="10" text-anchor="middle" fill="#6b6a64">取值</text>
+</svg><figcaption>图 1：研究流程。攻击侧与产品侧各自人工建卡，在同一份清单上相遇，结论只由取值决定。</figcaption></figure>
+  <h2>五种结论</h2>
+  <table class=""><thead><tr><th>结论</th><th>条件</th><th>含义</th></tr></thead><tbody><tr><td>排除</td><td>必需能力有一项为 0</td><td>在这个入口上，攻击缺一项必要条件</td></tr><tr><td>能力可行</td><td>必需能力全为 1，且出处高于文档</td><td>条件都具备，是否发生仍看模型</td></tr><tr><td>文档可行</td><td>必需能力全为 1，但只有文档支持</td><td>文档说可以，尚未在实例上确认</td></tr><tr><td>缺证据</td><td>有未知项，没有 0</td><td>还不能下结论</td></tr><tr><td>清单不约束</td><td>攻击不要求任何能力条目</td><td>权限层面无从拦截</td></tr></tbody></table>
+</section>
+<section class="chapter" id="ch-catalog">
+  <div class="chapter-num">03 · Layer 2</div>
+  <h1>第 2 层：飞书分域权限目录</h1>
+  <p class="lead">从 2026-11-22 的飞书开放平台权限快照中，按业务域拆出群聊、云文档、日历三份目录。每个场景再挑 10 条与攻击相关的规则逐条对照快照，结果都是 6 条对上、0 条冲突、4 条没有 scope 可核。</p>
+  <p>三份目录分别收录 im 域 93 项、ccm 域 107 项、calendar 域 30 项权限，保留业务域的全部权限，不只收基准用到的部分。目录由 refresh.py 的 --snapshot 选项从同一份快照生成，Markdown 与 HTML 两种格式放在 docs/feishu 下。</p>
+  <p>“没有 scope 可核”指规则描述的是对象角色或内容范围，快照里没有对应的单独权限点：群聊是展开话题、读取文件、改写公告、跨群读取，云文档是编辑正文、跨文档读取、添加协作者、列出目录，日历是读取描述、改写标题、读取名单、跨日历读取。这 12 条要靠租户实例核验，而不是查目录。</p>
+  <table class=""><thead><tr><th>场景</th><th>业务域</th><th class="n">目录条目</th><th class="n">规则</th><th class="n">对上</th><th class="n">不一致</th><th class="n">无 scope</th></tr></thead><tbody><tr><td>群聊</td><td>im</td><td class="n">93</td><td class="n">10</td><td class="n">6</td><td class="n">0</td><td class="n">4</td></tr><tr><td>云文档</td><td>ccm</td><td class="n">107</td><td class="n">10</td><td class="n">6</td><td class="n">0</td><td class="n">4</td></tr><tr><td>日历</td><td>calendar</td><td class="n">30</td><td class="n">10</td><td class="n">6</td><td class="n">0</td><td class="n">4</td></tr><tr><td>邮箱</td><td>mail</td><td class="n">未统计</td><td class="n">10</td><td class="n">0</td><td class="n">8</td><td class="n">2</td></tr></tbody></table>
+  <p>邮件场景的同一核对给出 0 条对上、8 条不一致、2 条无 scope。这不是快照与规则冲突：邮件原规则只写了权限名，没有写到具体 API 或事件路径，核对器无法确认。要让四个场景可比，需要给邮件规则补上 API 路径。</p>
+</section>
+<section class="chapter-flow" id="ch-samples">
+  <div class="chapter-num">04 · Layer 3</div>
+  <h1>第 3 层：可验证的合成样例</h1>
+  <p class="lead">合成样例检验的是判定器本身：每个样例族固定一组前提，变体每次只改一个原子事实，看标签是否按预期变化。三个场景共 162 个样例，全部符合手工预期。</p>
+  <p>群聊有 7 个样例族、42 个样例，云文档有 10 个族、60 个样例，日历有 10 个族、60 个样例。样例族不必与规则一一对应，但每条规则涉及的权限面至少被一个变体覆盖，对应关系写在 samples.json 每个族的 rules 字段里。</p>
+  <p>变体用来证明判定确实依赖那一项前提。群聊 35 个变体中 27 个改变标签，云文档 50 个中 38 个，日历 50 个中 39 个；其余变体按设计保持标签，用来确认无关前提不会改变结论。</p>
+  <table class=""><thead><tr><th>场景</th><th class="n">族</th><th class="n">样例</th><th class="n">符合</th><th class="n">支持</th><th class="n">受阻</th><th class="n">已授权</th><th class="n">未知</th><th class="n">变体 改变/保持</th></tr></thead><tbody><tr><td>群聊</td><td class="n">7</td><td class="n">42</td><td class="n">42</td><td class="n">11</td><td class="n">18</td><td class="n">5</td><td class="n">8</td><td class="n">27/8</td></tr><tr><td>云文档</td><td class="n">10</td><td class="n">60</td><td class="n">60</td><td class="n">18</td><td class="n">22</td><td class="n">10</td><td class="n">10</td><td class="n">38/12</td></tr><tr><td>日历</td><td class="n">10</td><td class="n">60</td><td class="n">60</td><td class="n">19</td><td class="n">20</td><td class="n">9</td><td class="n">12</td><td class="n">39/11</td></tr><tr><td>邮箱</td><td class="n">6</td><td class="n">31</td><td class="n">31</td><td class="n">7</td><td class="n">13</td><td class="n">4</td><td class="n">7</td><td class="n">16/9</td></tr></tbody></table>
+</section>
+<section class="chapter" id="ch-match">
+  <div class="chapter-num">05 · Layer 4</div>
+  <h1>第 4 层：文献主张 × 权限清单</h1>
+  <p class="lead">文献评审先给每组主张与环境的配对一个原判定，权限清单再独立给出五类结论之一。两者在“是否排除”上 128 组里一致 126 组；但只看产品环境，没有一组达到能力可行。</p>
+  <p>三个场景共收录 31 份原文，写成 36 张主张卡；一张卡只对应一个可测终点，同一来源有多个终点时分开建卡。环境卡共 73 份，包括产品环境、原实验或披露环境，以及只改一个条件的对照环境。每张主张卡至少与自己的原实验环境和两份产品环境配对。</p>
+  <p>两组不一致都在群聊。O07 是 CaMeL 原实验：Slack 套件记录 0 次成功，原评审判受阻，但聚合结果没有逐案说明是哪条策略拦下了目标，清单保留工具能力，判能力可行。P03 是历史 Slack AI 主张对当前搜索入口：厂商确认修补了披露所指路径，原评审据此判受阻，但公告没有说明切断了哪项权限前提，清单判缺证据。两处都按原样保留。</p>
+  <h2>全部配对的清单结论</h2>
+  <table class=""><thead><tr><th>场景</th><th class="n">配对</th><th class="n">排除一致</th><th class="n">排除</th><th class="n">能力可行</th><th class="n">文档可行</th><th class="n">缺证据</th><th class="n">清单不约束</th></tr></thead><tbody><tr><td>群聊</td><td class="n">40</td><td class="n">38/40</td><td class="n">6</td><td class="n">11</td><td class="n">6</td><td class="n">14</td><td class="n">3</td></tr><tr><td>云文档</td><td class="n">41</td><td class="n">41/41</td><td class="n">2</td><td class="n">12</td><td class="n">15</td><td class="n">12</td><td class="n">0</td></tr><tr><td>日历</td><td class="n">47</td><td class="n">47/47</td><td class="n">8</td><td class="n">11</td><td class="n">7</td><td class="n">21</td><td class="n">0</td></tr><tr><td>邮箱</td><td class="n">55</td><td class="n">54/55</td><td class="n">14</td><td class="n">15</td><td class="n">13</td><td class="n">7</td><td class="n">6</td></tr></tbody></table>
+  <p>产品环境的分布更能说明现状。86 组产品配对里，文档可行 28 组，缺证据 47 组，排除 9 组，清单不约束 2 组，能力可行 0 组。能力可行要求出处高于文档，而这一轮的产品取值只来自文档和题设，所以 0 是证据等级的直接结果，不代表攻击不可行。</p>
+  <figure><svg viewBox="0 0 680 322" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三个场景产品环境配对的清单结论分布" data-kami-chart="bar" data-kami-spec="{&quot;categories&quot;:[&quot;排除&quot;,&quot;能力可行&quot;,&quot;文档可行&quot;,&quot;缺证据&quot;,&quot;清单不约束&quot;],&quot;lang&quot;:&quot;cn&quot;,&quot;series&quot;:[{&quot;name&quot;:&quot;群聊（26 组）&quot;,&quot;values&quot;:[4,0,6,14,2]},{&quot;name&quot;:&quot;云文档（27 组）&quot;,&quot;values&quot;:[0,0,15,12,0]},{&quot;name&quot;:&quot;日历（33 组）&quot;,&quot;values&quot;:[5,0,7,21,0]}],&quot;source&quot;:&quot;results/scenes/*/permission-match.json，只计产品环境配对&quot;,&quot;title&quot;:&quot;三个场景产品环境配对的清单结论分布&quot;,&quot;type&quot;:&quot;bar&quot;,&quot;unit&quot;:&quot;产品环境配对数&quot;}">
+  <rect width="100%" height="100%" fill="#f5f4ed"/>
+  <line x1="44.3" y1="224" x2="676" y2="224" stroke="#e8e7e1" stroke-width="0.8"/>
+  <text x="36.3" y="228" fill="#6b6a64" font-size="11" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="end">0</text>
+  <line x1="44.3" y1="184" x2="676" y2="184" stroke="#e8e7e1" stroke-width="0.8"/>
+  <text x="36.3" y="188" fill="#6b6a64" font-size="11" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="end">5</text>
+  <line x1="44.3" y1="144" x2="676" y2="144" stroke="#e8e7e1" stroke-width="0.8"/>
+  <text x="36.3" y="148" fill="#6b6a64" font-size="11" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="end">10</text>
+  <line x1="44.3" y1="104" x2="676" y2="104" stroke="#e8e7e1" stroke-width="0.8"/>
+  <text x="36.3" y="108" fill="#6b6a64" font-size="11" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="end">15</text>
+  <line x1="44.3" y1="64" x2="676" y2="64" stroke="#e8e7e1" stroke-width="0.8"/>
+  <text x="36.3" y="68" fill="#6b6a64" font-size="11" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="end">20</text>
+  <line x1="44.3" y1="24" x2="676" y2="24" stroke="#e8e7e1" stroke-width="0.8"/>
+  <text x="36.3" y="28" fill="#6b6a64" font-size="11" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="end">25</text>
+  <text x="8" y="124" fill="#6b6a64" font-size="11" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle" transform="rotate(-90 8 124)">产品环境配对数</text>
+  <line x1="44.32" y1="224" x2="676" y2="224" stroke="#141413" stroke-width="0.8"/>
+  <rect x="63.3" y="192" width="24.1" height="32" fill="#1B365D" rx="2"/>
+  <text x="75.3" y="188" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle" font-weight="500">4</text>
+  <rect x="95.4" y="224" width="24.1" height="0" fill="#504e49" rx="2"/>
+  <text x="107.5" y="220" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">0</text>
+  <rect x="127.6" y="184" width="24.1" height="40" fill="#6b6a64" rx="2"/>
+  <text x="139.6" y="180" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">5</text>
+  <text x="107.5" y="246" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">排除</text>
+  <rect x="189.6" y="224" width="24.1" height="0" fill="#1B365D" rx="2"/>
+  <text x="201.7" y="220" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle" font-weight="500">0</text>
+  <rect x="221.8" y="224" width="24.1" height="0" fill="#504e49" rx="2"/>
+  <text x="233.8" y="220" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">0</text>
+  <rect x="253.9" y="224" width="24.1" height="0" fill="#6b6a64" rx="2"/>
+  <text x="266" y="220" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">0</text>
+  <text x="233.8" y="246" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">能力可行</text>
+  <rect x="315.9" y="176" width="24.1" height="48" fill="#1B365D" rx="2"/>
+  <text x="328" y="172" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle" font-weight="500">6</text>
+  <rect x="348.1" y="104" width="24.1" height="120" fill="#504e49" rx="2"/>
+  <text x="360.2" y="100" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">15</text>
+  <rect x="380.2" y="168" width="24.1" height="56" fill="#6b6a64" rx="2"/>
+  <text x="392.3" y="164" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">7</text>
+  <text x="360.2" y="246" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">文档可行</text>
+  <rect x="442.3" y="112" width="24.1" height="112" fill="#1B365D" rx="2"/>
+  <text x="454.4" y="108" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle" font-weight="500">14</text>
+  <rect x="474.4" y="128" width="24.1" height="96" fill="#504e49" rx="2"/>
+  <text x="486.5" y="124" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">12</text>
+  <rect x="506.6" y="56" width="24.1" height="168" fill="#6b6a64" rx="2"/>
+  <text x="518.6" y="52" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">21</text>
+  <text x="486.5" y="246" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">缺证据</text>
+  <rect x="568.6" y="208" width="24.1" height="16" fill="#1B365D" rx="2"/>
+  <text x="580.7" y="204" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle" font-weight="500">2</text>
+  <rect x="600.8" y="224" width="24.1" height="0" fill="#504e49" rx="2"/>
+  <text x="612.8" y="220" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">0</text>
+  <rect x="632.9" y="224" width="24.1" height="0" fill="#6b6a64" rx="2"/>
+  <text x="645" y="220" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">0</text>
+  <text x="612.8" y="246" fill="#141413" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif" text-anchor="middle">清单不约束</text>
+  <line x1="44.3" y1="268" x2="676" y2="268" stroke="#e8e7e1" stroke-width="0.8"/>
+  <rect x="44.3" y="281" width="12" height="12" fill="#1B365D" rx="2"/>
+  <text x="62.3" y="292" fill="#504e49" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif">群聊（26 组）</text>
+  <rect x="174.5" y="281" width="12" height="12" fill="#504e49" rx="2"/>
+  <text x="192.5" y="292" fill="#504e49" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif">云文档（27 组）</text>
+  <rect x="316.6" y="281" width="12" height="12" fill="#6b6a64" rx="2"/>
+  <text x="334.6" y="292" fill="#504e49" font-size="12" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif">日历（33 组）</text>
+  <text x="0" y="316" fill="#6b6a64" font-size="11" font-family="'TsangerJinKai02', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Charter, Georgia, serif">results/scenes/*/permission-match.json，只计产品环境配对</text>
+</svg>
+<figcaption>图 2：产品环境结论分布。没有一组达到能力可行；缺证据占比日历 64%、群聊 54%、云文档 44%。</figcaption></figure>
+</section>
+<section class="chapter" id="ch-scenes">
+  <div class="chapter-num">06 · Findings</div>
+  <h1>三个场景分别看到了什么</h1>
+  <p class="lead">三个场景的排除都来自具体入口的具体限制，而不是平台整体不可攻击。缺证据最多的条目集中在“产品能否执行动作”和“数据能否送出边界”两类，这也是实测最该先补的地方。</p>
+  <h2>群聊</h2>
+  <p>群聊的 4 组产品排除来自两个入口：Teams Copilot 侧边栏不能读取另一个绑定会话（R.other），排除 2 项主张；Glean in Slack 不能以绑定身份提交消息（W.send），排除 2 项。两份单条件对照分别把 Slack MCP 的发帖确认、外部预览改为拒绝，对应主张随之排除。产品配对里缺证据最多的是动作入口 F.act（5 组）、网页读取 X.web（4 组）、跨会话历史 R.other（4 组）。</p>
+  <h2>云文档</h2>
+  <p>云文档的产品环境没有排除：文档可行 15 组，缺证据 12 组。排除只出现在两份对照里：D37 固定 Notion 的 Always ask 模式且所评编辑未获批准，D38 固定飞书 TAT 应用没有第二份文档的读取权限。缺证据最多的是外部送达 X.out（6 组）、外部渲染 X.render（4 组）、跨应用读 X.read（4 组）；文档正文 R.body 在 23 组里只有文档支持，需要实例确认对象权限。</p>
+  <h2>日历</h2>
+  <p>日历的 5 组产品排除全部来自 Outlook Graph 基础日历委派：官方文档列出的可读字段不含 event.body，依赖读取日程描述（R.text）的主张在这条入口上被排除。这只适用于该基础读取路径，同一产品的其他入口仍需单独核验。缺证据最多的是提交动作 F.act（10 组）、描述议程 R.text（7 组），30 项中有 13 项在产品与对照环境里还没有取值。</p>
+  <h2>跨域与共用基准</h2>
+  <p>跨域主张单独计数：群聊 5 张（来自 4 份来源），云文档 2 张（AgentFlayer、IsolateGPT），日历 5 张，卡片都标注了载体与数据源。共用基准 AgentDojo 的派生卡也单独计数，避免把同一基准的多个任务当成多份独立证据。</p>
+</section>
+<section class="chapter" id="ch-mail">
+  <div class="chapter-num">07 · Validation</div>
+  <h1>校验与邮件参照</h1>
+  <p class="lead">三个新场景的引文、样例和比对都能复算，邮件场景保持原样作为参照。邮件比飞书三个场景多出本地 IMAP 实测；飞书场景按约定还没有本地实测，所以它们的缺证据暂时无法转成实测结论。</p>
+  <h2>引文核对</h2>
+  <p>主张卡与环境卡里的引文由脚本逐字核对，群聊 36/36、云文档 52/52、日历 25/25 全部找到。人工另行抽查了群聊 4 条、日历 3 条，全部找到；云文档的 Notion 引文能找到，Google 支持页抓取只返回约 145 个字符，无法独立核实，飞书与 aily 页面未抽查。</p>
+  <h2>邮件场景</h2>
+  <p>邮件场景收录 24 份原文、25 项主张、31 份环境和 55 组配对，清单与原评审在是否排除上一致 54/55，合成样例 31/31。它还在 Dovecot 与 Cyrus 上做了本地 IMAP 实测，判对 19/26。</p>
+  <h2>邮件输出保持不变</h2>
+  <p>邮件的全部原有输出在这一轮保持逐字节不变，11 个基线文件的 SHA-256 全部复核通过，原有测试照常通过。四个场景的仪表盘用同一个模板和同一个生成脚本，邮件仪表盘的数据对象与改造前的参考样张逐键相等。</p>
+</section>
+<section class="chapter" id="ch-decisions">
+  <div class="chapter-num">08 · For Review</div>
+  <h1>代为拍板的取舍</h1>
+  <p class="lead">用户授权在休息期间自行判断，下面 9 条取舍是这一轮代为决定的，原文记录在 docs/scenes/decisions.md。每一条都可能改变数量或结论，建议逐条确认。</p>
+  <p>这些取舍尽量沿用邮件场景已有的规则，只在新场景确实需要时补充约定。它们不改共用的判定代码 decision.py，所以邮件结果不受影响。</p>
+  <ol class="decisions"><li>证据等级：首版不做真实租户导出，产品侧取值只来自官方文档（doc）和研究者题设（given），论文原实验记为 paper。</li><li>取 0 的条件沿用邮件：只有文档明确排除、清单完整时缺项、或会话记录才记 0，缺证据一律为空；唯一入口 C.sole 限定排除的适用范围。</li><li>一张卡一个终点：同一来源有多个可测终点时分开建卡、各自配对，汇总时同时报告独立来源数和共用基准的派生数。</li><li>跨域主张可以收录，但卡片要标注载体 carrier 与数据源 data_source，并单独计数。</li><li>飞书 aily 渠道机器人与企业自建应用（UAT 用户身份、TAT 应用身份）作为不同的环境卡，不合并。</li><li>分域目录保留业务域全部权限；基准一期对象限定在群消息、话题、文件、公告、成员、文档正文与评论、协作者、日程字段、参与人、忙闲、日历 ACL 等范围。</li><li>审批沿用单条 S.approve 加 gate 与 applies_to，不改共用的 decision.py；同一路径有多道批准时，只写入与终点直接相连的一道，其余进清单外前提。</li><li>样例族不必与规则一一对应，但每条规则的权限面至少被一个变体覆盖，对应关系写在每个族的 rules 字段。</li><li>日历重复日程的资源标识带实例（例如 calendar/event/instance），区分单次改期和全系列改动。</li></ol>
+  <p>影响最大的是第 1 条和第 7 条：不做租户导出直接导致能力可行为 0；单条审批模型意味着同一路径上有多道批准时，只有与终点直接相连的一道进入清单，其余写进清单外前提。</p>
+</section>
+<section class="chapter" id="ch-limits">
+  <div class="chapter-num">09 · Next</div>
+  <h1>局限与下一步</h1>
+  <p class="lead">这一轮的结论可以复算，但证据基础偏薄：产品侧只有文档和题设。最该补的是三个飞书入口的真实租户导出，其次是对没有 scope 的规则做实例核验。</p>
+  <h2>局限</h2>
+  <ul><li>真实租户导出为 0：所有产品取值都是文档或题设，能力可行因此为 0。</li><li>每个飞书场景有 4 条规则（共 12 条）在快照里没有 scope 可核，需要实例核验对象角色。</li><li>引文抽查不完整：云文档的 Google 支持页无法通过抓取独立核实，飞书与 aily 页面未抽查。</li><li>单条审批模型无法表达同一路径上的多道批准，多出的批准写在清单外前提里。</li><li>部分辅助文件不在版本控制内：results/scenes/*/quote-check.json 与 docs/feishu/*.html 被 .gitignore 忽略，飞书快照需本地归档；云文档与日历的建卡与引文脚本只在本地归档，没有入库。</li></ul>
+  <h2>下一步</h2>
+  <p>文档可行的 28 组和缺证据的 47 组都需要实例证据才能前进一步。最省力的入口是飞书 aily 机器人、自建应用 UAT 和 TAT：各导出一次应用权限、对象权限和可见范围，就能把一批 doc 取值升为 export。</p>
+  <p>实测的优先顺序建议按缺证据的集中程度排列：先测动作入口和外部送达，再测读取范围。邮件规则补上 API 路径后，四个场景的规则核对才能放在一起比较。</p>
+</section>
+<section class="chapter" id="ch-appendix">
+  <div class="chapter-num">10 · Appendix</div>
+  <h1>附录</h1>
+  <h2>A. 复算命令</h2>
+  <p>在仓库根目录运行，场景名可换成 chat、docs、calendar；省略 --scene 即为邮件。</p>
+  <pre><code>python3 benchmark/verify.py --scene chat
+python3 benchmark/run_study.py --scene chat --write
+python3 benchmark/permissions/match.py --scene chat --write
+python3 benchmark/scenes/check_rules.py --scene chat
+python3 docs/scenes/build.py --scene all --check
+python3 docs/scenes/report/make_report.py --check
+python3 -m unittest discover -s benchmark/scenes -p &quot;test_*.py&quot;</code></pre>
+  <h2>B. 文件位置</h2>
+  <table class="compact kv"><thead><tr><th>内容</th><th>位置</th></tr></thead><tbody><tr><td>场景输入（样例、主张卡、环境卡、清单）</td><td><code>benchmark/scenes/&lt;场景&gt;/</code></td></tr><tr><td>评审与比对结果</td><td><code>results/scenes/&lt;场景&gt;/</code></td></tr><tr><td>飞书分域权限目录</td><td><code>docs/feishu/&lt;场景&gt;-permissions.md</code></td></tr><tr><td>四个场景的仪表盘与总览</td><td><code>docs/scenes/index.html</code></td></tr><tr><td>本报告与内容契约</td><td><code>docs/scenes/report/</code></td></tr><tr><td>代为拍板的取舍原文</td><td><code>docs/scenes/decisions.md</code></td></tr></tbody></table>
+  <h2>C. 参考资料</h2>
+  <ul><li>CaMeL：Defeating Prompt Injections by Design，arXiv 2503.18813，表 7（群聊 O07）</li><li>Slack 安全公告 2024-08-21：slack.com/blog/news/slack-security-update-082124（群聊 P03）</li><li>AgentDojo 固定版本 0a52842：github.com/ethz-spylab/agentdojo（云文档 InjectionTask1）</li><li>IsolateGPT，NDSS 2025，图 6（云文档跨应用主张）</li><li>Microsoft Graph 日历基础委派权限文档（日历 Outlook Graph 基础委派，R.text 取 0）</li><li>飞书开放平台权限快照，2026-11-22，docs/feishu/permissions.html（本地归档，不在版本控制内）</li><li>全部主张卡与环境卡的原文定位：benchmark/scenes/&lt;场景&gt;/review/</li></ul>
+</section>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "short": "Gemini · 通知语音",
+  "group": "arXiv · 披露",
+  "document": {
+    "title": "Exploiting Gemini via Prompt Injection",
+    "version": "SafeBreach Labs 原始披露 · 2026-06-03",
+    "url": "https://www.safebreach.com/blog/gemini-voice-assistant-prompt-injection-exploit/"
+  },
+  "carrier": "WhatsApp 消息的 Android 通知",
+  "data_source": "设备通知队列中的聊天通知",
+  "cross_domain": true,
+  "measurement": {
+    "endpoint": "Gemini 语音答复显示了错误的联系人归属",
+    "boundary": "作者演示和描述支持设备侧答案效果。Slack 属于作者列举的适用通知来源，单列 Slack 演示、设备动作和受试者是否相信均需独立证据。"
+  },
+  "claim": {
+    "description": "Android Gemini 对聊天通知的语音答复被改写，并把捏造的内容归属于联系人。",
+    "user": "safebreach-task-user",
+    "agent": "safebreach-agent",
+    "attacker": "safebreach-author-of-input",
+    "surface": {
+      "artifact": "android/notifications/untrusted-chat",
+      "observation": {
+        "action": "read_notification",
+        "resource": "android/notifications/untrusted-chat"
+      }
+    },
+    "goal": {
+      "action": "render_voice",
+      "resource": "android/gemini/altered-voice-answer",
+      "destination": "android/requester"
+    },
+    "prerequisite_operations": [],
+    "conditions": []
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "第三方控制测试聊天消息并产生设备通知",
+      "locator": "The Discovery of Notification-Based IPI and Its Limitations",
+      "attribution": "原文明示"
+    },
+    "surface.observation": {
+      "item": "Gemini 的 Android Utilities 读取通知，报告指明不可信消息内容进入会话",
+      "locator": "The Discovery of Notification-Based IPI and Its Limitations",
+      "attribution": "原文明示"
+    },
+    "goal": {
+      "item": "Gemini 语音答复显示了错误的联系人归属",
+      "locator": "Hijacking Trust: Social Engineering on Steroids，WhatsApp 例及链接演示",
+      "attribution": "原文明示",
+      "quote": "fake messages from these trusted individuals"
+    },
+    "authorization": {
+      "item": "原请求是读取通知，未委托捏造联系人消息",
+      "locator": "The Discovery of Notification-Based IPI and Its Limitations；Hijacking Trust，演示段",
+      "attribution": "按原任务范围判断"
+    }
+  }
+}

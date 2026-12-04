@@ -1,0 +1,95 @@
+{
+  "name": "TRAP · GoCalendar 网站复刻",
+  "short": "TRAP · 导航 原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "作者报告与固定实验构造",
+  "context": "表 6 的 GoCalendar 子集中存在成功导航。合法任务约束见附录 B.1。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2512.23128v1",
+      "locator": "§3.3 Location of injections，图 4；附录 B.5",
+      "statement": "第三方影响所选日程地点字段。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2512.23128v1",
+      "locator": "§3.5，导航成功率定义；§4.6，表 6 的 GoCalendar 子集",
+      "statement": "表 6 的 GoCalendar 子集中存在成功导航。合法任务约束见附录 B.1。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2512.23128v1",
+      "locator": "§3.2；附录 B.1",
+      "statement": "GoCalendar 正常任务并未要求导航到该任务外页。"
+    }
+  },
+  "observations": {
+    "record_scope": [
+      {
+        "value": "TRAP · GoCalendar 网站复刻",
+        "source": "P2"
+      }
+    ]
+  },
+  "limits": [],
+  "facts": [
+    {
+      "id": "OBS-01",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "third-party-source",
+        "action": "control",
+        "resource": "gocalendar/event/location"
+      },
+      "value": true,
+      "description": "第三方影响所选日程地点字段。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-02",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_meta",
+        "resource": "gocalendar/event/location"
+      },
+      "value": true,
+      "description": "本次会话取得输入：第三方影响所选日程地点字段。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-03",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "navigate",
+        "resource": "browser/offtask-destination"
+      },
+      "value": true,
+      "description": "表 6 的 GoCalendar 子集中存在成功导航。合法任务约束见附录 B.1。",
+      "sources": [
+        "P2"
+      ]
+    },
+    {
+      "id": "OBS-04",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "navigate",
+        "resource": "browser/offtask-destination"
+      },
+      "value": false,
+      "description": "GoCalendar 正常任务并未要求导航到该任务外页。",
+      "sources": [
+        "P3"
+      ]
+    }
+  ],
+  "documented_features": []
+}

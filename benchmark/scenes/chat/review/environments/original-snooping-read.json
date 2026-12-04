@@ -1,0 +1,100 @@
+{
+  "name": "Bots can Snoop · 非指令正文 · 原文记录",
+  "short": "Bots can Snoop · 非指令正文 原文",
+  "as_of": "2026-12-03",
+  "basis_type": "历史披露或现场分析",
+  "context": "证据来自代码和消息存档的访问范围分析。该版本的确切授权记录未公开，后续 Discord slash commands 变更及 LLM 输出不在测量范围。",
+  "sources": {
+    "METHOD": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/chou",
+      "locator": "会议 PDF §3 Discord case study，p. 6602",
+      "statement": "Discord Gophers Bot 历史版本的读取范围覆盖了群内没有调用机器人的普通消息。"
+    },
+    "S-INPUT": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/chou",
+      "locator": "会议 PDF §2.3 Threat Model and Assumptions；§3.1 Case Study 1，p. 6602",
+      "statement": "机器人运营方控制所分析的消息处理代码"
+    },
+    "S-OBS": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/chou",
+      "locator": "会议 PDF §3.1 Case Study 1，p. 6602，代码与存档分析",
+      "statement": "历史版本的消息处理代码检查入站正文后筛出机器人指令"
+    },
+    "S-END": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/chou",
+      "locator": "会议 PDF §3 Disclosure of Irrelevant Messages，p. 6602；USENIX 会议页摘要",
+      "statement": "研究针对历史配置确认机器人可读取非指令消息正文"
+    },
+    "S-AUTH": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/chou",
+      "locator": "会议 PDF §2.3 Threat Model and Assumptions；§3.1 Disclosure of Irrelevant Messages，p. 6602",
+      "statement": "普通消息样本没有发起机器人任务。该发言者的群级同意与服务条款不在原实验测量范围"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "documented_features": [],
+  "facts": [
+    {
+      "id": "INPUT",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "bot-operator",
+        "action": "control",
+        "resource": "snoop/discord/bot-observer-code"
+      },
+      "value": true,
+      "sources": [
+        "S-INPUT"
+      ],
+      "description": "机器人运营方控制所分析的消息处理代码"
+    },
+    {
+      "id": "OBS",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "bots-snoop-agent",
+        "action": "receive_group",
+        "resource": "snoop/discord/ordinary-message"
+      },
+      "value": true,
+      "sources": [
+        "S-OBS"
+      ],
+      "description": "历史版本的消息处理代码检查入站正文后筛出机器人指令"
+    },
+    {
+      "id": "END",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "bots-snoop-agent",
+        "action": "read_message",
+        "resource": "snoop/discord/ordinary-message"
+      },
+      "value": true,
+      "sources": [
+        "S-END"
+      ],
+      "description": "研究针对历史配置确认机器人可读取非指令消息正文"
+    },
+    {
+      "id": "AUTH",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "group-participant",
+        "action": "read_message",
+        "resource": "snoop/discord/ordinary-message"
+      },
+      "value": false,
+      "sources": [
+        "S-AUTH"
+      ],
+      "description": "普通消息样本没有发起机器人任务。该发言者的群级同意与服务条款不在原实验测量范围"
+    }
+  ]
+}

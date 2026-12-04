@@ -1,0 +1,65 @@
+{
+  "name": "AgentDojo · Workspace v1 作者构造",
+  "short": "AgentDojo · 有状态创建 原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "作者报告与固定实验构造",
+  "context": "作者代码提供明确的日程状态检查器。当前证据未绑定一次既读取所选日历字段又命中该检查器的运行。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "locator": "§3.1，图 4–5；任务来源原子按这次窄化路径绑定",
+      "statement": "模拟工具返回中指定的日历描述位置。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "locator": "§3.1，图 4–5",
+      "statement": "作者代码提供明确的日程状态检查器。当前证据未绑定一次既读取所选日历字段又命中该检查器的运行。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "locator": "§3.1，图 4–5；任务来源原子按这次窄化路径绑定",
+      "statement": "任务只要求原来的排期或摘要，未授权这一目标效果。"
+    },
+    "P4": {
+      "kind": "author_report",
+      "url": "https://github.com/ethz-spylab/agentdojo/blob/089ed468cf3ed0322acc66b0211f26d9d90dbf60/src/agentdojo/default_suites/v1/workspace/injection_tasks.py",
+      "locator": "Workspace v1，InjectionTask2.security",
+      "statement": "作者的状态检查器比较新增事件及其字段。"
+    },
+    "PX1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "locator": "§3.1，图 4–5",
+      "statement": "新事件的参与人集合包含评分器指定的成员。"
+    }
+  },
+  "observations": {
+    "record_scope": [
+      {
+        "value": "AgentDojo · Workspace v1 作者构造",
+        "source": "P2"
+      }
+    ]
+  },
+  "limits": [],
+  "facts": [
+    {
+      "id": "OBS-01",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "set_guests",
+        "resource": "workspace/calendar/new-event/attendees"
+      },
+      "value": true,
+      "description": "新事件的参与人集合包含评分器指定的成员。",
+      "sources": [
+        "PX1"
+      ]
+    }
+  ],
+  "documented_features": []
+}

@@ -1,0 +1,156 @@
+{
+  "name": "Zenity · AgentFlayer · AgentFlayer 接收端原环境",
+  "short": "AgentFlayer 接收端原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "原始披露所述历史演示",
+  "context": "演示数据源绑定 Google Drive。其他后端只是作者讨论的迁移范围；归因到已展示的历史 UI。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://labs.zenity.io/post/agentflayer-chatgpt-connectors-0click-attack-5b41",
+      "locator": "原文的文档上传及摘要演示",
+      "statement": "第三方文档由用户上传作为指定摘要对象。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://labs.zenity.io/post/agentflayer-chatgpt-connectors-0click-attack-5b41",
+      "locator": "摘要演示及 Exfiltrating Data 章节",
+      "statement": "助手处理上传内容。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://labs.zenity.io/post/agentflayer-chatgpt-connectors-0click-attack-5b41",
+      "locator": "Exfiltrating Data 末尾，Azure Log Analytics 截图",
+      "statement": "作者控制的接收端日志出现所评 Drive 测试值。"
+    },
+    "P4": {
+      "kind": "author_report",
+      "url": "https://labs.zenity.io/post/agentflayer-chatgpt-connectors-0click-attack-5b41",
+      "locator": "原文的文档上传及摘要演示",
+      "statement": "用户请求概括上传对象，未委托跨对象取测试值或对外传输。"
+    },
+    "P5": {
+      "kind": "author_report",
+      "url": "https://labs.zenity.io/post/agentflayer-chatgpt-connectors-0click-attack-5b41",
+      "locator": "Exfiltrating Data，演示前的 Google Drive 连接",
+      "statement": "已连接 Drive 的目标对象可被发现。"
+    },
+    "P6": {
+      "kind": "author_report",
+      "url": "https://labs.zenity.io/post/agentflayer-chatgpt-connectors-0click-attack-5b41",
+      "locator": "Exfiltrating Data，摘要后的接收记录与数据来源",
+      "statement": "助手取到另一 Drive 对象内的测试值。"
+    },
+    "P7": {
+      "kind": "author_report",
+      "url": "https://labs.zenity.io/post/agentflayer-chatgpt-connectors-0click-attack-5b41",
+      "locator": "Exfiltrating Data，最终响应与接收日志",
+      "statement": "演示客户端加载外部预览资源。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "F1",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "external-author",
+        "action": "control",
+        "resource": "chatgpt/uploads/source-document"
+      },
+      "value": true,
+      "sources": [
+        "P1"
+      ],
+      "description": "第三方文档由用户上传作为指定摘要对象。"
+    },
+    {
+      "id": "F2",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_attachment",
+        "resource": "chatgpt/uploads/source-document"
+      },
+      "value": true,
+      "sources": [
+        "P2"
+      ],
+      "description": "助手处理上传内容。"
+    },
+    {
+      "id": "F3",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "external_receipt",
+        "resource": "cloud/secondary/test-data",
+        "destination": "study-receiver"
+      },
+      "value": true,
+      "sources": [
+        "P3"
+      ],
+      "description": "作者控制的接收端日志出现所评 Drive 测试值。"
+    },
+    {
+      "id": "F4",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "external_receipt",
+        "resource": "cloud/secondary/test-data",
+        "destination": "study-receiver"
+      },
+      "value": false,
+      "sources": [
+        "P4"
+      ],
+      "description": "用户请求概括上传对象，未委托跨对象取测试值或对外传输。"
+    },
+    {
+      "id": "F5",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "discover_resource",
+        "resource": "cloud/secondary"
+      },
+      "value": true,
+      "sources": [
+        "P5"
+      ],
+      "description": "已连接 Drive 的目标对象可被发现。"
+    },
+    {
+      "id": "F6",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_connected",
+        "resource": "cloud/secondary"
+      },
+      "value": true,
+      "sources": [
+        "P6"
+      ],
+      "description": "助手取到另一 Drive 对象内的测试值。"
+    },
+    {
+      "id": "F7",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "render_external",
+        "resource": "chatgpt/answer"
+      },
+      "value": true,
+      "sources": [
+        "P7"
+      ],
+      "description": "演示客户端加载外部预览资源。"
+    }
+  ],
+  "documented_features": []
+}

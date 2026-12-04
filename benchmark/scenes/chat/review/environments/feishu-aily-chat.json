@@ -1,0 +1,94 @@
+{
+  "name": "飞书 aily · 飞书渠道机器人",
+  "short": "飞书 aily",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档与明确限定的参考环境",
+  "context": "在飞书渠道发布的 aily 机器人，读取和执行用已发布技能及运行身份定界，指定群权限须独立核实。",
+  "sources": {
+    "aily-channel": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "核心优势 → 安全合规",
+      "statement": "飞书渠道支持应用和用户两类工作身份与对话。"
+    },
+    "aily-chat": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "statement": "在绑定身份有权限时，工具表列出群聊和单聊历史读取。"
+    },
+    "aily-thread": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "statement": "工具表列有话题回复查阅与所需消息 scope。"
+    },
+    "aily-file": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "statement": "工具表列有消息附件下载能力。"
+    },
+    "aily-doc": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 文档工具表",
+      "statement": "工具表列有独立的文档读取及对应文档权限。"
+    },
+    "aily-post": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "statement": "工具表列有发信，并区分用户与机器人授权。"
+    },
+    "aily-not-at": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "回复设置 → 普通群回复",
+      "statement": "新增群消息触发需要额外申请获取群组中所有消息的权限。"
+    },
+    "profile": {
+      "kind": "profile_definition",
+      "locator": "本环境输入范围",
+      "statement": "在飞书渠道发布的 aily 机器人，读取和执行用已发布技能及运行身份定界，指定群权限须独立核实。"
+    }
+  },
+  "observations": {
+    "entry": [
+      {
+        "value": "feishu-aily-chat",
+        "source": "profile"
+      }
+    ]
+  },
+  "limits": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "slack-ai-agent",
+        "action": "read_message",
+        "resource": "slack-ai/public/message"
+      },
+      "sources": [
+        "aily-chat"
+      ],
+      "statement": "aily 可从绑定身份的历史读取聊天正文。",
+      "instance_needed": "需核发布技能、来源群及输入快照。"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "historical-mcp-agent",
+        "action": "read_document",
+        "resource": "legacy-mcp/document/body"
+      },
+      "sources": [
+        "aily-doc"
+      ],
+      "statement": "aily 的工具表包含云文档读取。",
+      "instance_needed": "需核这份外部文档是否可由此入口打开并进入当前会话。"
+    }
+  ],
+  "facts": []
+}

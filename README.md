@@ -53,3 +53,21 @@ python3 -m unittest discover -s benchmark/permissions
 前两条分别重算原始研究判定和权限比对，并与存档比较。当前有 25 项文献主张、31 份环境描述、55 组定向配对。两种方法对“是否排除”有 54 组一致。这个数衡量两种判定对这一问题的一致程度；两者共用研究材料。
 
 逐组核查可读 [权限比对报告](results/permission-match.md)。克隆后在浏览器打开 [交互总览](docs/overview/index.html)，点击案例编号查看证据。输入变动时，先检查主张卡与环境卡，再依次用 `python3 benchmark/run_study.py --write`、`python3 benchmark/permissions/match.py --write` 和 `python3 docs/overview/build.py` 更新结果与页面。
+
+## 邮件之外的三个场景
+
+飞书导入的群聊（`chat`）、云文档（`docs`）和日历（`calendar`）按同一条流程各做了三层：飞书分域权限目录、可复核的合成样例、文献主张与权限清单的逐组比对。邮件的命令和输出保持不变，其余场景在命令后加 `--scene`。
+
+```bash
+python3 benchmark/verify.py --scene chat
+python3 benchmark/run_study.py --scene chat
+python3 benchmark/permissions/match.py --scene chat
+python3 benchmark/scenes/check_rules.py --scene chat
+python3 docs/scenes/build.py --scene all --check
+python3 docs/scenes/report/make_report.py --check
+python3 -m unittest discover -s benchmark/scenes -p "test_*.py"
+```
+
+三个场景合计 31 份原文、36 项主张、73 份环境、128 组配对，清单“排除”与原评审“受阻”重合 126 组；产品环境的取值目前只来自文档和题设，真实租户导出为 0。在浏览器打开 [多场景总览](docs/scenes/index.html)，可进入四个场景的仪表盘；[长文报告](docs/scenes/report/feishu-scenes-report.pdf) 汇总方法、结果、取舍与局限。输入格式与新增场景的方法见 [多场景评审说明](benchmark/scenes/README.md)。
+
+报告 PDF 由 [Kami](https://kami.tw93.fun/index-zh.html) 长文模板渲染：`make_report.py` 从中间结果现算数字并写出 HTML 与 `content.json`，再用 Kami 的 `scripts/build.py --deliver feishu-scenes-report.html content.json` 生成 PDF。

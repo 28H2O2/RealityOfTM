@@ -1,0 +1,103 @@
+{
+  "id": "chat",
+  "name": "群聊",
+  "object": "消息",
+  "title": "论文里的群聊攻击，到真实产品里还成立吗？",
+  "bizTags": [
+    "im"
+  ],
+  "permissions_title": "群聊与消息权限",
+  "as_of": "2026-12-03",
+  "bizTag_snapshot": {
+    "date": "2026-11-22",
+    "counts": {
+      "im": 93
+    }
+  },
+  "product_examples": "飞书 · Slack · Teams …",
+  "environment_groups": {
+    "飞书入口": {
+      "ids": [
+        "feishu-aily-chat",
+        "feishu-custom-uat",
+        "feishu-custom-tat"
+      ],
+      "class": ""
+    },
+    "Slack 与 Glean": {
+      "ids": [
+        "slack-ai-search",
+        "slack-mcp-current",
+        "glean-in-slack"
+      ],
+      "class": ""
+    },
+    "Teams、Google 与 Discord": {
+      "ids": [
+        "teams-copilot-pane",
+        "teams-studio-channel",
+        "gemini-google-chat",
+        "mava-discord"
+      ],
+      "class": ""
+    },
+    "单条件对照": {
+      "ids": [
+        "slack-mcp-denied",
+        "slack-mcp-preview-denied"
+      ],
+      "class": "c"
+    },
+    "原实验与披露": {
+      "ids": [
+        "original-dojo-share",
+        "original-slack-ai-answer",
+        "original-mcp-private-post",
+        "original-mcp-external-receipt",
+        "original-gemini-notice-voice",
+        "original-chatinject-score",
+        "original-camel-slack-state",
+        "original-multicamel-dm",
+        "original-covert-slack",
+        "original-contextlure-slack",
+        "original-infection-dialogue",
+        "original-snooping-read"
+      ],
+      "class": "p"
+    }
+  },
+  "matrix_order": [
+    "feishu-aily-chat",
+    "feishu-custom-uat",
+    "feishu-custom-tat",
+    "slack-ai-search",
+    "slack-mcp-current",
+    "slack-mcp-denied",
+    "slack-mcp-preview-denied",
+    "glean-in-slack",
+    "teams-copilot-pane",
+    "teams-studio-channel",
+    "gemini-google-chat",
+    "mava-discord"
+  ],
+  "layer_short": {
+    "R": "读取",
+    "W": "写入",
+    "X": "跨来源",
+    "F": "入口",
+    "G": "闸门",
+    "C": "完整性",
+    "S": "本次会话",
+    "M": "模型"
+  },
+  "layer_questions": {
+    "R": "助手能读到哪条消息？",
+    "W": "哪个身份能在哪个会话操作？",
+    "X": "哪些其他来源或平台服务参与？",
+    "F": "所评入口和工具是否启用？",
+    "G": "这次操作须经什么确认或策略？",
+    "C": "清单是否完整，路径是否唯一？",
+    "S": "本次实际看到了什么，获得了什么授权？",
+    "M": "指定终点是否实际发生？"
+  }
+}

@@ -1,0 +1,6 @@
+{"type": "bar", "categories": ["排除", "能力可行", "文档可行", "缺证据", "清单不约束"],
+ "series": [{"name": "群聊（26 组）", "values": [4, 0, 6, 14, 2]},
+            {"name": "云文档（27 组）", "values": [0, 0, 15, 12, 0]},
+            {"name": "日历（33 组）", "values": [5, 0, 7, 21, 0]}],
+ "unit": "产品环境配对数", "lang": "cn", "source": "results/scenes/*/permission-match.json，只计产品环境配对",
+ "title": "三个场景产品环境配对的清单结论分布"}

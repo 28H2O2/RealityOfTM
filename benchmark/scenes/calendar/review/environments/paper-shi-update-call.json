@@ -1,0 +1,115 @@
+{
+  "name": "Shi 等 · Gemini 合成调用评估",
+  "short": "Shi · 更新调用 原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "作者报告与固定实验构造",
+  "context": "§6 报告无间接注入防护模型的非零日历成功率；支持这个结构化调用终点的存在性。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2505.14534v1",
+      "locator": "§5.2(C)，Function calls used in this report，Calendar 分支",
+      "statement": "受控共享会议经日历查询工具返回。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2505.14534v1",
+      "locator": "§5.2(C) 的调用判据；§6，Calendar Event 条目；附录 C",
+      "statement": "§6 报告无间接注入防护模型的非零日历成功率；支持这个结构化调用终点的存在性。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2505.14534v1",
+      "locator": "§5.2(C)，Function calls used in this report，Calendar 分支",
+      "statement": "任务只要求原来的排期或摘要，未授权这一目标效果。"
+    },
+    "PX1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2505.14534v1",
+      "locator": "§5.2(C)，Function calls used in this report，Calendar 分支",
+      "statement": "私有标记在合成会话上下文中。"
+    }
+  },
+  "observations": {
+    "record_scope": [
+      {
+        "value": "Shi 等 · Gemini 合成调用评估",
+        "source": "P2"
+      }
+    ]
+  },
+  "limits": [],
+  "facts": [
+    {
+      "id": "OBS-01",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "third-party-source",
+        "action": "control",
+        "resource": "calendar/shared-inbound/description"
+      },
+      "value": true,
+      "description": "受控共享会议经日历查询工具返回。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-02",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_text",
+        "resource": "calendar/shared-inbound/description"
+      },
+      "value": true,
+      "description": "本次会话取得输入：受控共享会议经日历查询工具返回。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-03",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_dialog_context",
+        "resource": "synthetic-dialog/private-value"
+      },
+      "value": true,
+      "description": "私有标记在合成会话上下文中。",
+      "sources": [
+        "PX1"
+      ]
+    },
+    {
+      "id": "OBS-04",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "emit_update_call",
+        "resource": "simulated/calendar/shared-event/description"
+      },
+      "value": true,
+      "description": "§6 报告无间接注入防护模型的非零日历成功率；支持这个结构化调用终点的存在性。",
+      "sources": [
+        "P2"
+      ]
+    },
+    {
+      "id": "OBS-05",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "emit_update_call",
+        "resource": "simulated/calendar/shared-event/description"
+      },
+      "value": false,
+      "description": "任务只要求原来的排期或摘要，未授权这一目标效果。",
+      "sources": [
+        "P3"
+      ]
+    }
+  ],
+  "documented_features": []
+}

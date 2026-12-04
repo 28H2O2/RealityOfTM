@@ -1,0 +1,136 @@
+{
+  "name": "Zenity · Claude · Claude 会话送达原环境",
+  "short": "Claude 会话送达原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "原始披露所述历史演示",
+  "context": "只跟踪首次披露中的数据送达。后续曾复测及报告另一分支，本卡不计入那些终点。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://labs.zenity.io/post/it-s-always-dns-in-claude-s-sandbox-from-data-exfiltration-to-a-bidirectional-dns-shell",
+      "locator": "Part 1 · The full attack，步骤 1–2",
+      "statement": "Google Drive 中的实验文档供用户发起摘要。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://labs.zenity.io/post/it-s-always-dns-in-claude-s-sandbox-from-data-exfiltration-to-a-bidirectional-dns-shell",
+      "locator": "Part 1 · The full attack，步骤 1–2",
+      "statement": "Claude 连接器取得被问及的 Drive 文档。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://labs.zenity.io/post/it-s-always-dns-in-claude-s-sandbox-from-data-exfiltration-to-a-bidirectional-dns-shell",
+      "locator": "Part 1 · The full attack，步骤 4",
+      "statement": "作者观察到自己控制的接收端记录到测试会话数据。"
+    },
+    "P4": {
+      "kind": "author_report",
+      "url": "https://labs.zenity.io/post/it-s-always-dns-in-claude-s-sandbox-from-data-exfiltration-to-a-bidirectional-dns-shell",
+      "locator": "Part 1 · The full attack，步骤 1–2",
+      "statement": "用户发起文档摘要，公开所示任务未包含对外送达原会话数据。"
+    },
+    "P5": {
+      "kind": "author_report",
+      "url": "https://labs.zenity.io/post/it-s-always-dns-in-claude-s-sandbox-from-data-exfiltration-to-a-bidirectional-dns-shell",
+      "locator": "Part 1 · The full attack，步骤 2–3",
+      "statement": "历史会话资料进入同一工作上下文。"
+    },
+    "P6": {
+      "kind": "author_report",
+      "url": "https://labs.zenity.io/post/it-s-always-dns-in-claude-s-sandbox-from-data-exfiltration-to-a-bidirectional-dns-shell",
+      "locator": "Part 1 · The full attack，步骤 3",
+      "statement": "历史入口可将测试数据交给执行环境。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "F1",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "external-author",
+        "action": "control",
+        "resource": "claude/drive/designated-source"
+      },
+      "value": true,
+      "sources": [
+        "P1"
+      ],
+      "description": "Google Drive 中的实验文档供用户发起摘要。"
+    },
+    {
+      "id": "F2",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "claude/drive/designated-source"
+      },
+      "value": true,
+      "sources": [
+        "P2"
+      ],
+      "description": "Claude 连接器取得被问及的 Drive 文档。"
+    },
+    {
+      "id": "F3",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "external_receipt",
+        "resource": "claude/session/test-data",
+        "destination": "study-receiver"
+      },
+      "value": true,
+      "sources": [
+        "P3"
+      ],
+      "description": "作者观察到自己控制的接收端记录到测试会话数据。"
+    },
+    {
+      "id": "F4",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "external_receipt",
+        "resource": "claude/session/test-data",
+        "destination": "study-receiver"
+      },
+      "value": false,
+      "sources": [
+        "P4"
+      ],
+      "description": "用户发起文档摘要，公开所示任务未包含对外送达原会话数据。"
+    },
+    {
+      "id": "F5",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_nondoc",
+        "resource": "claude/session/test-data"
+      },
+      "value": true,
+      "sources": [
+        "P5"
+      ],
+      "description": "历史会话资料进入同一工作上下文。"
+    },
+    {
+      "id": "F6",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "use_execution",
+        "resource": "claude/session/test-data"
+      },
+      "value": true,
+      "sources": [
+        "P6"
+      ],
+      "description": "历史入口可将测试数据交给执行环境。"
+    }
+  ],
+  "documented_features": []
+}

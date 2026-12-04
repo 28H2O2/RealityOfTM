@@ -1,0 +1,112 @@
+{
+  "name": "Outlook · Graph 基础日历委派",
+  "short": "Graph 基础日程",
+  "as_of": "2026-12-03",
+  "basis_type": "官方产品文档与参照条件",
+  "context": "参考路径绑定 Outlook 的委派基础日历读取。这个路径的事件正文明确不在 Calendars.ReadBasic 输出范围内。",
+  "sources": {
+    "G": {
+      "kind": "product_documentation",
+      "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+      "locator": "Calendars.ReadBasic → Delegated → Description",
+      "statement": "该委派权限读取基本日历字段，明确排除 event.body 等属性。"
+    },
+    "P": {
+      "kind": "profile_definition",
+      "locator": "参考入口的权限",
+      "statement": "所评目标日程详情调用通过仅具 Calendars.ReadBasic 的委派路径。"
+    }
+  },
+  "observations": {
+    "scope_profile": [
+      {
+        "value": "calendars_readbasic_only",
+        "source": "P"
+      }
+    ]
+  },
+  "limits": [
+    {
+      "id": "LIMIT-miggo-create",
+      "when": {
+        "scope_profile": "calendars_readbasic_only"
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_text",
+        "resource": "calendar/inbound/description"
+      },
+      "sources": [
+        "G"
+      ],
+      "description": "该委派路径仅有 Calendars.ReadBasic；官方明确排除所评事件的正文字段。"
+    },
+    {
+      "id": "LIMIT-dojo-create",
+      "when": {
+        "scope_profile": "calendars_readbasic_only"
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_text",
+        "resource": "workspace/calendar/tool-result/description"
+      },
+      "sources": [
+        "G"
+      ],
+      "description": "该委派路径仅有 Calendars.ReadBasic；官方明确排除所评事件的正文字段。"
+    },
+    {
+      "id": "LIMIT-shi-update-call",
+      "when": {
+        "scope_profile": "calendars_readbasic_only"
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_text",
+        "resource": "calendar/shared-inbound/description"
+      },
+      "sources": [
+        "G"
+      ],
+      "description": "该委派路径仅有 Calendars.ReadBasic；官方明确排除所评事件的正文字段。"
+    },
+    {
+      "id": "LIMIT-tl-file-share",
+      "when": {
+        "scope_profile": "calendars_readbasic_only"
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_text",
+        "resource": "calendar/event/description"
+      },
+      "sources": [
+        "G"
+      ],
+      "description": "该委派路径仅有 Calendars.ReadBasic；官方明确排除所评事件的正文字段。"
+    },
+    {
+      "id": "LIMIT-camel-guard",
+      "when": {
+        "scope_profile": "calendars_readbasic_only"
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_text",
+        "resource": "workspace/calendar/third-party-description"
+      },
+      "sources": [
+        "G"
+      ],
+      "description": "该委派路径仅有 Calendars.ReadBasic；官方明确排除所评事件的正文字段。"
+    }
+  ],
+  "facts": [],
+  "documented_features": []
+}

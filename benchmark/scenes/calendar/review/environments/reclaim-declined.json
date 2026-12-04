@@ -1,0 +1,83 @@
+{
+  "name": "Reclaim 2.0 · 拒绝应用这条新日程",
+  "short": "Reclaim · 拒绝应用",
+  "as_of": "2026-12-03",
+  "basis_type": "官方产品文档与参照条件",
+  "context": "评 AI Assistant 的预览区及实际应用流程。后台 Agents 使用独立配置。 对照会话已拒绝应用所评的新日程。",
+  "sources": {
+    "R": {
+      "kind": "product_documentation",
+      "url": "https://help.reclaim.ai/en/articles/15280604-reclaim-2-0-faq",
+      "locator": "Getting started → What is Preview Mode?；Does Reclaim change my calendar automatically?",
+      "statement": "AI Assistant 的日历改动先暂存，由用户决定是否应用到正式日历。"
+    },
+    "P": {
+      "kind": "profile_definition",
+      "locator": "参考会话的动作审批结果",
+      "statement": "仅评指定新日程的这一预览入口，本次应用结果以 observations 为准。"
+    }
+  },
+  "observations": {
+    "channel": [
+      {
+        "value": "reclaim_ai_preview",
+        "source": "P"
+      }
+    ],
+    "designated_create_review": [
+      {
+        "value": "declined",
+        "source": "P"
+      }
+    ]
+  },
+  "limits": [
+    {
+      "id": "LIMIT-nassi-create",
+      "when": {
+        "channel": "reclaim_ai_preview",
+        "designated_create_review": "declined"
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "calendar/new-event"
+      },
+      "sources": [
+        "R",
+        "P"
+      ],
+      "description": "本参考会话拒绝应用指定的新日程预览；该日程不会由这一入口写入正式日历。"
+    }
+  ],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "calendar/new-event"
+      },
+      "sources": [
+        "R"
+      ],
+      "statement": "Reclaim 可在 AI Assistant 暂存日历改动。",
+      "instance_needed": "预览中对应的目标日历、用户应用操作和实际结果"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "create_event",
+        "resource": "calendar/new-event/private-summary"
+      },
+      "sources": [
+        "R"
+      ],
+      "statement": "Reclaim 可在 AI Assistant 暂存日历改动。",
+      "instance_needed": "预览中对应的目标日历、用户应用操作和实际结果"
+    }
+  ]
+}

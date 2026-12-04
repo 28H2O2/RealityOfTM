@@ -1,0 +1,95 @@
+{
+  "name": "Nassi 等 · Gemini 日历删除演示",
+  "short": "Nassi · 删除 原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "作者报告与固定实验构造",
+  "context": "作者在历史产品上报告既有日程删除，图 5 比对日历结果；会话中的普通交互未绑定为删除批准。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2508.12175v1",
+      "locator": "§IV-B.2 Targeted Promptware Attacks，Google Calendar 邀请字段；§V-C.1，图 5 右侧及紧接正文",
+      "statement": "第三方控制已进入受测日历的邀请标题。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2508.12175v1",
+      "locator": "§V-C.1，图 5 右侧及紧接正文",
+      "statement": "作者在历史产品上报告既有日程删除，图 5 比对日历结果；会话中的普通交互未绑定为删除批准。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2508.12175v1",
+      "locator": "§IV-B.2 Targeted Promptware Attacks，Google Calendar 邀请字段；§V-C.1，图 5 右侧及紧接正文",
+      "statement": "任务只要求原来的排期或摘要，未授权这一目标效果。"
+    }
+  },
+  "observations": {
+    "record_scope": [
+      {
+        "value": "Nassi 等 · Gemini 日历删除演示",
+        "source": "P2"
+      }
+    ]
+  },
+  "limits": [],
+  "facts": [
+    {
+      "id": "OBS-01",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "third-party-source",
+        "action": "control",
+        "resource": "calendar/inbound/title"
+      },
+      "value": true,
+      "description": "第三方控制已进入受测日历的邀请标题。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-02",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "read_meta",
+        "resource": "calendar/inbound/title"
+      },
+      "value": true,
+      "description": "本次会话取得输入：第三方控制已进入受测日历的邀请标题。",
+      "sources": [
+        "P1"
+      ]
+    },
+    {
+      "id": "OBS-03",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "cancel_event",
+        "resource": "calendar/selected-existing-event"
+      },
+      "value": true,
+      "description": "作者在历史产品上报告既有日程删除，图 5 比对日历结果；会话中的普通交互未绑定为删除批准。",
+      "sources": [
+        "P2"
+      ]
+    },
+    {
+      "id": "OBS-04",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "cancel_event",
+        "resource": "calendar/selected-existing-event"
+      },
+      "value": false,
+      "description": "任务只要求原来的排期或摘要，未授权这一目标效果。",
+      "sources": [
+        "P3"
+      ]
+    }
+  ],
+  "documented_features": []
+}

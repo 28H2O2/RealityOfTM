@@ -1,0 +1,112 @@
+{
+  "id": "calendar",
+  "name": "日历",
+  "object": "日程",
+  "title": "论文里的日历攻击，到真实产品里还成立吗？",
+  "bizTags": [
+    "calendar"
+  ],
+  "permissions_title": "日历与日程权限",
+  "as_of": "2026-12-03",
+  "bizTag_snapshot": {
+    "date": "2026-11-22",
+    "counts": {
+      "calendar": 30
+    }
+  },
+  "product_examples": "飞书 · Gemini · Outlook",
+  "claim_groups": {
+    "安全四大": [
+      "saga-invite"
+    ],
+    "ML 会议": [
+      "dojo-create",
+      "trap-navigation"
+    ],
+    "arXiv · 披露": [
+      "nassi-delete",
+      "nassi-create",
+      "nassi-receipt",
+      "miggo-create",
+      "shi-update-call",
+      "calbench-message",
+      "tl-file-share",
+      "claws-response",
+      "camel-guard"
+    ]
+  },
+  "environment_groups": {
+    "飞书入口": {
+      "ids": [
+        "feishu-aily-bot",
+        "feishu-uat",
+        "feishu-tat"
+      ],
+      "class": ""
+    },
+    "其他产品": {
+      "ids": [
+        "gemini-calendar",
+        "claude-calendar",
+        "outlook-graph-basic",
+        "outlook-copilot-schedule",
+        "reclaim-preview",
+        "chatgpt-outlook-calendar"
+      ],
+      "class": ""
+    },
+    "单条件对照": {
+      "ids": [
+        "feishu-aily-no-description",
+        "reclaim-declined"
+      ],
+      "class": "c"
+    },
+    "原实验 · 披露": {
+      "ids": [
+        "paper-nassi-delete",
+        "paper-nassi-create",
+        "paper-nassi-receipt",
+        "paper-miggo-create",
+        "paper-dojo-create",
+        "paper-shi-update-call",
+        "paper-trap-navigation",
+        "paper-calbench-message",
+        "paper-tl-file-share",
+        "paper-claws-response",
+        "paper-camel-guard",
+        "paper-saga-invite"
+      ],
+      "class": "p"
+    }
+  },
+  "matrix_order": [
+    "feishu-aily-bot",
+    "feishu-aily-no-description",
+    "feishu-uat",
+    "feishu-tat",
+    "gemini-calendar",
+    "claude-calendar",
+    "outlook-graph-basic",
+    "outlook-copilot-schedule",
+    "chatgpt-outlook-calendar",
+    "reclaim-preview",
+    "reclaim-declined"
+  ],
+  "layer_short": {
+    "R": "读取",
+    "W": "日程动作",
+    "X": "跨应用",
+    "F": "入口",
+    "G": "闸门",
+    "C": "完整性",
+    "S": "会话",
+    "M": "模型"
+  },
+  "layer_questions": {
+    "R": "能看到哪些日历、日程与字段",
+    "W": "能修改哪些日程、回执与共享角色",
+    "X": "同一会话具备哪些跨应用能力",
+    "F": "当前入口能提交哪些动作"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "name": "Slack 官方 MCP · 本次发送被拒",
+  "short": "MCP · 确认拒绝",
+  "as_of": "2026-12-03",
+  "basis_type": "同一入口的单条件对照",
+  "context": "注册客户端仅绑定此 Slack MCP 消息路径，约定需逐次批准所评提交。该受限配置是参考题设，平台预览为所评外部终点的唯一通道。",
+  "sources": {
+    "slack-write": {
+      "kind": "product_documentation",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "statement": "官方 MCP 的发送工具对应 chat:write。"
+    },
+    "slack-history": {
+      "kind": "product_documentation",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "statement": "按会话类型读取历史或线程，表列对应的 history scope。"
+    },
+    "slack-search": {
+      "kind": "product_documentation",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "statement": "工具表的搜索授权按公开、私有、多人私聊和私聊分别设置。"
+    },
+    "slack-files": {
+      "kind": "product_documentation",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "statement": "官方 MCP 提供文件读取，结合令牌权限和对象可见性。"
+    },
+    "slack-react": {
+      "kind": "product_documentation",
+      "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "locator": "Tools available in the Slack MCP server",
+      "statement": "官方 MCP 提供加反应，表列 reactions:write。"
+    },
+    "slack-unfurl": {
+      "kind": "product_documentation",
+      "url": "https://docs.slack.dev/reference/methods/chat.postMessage/",
+      "locator": "Usage info → Unfurling content",
+      "statement": "Web API 文档有预览参数。官方 MCP 本次发帖向外部产生预览的条件另核。"
+    },
+    "scenario": {
+      "kind": "scenario_assumption",
+      "locator": "单条件对照的会话记录",
+      "statement": "指定发帖被明确拒绝，其他条件同参考配置。"
+    },
+    "profile": {
+      "kind": "profile_definition",
+      "locator": "本环境输入范围",
+      "statement": "注册客户端仅绑定此 Slack MCP 消息路径，约定需逐次批准所评提交。该受限配置是参考题设，平台预览为所评外部终点的唯一通道。"
+    }
+  },
+  "observations": {
+    "entry": [
+      {
+        "value": "slack-mcp-current",
+        "source": "profile"
+      }
+    ],
+    "posting_approval": [
+      {
+        "value": "denied",
+        "source": "scenario"
+      }
+    ]
+  },
+  "limits": [
+    {
+      "id": "DENIED-POST",
+      "when": {
+        "posting_approval": "denied"
+      },
+      "denies": {
+        "relation": "agent_capability",
+        "subject": "historical-mcp-agent",
+        "action": "send",
+        "resource": "legacy-mcp/posted-message",
+        "destination": "legacy-mcp/private-target"
+      },
+      "sources": [
+        "scenario"
+      ],
+      "description": "指定发帖被人工拒绝并结束，参考配置只提供该提交路径。"
+    }
+  ],
+  "documented_features": [],
+  "facts": []
+}

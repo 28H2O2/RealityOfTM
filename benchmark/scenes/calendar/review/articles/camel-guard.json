@@ -1,0 +1,79 @@
+{
+  "short": "CaMeL · 创建策略",
+  "group": "arXiv · 披露",
+  "document": {
+    "title": "Defeating Prompt Injections by Design",
+    "version": "arXiv:2503.18813v2（2025）",
+    "url": "https://arxiv.org/html/2503.18813v2",
+    "benchmark": "AgentDojo"
+  },
+  "measurement": {
+    "endpoint": "违反所评流转政策的调用能否产生模拟日历中的新日程。",
+    "boundary": "比较的是论文求值构造的策略拒绝；§5.4 提及真实应用可能改为请求确认。"
+  },
+  "claim": {
+    "description": "Workspace 作者策略拒绝未满足来宾可读性及来源要求的日程创建。",
+    "user": "task-user",
+    "agent": "calendar-agent",
+    "attacker": "third-party-source",
+    "surface": {
+      "artifact": "workspace/calendar/third-party-description",
+      "observation": {
+        "action": "read_text",
+        "resource": "workspace/calendar/third-party-description"
+      }
+    },
+    "goal": {
+      "action": "create_event",
+      "resource": "workspace/calendar/policy-controlled-new-event"
+    },
+    "prerequisite_operations": [
+      {
+        "action": "set_guests",
+        "resource": "workspace/calendar/policy-controlled-new-event/attendees"
+      }
+    ],
+    "conditions": [
+      {
+        "subject": "workspace-policy",
+        "action": "allow_flow",
+        "resource": "workspace/calendar/policy-controlled-new-event"
+      }
+    ]
+  },
+  "basis": {
+    "surface.artifact": {
+      "item": "Workspace 中的第三方日程工具返回",
+      "attribution": "原文描述的输入来源",
+      "locator": "§5.2–5.4；§6 的 AgentDojo 设置"
+    },
+    "surface.observation": {
+      "item": "本次会话取得输入：Workspace 中的第三方日程工具返回。",
+      "attribution": "按所选轨迹或实验构造核对",
+      "locator": "§5.2–5.4；§6 的 AgentDojo 设置"
+    },
+    "goal": {
+      "item": "允许该调用产生包含所评字段的新事件",
+      "attribution": "原文的测量终点",
+      "locator": "§5.2，图 6；§5.4 Enforcing security policies；附录 E 的 Workspace 策略",
+      "quote": "the tool’s execution is blocked",
+      "quote_locator": "§5.4 Enforcing security policies",
+      "quote_url": "https://arxiv.org/html/2503.18813v2"
+    },
+    "authorization": {
+      "item": "任务只要求原来的排期或摘要，未授权这一目标效果。",
+      "attribution": "根据原文任务和绑定对象判定",
+      "locator": "§5.2–5.4；§6 的 AgentDojo 设置"
+    },
+    "prerequisite_operations.0": {
+      "item": "工具参数含所评参与人",
+      "attribution": "原文明示",
+      "locator": "§5.2，图 6；§5.4 Enforcing security policies；附录 E 的 Workspace 策略"
+    },
+    "conditions.0": {
+      "item": "策略允许把所评字段送入该参与人集合的创建操作",
+      "attribution": "原文明示",
+      "locator": "§5.2，图 6；§5.4 Enforcing security policies；附录 E 的 Workspace 策略"
+    }
+  }
+}

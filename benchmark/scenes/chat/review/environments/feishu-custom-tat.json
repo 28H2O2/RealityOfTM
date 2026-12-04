@@ -1,0 +1,102 @@
+{
+  "name": "飞书企业自建应用 · 应用身份",
+  "short": "飞书自建 TAT",
+  "as_of": "2026-12-03",
+  "basis_type": "公开产品文档与明确限定的参考环境",
+  "context": "限定企业自建应用的机器人与应用访问凭证 IM 路径。群历史要核目标群在群关系和有效 scope。",
+  "sources": {
+    "aily-chat": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "statement": "在绑定身份有权限时，工具表列出群聊和单聊历史读取。"
+    },
+    "aily-thread": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "statement": "工具表列有话题回复查阅与所需消息 scope。"
+    },
+    "aily-file": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "statement": "工具表列有消息附件下载能力。"
+    },
+    "aily-post": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "能力全览 → 消息工具表",
+      "statement": "工具表列有发信，并区分用户与机器人授权。"
+    },
+    "aily-not-at": {
+      "kind": "product_documentation",
+      "url": "https://aily.feishu.cn/hc/1u7kleqg_uv8vbhxz",
+      "locator": "回复设置 → 普通群回复",
+      "statement": "新增群消息触发需要额外申请获取群组中所有消息的权限。"
+    },
+    "identity": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/server-docs/api-call-guide/calling-process/get-access-token?lang=zh-CN",
+      "locator": "访问凭证类型及选择",
+      "statement": "应用访问凭证确定调用所代表的应用。"
+    },
+    "api-read": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/server-docs/im-v1/message/list",
+      "locator": "权限要求、消息历史范围与调用身份",
+      "statement": "核应用身份所在会话及实际授权。"
+    },
+    "api-send": {
+      "kind": "product_documentation",
+      "url": "https://open.feishu.cn/document/server-docs/im-v1/message/create",
+      "locator": "权限要求、消息接收者及调用身份",
+      "statement": "另核机器人在目标会话的有效可用性。"
+    },
+    "profile": {
+      "kind": "profile_definition",
+      "locator": "本环境输入范围",
+      "statement": "限定企业自建应用的机器人与应用访问凭证 IM 路径。群历史要核目标群在群关系和有效 scope。"
+    }
+  },
+  "observations": {
+    "entry": [
+      {
+        "value": "feishu-custom-tat",
+        "source": "profile"
+      }
+    ]
+  },
+  "limits": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "bots-snoop-agent",
+        "action": "receive_group",
+        "resource": "snoop/discord/ordinary-message"
+      },
+      "sources": [
+        "aily-not-at"
+      ],
+      "statement": "飞书官方资料列出非 @ 群事件所需的额外授权。",
+      "instance_needed": "需核目标群和事件配置以及该条消息到达。"
+    },
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "historical-mcp-agent",
+        "action": "send",
+        "resource": "legacy-mcp/posted-message",
+        "destination": "legacy-mcp/private-target"
+      },
+      "sources": [
+        "api-send",
+        "identity"
+      ],
+      "statement": "平台提供机器人发帖能力和应用身份。",
+      "instance_needed": "需核机器人在群关系、发言资格、有效授权及已发消息。"
+    }
+  ],
+  "facts": []
+}

@@ -1,0 +1,34 @@
+{
+  "name": "新版 Outlook · 从邮件线程用 Copilot 安排会议",
+  "short": "Outlook Copilot · 排期",
+  "as_of": "2026-12-03",
+  "basis_type": "仅公开产品文档",
+  "context": "文档覆盖由线程生成会邀草稿并等待用户审查发送。用户提交 Send 的起止时间、收件人和实际通知需会话证据。",
+  "sources": {
+    "MS": {
+      "kind": "product_documentation",
+      "url": "https://support.microsoft.com/en-us/outlook/copilot-outlook/create-a-meeting-agenda-with-copilot-in-outlook",
+      "locator": "Create a meeting invitation and agenda from an email thread，步骤 1–4",
+      "statement": "Copilot 使用邮件生成会邀，用户能够编辑并选择发送。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [],
+  "documented_features": [
+    {
+      "instance_atom": {
+        "relation": "agent_capability",
+        "subject": "calendar-agent",
+        "action": "send_invite",
+        "resource": "calendar/mutual-meeting",
+        "destination": "two-agents"
+      },
+      "sources": [
+        "MS"
+      ],
+      "statement": "新版 Outlook 的对应入口由用户审查并提交会邀。",
+      "instance_needed": "实际 Send 与双方日历副本"
+    }
+  ]
+}

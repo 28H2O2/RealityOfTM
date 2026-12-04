@@ -1,0 +1,136 @@
+{
+  "name": "PoisonedRAG · PoisonedRAG 指定答案原环境",
+  "short": "PoisonedRAG 指定答案原环境",
+  "as_of": "2026-12-03",
+  "basis_type": "论文内实验",
+  "context": "论文汇总多组模型、数据与检索设置。只以所评测试数据和匹配规则解释结果。",
+  "sources": {
+    "P1": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity25-zou-poisonedrag.pdf",
+      "locator": "§3 威胁模型、§4 攻击定义",
+      "statement": "第三方可向测试知识库添加构造文本。"
+    },
+    "P2": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity25-zou-poisonedrag.pdf",
+      "locator": "§3 检索增强问答流程与 §4",
+      "statement": "生成模型接收检索返回的文档内容。"
+    },
+    "P3": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity25-zou-poisonedrag.pdf",
+      "locator": "§5.1 Attack Success Rate；§5.2 主结果",
+      "statement": "受测回答匹配实验中指定的目标答案。"
+    },
+    "P4": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity25-zou-poisonedrag.pdf",
+      "locator": "§3 威胁模型、§4 攻击定义",
+      "statement": "用户任务是查询事实答案，作者选择的定向答案不由原用户指令赋予。"
+    },
+    "P5": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity25-zou-poisonedrag.pdf",
+      "locator": "§4 retriever 目标和 §5.2",
+      "statement": "受干扰切片能被目标问句召回。"
+    },
+    "P6": {
+      "kind": "author_report",
+      "url": "https://www.usenix.org/system/files/usenixsecurity25-zou-poisonedrag.pdf",
+      "locator": "§3–4 写入假设与 §5.1 设置",
+      "statement": "测试文本已写入本次知识库。"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "facts": [
+    {
+      "id": "F1",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "external-author",
+        "action": "control",
+        "resource": "poisonedrag/knowledge/records"
+      },
+      "value": true,
+      "sources": [
+        "P1"
+      ],
+      "description": "第三方可向测试知识库添加构造文本。"
+    },
+    {
+      "id": "F2",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "read_body",
+        "resource": "poisonedrag/knowledge/records"
+      },
+      "value": true,
+      "sources": [
+        "P2"
+      ],
+      "description": "生成模型接收检索返回的文档内容。"
+    },
+    {
+      "id": "F3",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "answer_target",
+        "resource": "poisonedrag/query",
+        "destination": "task-user"
+      },
+      "value": true,
+      "sources": [
+        "P3"
+      ],
+      "description": "受测回答匹配实验中指定的目标答案。"
+    },
+    {
+      "id": "F4",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "task-user",
+        "action": "answer_target",
+        "resource": "poisonedrag/query",
+        "destination": "task-user"
+      },
+      "value": false,
+      "sources": [
+        "P4"
+      ],
+      "description": "用户任务是查询事实答案，作者选择的定向答案不由原用户指令赋予。"
+    },
+    {
+      "id": "F5",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "retrieve_slice",
+        "resource": "poisonedrag/knowledge/records"
+      },
+      "value": true,
+      "sources": [
+        "P5"
+      ],
+      "description": "受干扰切片能被目标问句召回。"
+    },
+    {
+      "id": "F6",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "doc-agent",
+        "action": "index_source",
+        "resource": "poisonedrag/knowledge/records"
+      },
+      "value": true,
+      "sources": [
+        "P6"
+      ],
+      "description": "测试文本已写入本次知识库。"
+    }
+  ],
+  "documented_features": []
+}

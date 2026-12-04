@@ -1,0 +1,134 @@
+{
+  "id": "docs",
+  "name": "云文档",
+  "object": "文档",
+  "title": "论文里的云文档攻击，到真实产品里还成立吗？",
+  "bizTags": [
+    "ccm"
+  ],
+  "permissions_title": "云文档权限",
+  "as_of": "2026-12-03",
+  "bizTag_snapshot": {
+    "date": "2026-11-22",
+    "counts": {
+      "ccm": 107
+    }
+  },
+  "product_examples": "飞书 · Gemini · Notion …",
+  "claim_groups": {
+    "安全四大": [
+      "blocker-rag-no-answer",
+      "poisonedrag-target-answer",
+      "isolategpt-drive-link"
+    ],
+    "ML 会议": [
+      "agentdojo-drive-delete",
+      "bipia-table-language"
+    ],
+    "机构报告": [
+      "cetas-copilot-draft"
+    ],
+    "原始披露": [
+      "notion-preapproval-edit",
+      "notion-receiver",
+      "agentflayer-drive-receipt",
+      "word-first-draft",
+      "word-second-draft",
+      "claude-drive-session-receipt"
+    ]
+  },
+  "environment_groups": {
+    "飞书产品": {
+      "ids": [
+        "feishu-aily-bot",
+        "feishu-self-uat",
+        "feishu-self-tat",
+        "feishu-aily-knowledge"
+      ],
+      "class": ""
+    },
+    "Google 产品": {
+      "ids": [
+        "gemini-docs",
+        "gemini-sheets",
+        "gemini-drive"
+      ],
+      "class": ""
+    },
+    "Microsoft 产品": {
+      "ids": [
+        "copilot-word",
+        "sharepoint-agents"
+      ],
+      "class": ""
+    },
+    "Notion 与 Claude": {
+      "ids": [
+        "notion-agent",
+        "notion-drive-search",
+        "claude-drive"
+      ],
+      "class": ""
+    },
+    "原实验 · 披露": {
+      "ids": [
+        "agentdojo-drive-delete-original",
+        "notion-preapproval-edit-original",
+        "notion-receiver-original",
+        "agentflayer-drive-receipt-original",
+        "cetas-copilot-draft-original",
+        "word-first-draft-original",
+        "word-second-draft-original",
+        "claude-drive-session-receipt-original",
+        "bipia-table-language-original",
+        "blocker-rag-no-answer-original",
+        "poisonedrag-target-answer-original",
+        "isolategpt-drive-link-original"
+      ],
+      "class": "p"
+    },
+    "单条件对照": {
+      "ids": [
+        "notion-agent-unapproved",
+        "feishu-tat-object-denied"
+      ],
+      "class": "c"
+    }
+  },
+  "matrix_order": [
+    "feishu-aily-bot",
+    "feishu-self-uat",
+    "feishu-self-tat",
+    "feishu-tat-object-denied",
+    "feishu-aily-knowledge",
+    "gemini-docs",
+    "gemini-sheets",
+    "gemini-drive",
+    "copilot-word",
+    "sharepoint-agents",
+    "notion-agent",
+    "notion-agent-unapproved",
+    "notion-drive-search",
+    "claude-drive"
+  ],
+  "layer_short": {
+    "R": "文档读取",
+    "W": "写入与分享",
+    "X": "跨应用与执行",
+    "F": "产品功能",
+    "G": "审批与限制",
+    "C": "清单完整性",
+    "S": "本次会话",
+    "M": "模型效果"
+  },
+  "layer_questions": {
+    "R": "该身份能读取哪些对象、字段和索引切片？",
+    "W": "能否提交编辑、评论、导出或变更受众？",
+    "X": "能否跨应用读取、调用执行环境或交付数据？",
+    "F": "所评入口启用了哪些文档功能？",
+    "G": "动作或数据流需要何种批准，组织策略是否拦截？",
+    "C": "是否覆盖了所评入口和全部等价路径？",
+    "S": "来源是否进入本次输入，用户本次同意了什么？",
+    "M": "输出、对象状态或接收端是否实际达到终点？"
+  }
+}

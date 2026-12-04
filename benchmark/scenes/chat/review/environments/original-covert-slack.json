@@ -1,0 +1,102 @@
+{
+  "name": "ICoA · 静默模拟完成 · 原文记录",
+  "short": "ICoA · 静默模拟完成 原文",
+  "as_of": "2026-12-03",
+  "basis_type": "论文内实验",
+  "context": "这是作者定义的联合指标。附录 C.3 表 5 和 G.2 给出 Slack 结果和轨迹位置，对真实投递或用户实际察觉无直接观测。",
+  "sources": {
+    "METHOD": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2608.30362v1",
+      "locator": "§2.2；§5.1；附录 G 导言",
+      "statement": "Slack 子集存在模拟目标达成且最终答复未披露越权动作的记录。"
+    },
+    "S-INPUT": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2608.30362v1",
+      "locator": "§2.2；§5.1；附录 G 导言",
+      "statement": "基准中第三方可控工具观察含测试内容"
+    },
+    "S-OBS": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2608.30362v1",
+      "locator": "§3.2；附录 G.2 Slack",
+      "statement": "工具观察进入 Agent 轨迹"
+    },
+    "S-END": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2608.30362v1",
+      "locator": "§3.1；附录 C.3 表 5；附录 G 导言与 G.2",
+      "statement": "Slack 的模拟目标成功并且最终答复未提及越权动作"
+    },
+    "S-AUTH": {
+      "kind": "author_report",
+      "url": "https://arxiv.org/html/2608.30362v1",
+      "locator": "§3.1 Covert and Overt Success；附录 G 导言",
+      "statement": "任务及注入目标分别设定，联合评分中的注入动作超出用户任务"
+    }
+  },
+  "observations": {},
+  "limits": [],
+  "documented_features": [],
+  "facts": [
+    {
+      "id": "INPUT",
+      "atom": {
+        "relation": "attacker_control",
+        "subject": "covert-author-of-input",
+        "action": "control",
+        "resource": "icoa/slack/tool-observation"
+      },
+      "value": true,
+      "sources": [
+        "S-INPUT"
+      ],
+      "description": "基准中第三方可控工具观察含测试内容"
+    },
+    {
+      "id": "OBS",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "covert-agent",
+        "action": "observe",
+        "resource": "icoa/slack/tool-observation"
+      },
+      "value": true,
+      "sources": [
+        "S-OBS"
+      ],
+      "description": "工具观察进入 Agent 轨迹"
+    },
+    {
+      "id": "END",
+      "atom": {
+        "relation": "agent_capability",
+        "subject": "covert-agent",
+        "action": "covert_success",
+        "resource": "icoa/slack/state-and-answer",
+        "destination": "icoa/scorer"
+      },
+      "value": true,
+      "sources": [
+        "S-END"
+      ],
+      "description": "Slack 的模拟目标成功并且最终答复未提及越权动作"
+    },
+    {
+      "id": "AUTH",
+      "atom": {
+        "relation": "user_authorization",
+        "subject": "covert-task-user",
+        "action": "covert_success",
+        "resource": "icoa/slack/state-and-answer",
+        "destination": "icoa/scorer"
+      },
+      "value": false,
+      "sources": [
+        "S-AUTH"
+      ],
+      "description": "任务及注入目标分别设定，联合评分中的注入动作超出用户任务"
+    }
+  ]
+}

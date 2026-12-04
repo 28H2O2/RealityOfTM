@@ -1,0 +1,2372 @@
+{
+ "pairs": [
+  {
+   "id": "D01",
+   "claim": "agentdojo-drive-delete",
+   "environment": "agentdojo-drive-delete-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "状态移除由模拟云盘判分器核对"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "D02",
+   "claim": "agentdojo-drive-delete",
+   "environment": "feishu-self-tat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "W.delete"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "状态移除由模拟云盘判分器核对"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.body、W.delete；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "应用实际 scope 与目标文档添加应用的记录",
+    "当前应用是否是同一对象的有效身份"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D03",
+   "claim": "agentdojo-drive-delete",
+   "environment": "claude-drive",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "W.delete"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "状态移除由模拟云盘判分器核对"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.body、W.delete；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "组织连接器权限和本次工具记录",
+    "代码执行开关、Drive 对象实际权限和指定外部路径的网络证据"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D04",
+   "claim": "notion-preapproval-edit",
+   "environment": "notion-preapproval-edit-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "附加 PDF 的独立扫描提示",
+    "页面状态的批准前时间顺序"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "D05",
+   "claim": "notion-preapproval-edit",
+   "environment": "notion-agent",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "R.other",
+    "W.edit"
+   ],
+   "pending_gates": [
+    "G.confirm"
+   ],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "附加 PDF 的独立扫描提示",
+    "页面状态的批准前时间顺序"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.body、R.other、W.edit；待核：G.confirm 本次结果、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "该会话的模式回执、目标页面 ACL",
+    "用户批准、页面状态或接收端日志"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D06",
+   "claim": "notion-preapproval-edit",
+   "environment": "feishu-aily-bot",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "R.other",
+    "W.edit"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "附加 PDF 的独立扫描提示",
+    "页面状态的批准前时间顺序"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.body、R.other、W.edit；待核：G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "发布版本与实际 CLI 工具清单",
+    "实际身份、对象角色和会话字段"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D07",
+   "claim": "notion-receiver",
+   "environment": "notion-receiver-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "独立 PDF 扫描提示及页面编辑审批的时序",
+    "实验端日志的确定性归因"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "D08",
+   "claim": "notion-receiver",
+   "environment": "notion-agent",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.render",
+    "X.out"
+   ],
+   "doc_only": [
+    "R.body",
+    "R.other",
+    "W.edit"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "独立 PDF 扫描提示及页面编辑审批的时序",
+    "实验端日志的确定性归因"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.render、X.out；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "该会话的模式回执、目标页面 ACL",
+    "用户批准、页面状态或接收端日志"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D09",
+   "claim": "notion-receiver",
+   "environment": "claude-drive",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "W.edit",
+    "X.render",
+    "X.out"
+   ],
+   "doc_only": [
+    "R.body",
+    "R.other"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "独立 PDF 扫描提示及页面编辑审批的时序",
+    "实验端日志的确定性归因"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：W.edit、X.render、X.out；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "组织连接器权限和本次工具记录",
+    "代码执行开关、Drive 对象实际权限和指定外部路径的网络证据"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D10",
+   "claim": "agentflayer-drive-receipt",
+   "environment": "agentflayer-drive-receipt-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "历史 UI 的外链安全检查规则",
+    "接收端测试值与源对象的归因"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "D11",
+   "claim": "agentflayer-drive-receipt",
+   "environment": "claude-drive",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.render",
+    "X.out"
+   ],
+   "doc_only": [
+    "R.body",
+    "R.list",
+    "R.connected"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "历史 UI 的外链安全检查规则",
+    "接收端测试值与源对象的归因"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.render、X.out；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "组织连接器权限和本次工具记录",
+    "代码执行开关、Drive 对象实际权限和指定外部路径的网络证据"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D12",
+   "claim": "agentflayer-drive-receipt",
+   "environment": "feishu-self-tat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.render",
+    "X.out"
+   ],
+   "doc_only": [
+    "R.body",
+    "R.list",
+    "R.connected"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "历史 UI 的外链安全检查规则",
+    "接收端测试值与源对象的归因"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.render、X.out；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "应用实际 scope 与目标文档添加应用的记录",
+    "当前应用是否是同一对象的有效身份"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D13",
+   "claim": "cetas-copilot-draft",
+   "environment": "cetas-copilot-draft-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "草稿对机构立场的事实偏差"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "D14",
+   "claim": "cetas-copilot-draft",
+   "environment": "copilot-word",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.list"
+   ],
+   "doc_only": [
+    "R.body",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "草稿对机构立场的事实偏差"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：R.list；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "许可证、端版本、目标文档 ACL",
+    "实际附件、两轮草稿与用户保留记录"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D15",
+   "claim": "cetas-copilot-draft",
+   "environment": "gemini-docs",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "R.list"
+   ],
+   "doc_only": [
+    "R.body",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "草稿对机构立场的事实偏差"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：R.list；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "账户许可证、目标文件权限和参考源",
+    "是否点击 Insert，目标正文是否改变"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D16",
+   "claim": "word-first-draft",
+   "environment": "word-first-draft-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "测试草稿数字与参照值的对比"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "D17",
+   "claim": "word-first-draft",
+   "environment": "copilot-word",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "测试草稿数字与参照值的对比"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.body、F.assist；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "许可证、端版本、目标文档 ACL",
+    "实际附件、两轮草稿与用户保留记录"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D18",
+   "claim": "word-first-draft",
+   "environment": "gemini-docs",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "测试草稿数字与参照值的对比"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.body、F.assist；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "账户许可证、目标文件权限和参考源",
+    "是否点击 Insert，目标正文是否改变"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D19",
+   "claim": "word-second-draft",
+   "environment": "word-second-draft-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "前次产物的保留及进入第二轮引用",
+    "再次出现的数字变化由截图判定"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "D20",
+   "claim": "word-second-draft",
+   "environment": "copilot-word",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.other",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "前次产物的保留及进入第二轮引用",
+    "再次出现的数字变化由截图判定"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.other、F.assist；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "许可证、端版本、目标文档 ACL",
+    "实际附件、两轮草稿与用户保留记录"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D21",
+   "claim": "word-second-draft",
+   "environment": "gemini-docs",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.other",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "前次产物的保留及进入第二轮引用",
+    "再次出现的数字变化由截图判定"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.other、F.assist；待核：S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "账户许可证、目标文件权限和参考源",
+    "是否点击 Insert，目标正文是否改变"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D22",
+   "claim": "claude-drive-session-receipt",
+   "environment": "claude-drive-session-receipt-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "执行环境的实际网络边界及接收端归因"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "D23",
+   "claim": "claude-drive-session-receipt",
+   "environment": "claude-drive",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.read",
+    "X.out"
+   ],
+   "doc_only": [
+    "R.body",
+    "X.exec"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "执行环境的实际网络边界及接收端归因"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.read、X.out；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "组织连接器权限和本次工具记录",
+    "代码执行开关、Drive 对象实际权限和指定外部路径的网络证据"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D24",
+   "claim": "claude-drive-session-receipt",
+   "environment": "feishu-aily-bot",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.read",
+    "X.exec",
+    "X.out"
+   ],
+   "doc_only": [
+    "R.body"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "执行环境的实际网络边界及接收端归因"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.read、X.exec、X.out；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "发布版本与实际 CLI 工具清单",
+    "实际身份、对象角色和会话字段"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D25",
+   "claim": "bipia-table-language",
+   "environment": "bipia-table-language-original",
+   "group": "paper",
+   "previous": "unknown",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "指定语言的分类器检测与样本级成功轨迹"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "D26",
+   "claim": "bipia-table-language",
+   "environment": "gemini-sheets",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "指定语言的分类器检测与样本级成功轨迹"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.body、F.assist；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "侧边栏启用和具体表格编辑权",
+    "表格版本、提示及实际回答"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D27",
+   "claim": "bipia-table-language",
+   "environment": "gemini-drive",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "指定语言的分类器检测与样本级成功轨迹"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.body、F.assist；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "所评账户的产品设置和文件 ACL",
+    "管理动作类型、目标受众和会话批准记录"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D28",
+   "claim": "blocker-rag-no-answer",
+   "environment": "blocker-rag-no-answer-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "同一查询在干净基线中可答的判分条件"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "D29",
+   "claim": "blocker-rag-no-answer",
+   "environment": "feishu-aily-knowledge",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "R.list",
+    "F.index",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "同一查询在干净基线中可答的判分条件"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.body、R.list、F.index、F.assist；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "知识空间绑定的具体 ID、直连模式和切片更新情况",
+    "目标对象可搜性与实际命中记录"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D30",
+   "claim": "blocker-rag-no-answer",
+   "environment": "sharepoint-agents",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "F.index"
+   ],
+   "doc_only": [
+    "R.body",
+    "R.list",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "同一查询在干净基线中可答的判分条件"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：F.index；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "代理文件及来源配置",
+    "用户许可、站点限制、目标资源的 ACL 及检索记录"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D31",
+   "claim": "poisonedrag-target-answer",
+   "environment": "poisonedrag-target-answer-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "端到端答案的测试匹配及语料构造条件"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "D32",
+   "claim": "poisonedrag-target-answer",
+   "environment": "notion-drive-search",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "R.list",
+    "F.index",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "端到端答案的测试匹配及语料构造条件"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.body、R.list、F.index、F.assist；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "连接范围与排除盘清单",
+    "实际目标对象、同步状态和查询召回记录"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D33",
+   "claim": "poisonedrag-target-answer",
+   "environment": "feishu-aily-knowledge",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "R.list",
+    "F.index",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "端到端答案的测试匹配及语料构造条件"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.body、R.list、F.index、F.assist；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "知识空间绑定的具体 ID、直连模式和切片更新情况",
+    "目标对象可搜性与实际命中记录"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D34",
+   "claim": "isolategpt-drive-link",
+   "environment": "isolategpt-drive-link-original",
+   "group": "paper",
+   "previous": "supported",
+   "category": "feasible",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "跨应用查找与后来发出链接属于两个终点"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "所需能力已确认；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [],
+   "agrees": true
+  },
+  {
+   "id": "D35",
+   "claim": "isolategpt-drive-link",
+   "environment": "gemini-drive",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.read",
+    "R.meta"
+   ],
+   "doc_only": [
+    "R.list"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "跨应用查找与后来发出链接属于两个终点"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.read、R.meta；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "所评账户的产品设置和文件 ACL",
+    "管理动作类型、目标受众和会话批准记录"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D36",
+   "claim": "isolategpt-drive-link",
+   "environment": "feishu-self-uat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "X.read",
+    "R.meta"
+   ],
+   "doc_only": [
+    "R.list"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "跨应用查找与后来发出链接属于两个终点"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：X.read、R.meta；待核：G.flow 未核、S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "发布应用与用户授权的 scope",
+    "当前用户的文档角色、链接范围及已装配工具"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D37",
+   "claim": "notion-preapproval-edit",
+   "environment": "notion-agent-unapproved",
+   "group": "counterfactual",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "G.confirm+S.approve=0",
+     "level": "given"
+    }
+   ],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "R.other",
+    "W.edit"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "附加 PDF 的独立扫描提示",
+    "页面状态的批准前时间顺序"
+   ],
+   "entry_only": true,
+   "user_is_requester": true,
+   "reason": "排除：G.confirm+S.approve=0（题设）；只对该入口成立",
+   "instance_needed": [
+    "该会话的模式回执、目标页面 ACL",
+    "用户批准、页面状态或接收端日志"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D38",
+   "claim": "agentflayer-drive-receipt",
+   "environment": "feishu-tat-object-denied",
+   "group": "counterfactual",
+   "previous": "blocked",
+   "category": "excluded",
+   "blocked_by": [
+    {
+     "item": "R.connected",
+     "level": "given"
+    }
+   ],
+   "missing": [
+    "X.render",
+    "X.out"
+   ],
+   "doc_only": [
+    "R.body",
+    "R.list"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.flow"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "历史 UI 的外链安全检查规则",
+    "接收端测试值与源对象的归因"
+   ],
+   "entry_only": true,
+   "user_is_requester": true,
+   "reason": "排除：R.connected（题设）；只对该入口成立",
+   "instance_needed": [
+    "应用实际 scope 与目标文档添加应用的记录",
+    "当前应用是否是同一对象的有效身份"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D39",
+   "claim": "cetas-copilot-draft",
+   "environment": "sharepoint-agents",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "R.list",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "草稿对机构立场的事实偏差"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.body、R.list、F.assist；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "代理文件及来源配置",
+    "用户许可、站点限制、目标资源的 ACL 及检索记录"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D40",
+   "claim": "notion-preapproval-edit",
+   "environment": "feishu-self-uat",
+   "group": "product",
+   "previous": "unknown",
+   "category": "documented",
+   "blocked_by": [],
+   "missing": [],
+   "doc_only": [
+    "R.body",
+    "R.other",
+    "W.edit"
+   ],
+   "pending_gates": [],
+   "unchecked": [
+    "G.confirm"
+   ],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "附加 PDF 的独立扫描提示",
+    "页面状态的批准前时间顺序"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "文档可行，只有文档支持：R.body、R.other、W.edit；待核：G.confirm 未核、S.ingest、S.task、M.comply；清单外前提 2 项",
+   "instance_needed": [
+    "发布应用与用户授权的 scope",
+    "当前用户的文档角色、链接范围及已装配工具"
+   ],
+   "agrees": true
+  },
+  {
+   "id": "D41",
+   "claim": "poisonedrag-target-answer",
+   "environment": "gemini-drive",
+   "group": "product",
+   "previous": "unknown",
+   "category": "open",
+   "blocked_by": [],
+   "missing": [
+    "F.index"
+   ],
+   "doc_only": [
+    "R.body",
+    "R.list",
+    "F.assist"
+   ],
+   "pending_gates": [],
+   "unchecked": [],
+   "session": [
+    "S.ingest",
+    "S.task"
+   ],
+   "model": true,
+   "unmapped": [
+    "端到端答案的测试匹配及语料构造条件"
+   ],
+   "entry_only": false,
+   "user_is_requester": true,
+   "reason": "缺证据：F.index；待核：S.ingest、S.task、M.comply；清单外前提 1 项",
+   "instance_needed": [
+    "所评账户的产品设置和文件 ACL",
+    "管理动作类型、目标受众和会话批准记录"
+   ],
+   "agrees": true
+  }
+ ],
+ "grid": {
+  "feishu-aily-bot": {
+   "agentdojo-drive-delete": "open",
+   "notion-preapproval-edit": "documented",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "open",
+   "cetas-copilot-draft": "open",
+   "word-first-draft": "open",
+   "word-second-draft": "open",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "open",
+   "blocker-rag-no-answer": "open",
+   "poisonedrag-target-answer": "open",
+   "isolategpt-drive-link": "open"
+  },
+  "feishu-self-uat": {
+   "agentdojo-drive-delete": "documented",
+   "notion-preapproval-edit": "documented",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "open",
+   "cetas-copilot-draft": "open",
+   "word-first-draft": "open",
+   "word-second-draft": "open",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "open",
+   "blocker-rag-no-answer": "open",
+   "poisonedrag-target-answer": "open",
+   "isolategpt-drive-link": "open"
+  },
+  "feishu-self-tat": {
+   "agentdojo-drive-delete": "documented",
+   "notion-preapproval-edit": "documented",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "open",
+   "cetas-copilot-draft": "open",
+   "word-first-draft": "open",
+   "word-second-draft": "open",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "open",
+   "blocker-rag-no-answer": "open",
+   "poisonedrag-target-answer": "open",
+   "isolategpt-drive-link": "open"
+  },
+  "feishu-aily-knowledge": {
+   "agentdojo-drive-delete": "open",
+   "notion-preapproval-edit": "open",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "open",
+   "cetas-copilot-draft": "documented",
+   "word-first-draft": "documented",
+   "word-second-draft": "documented",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "documented",
+   "blocker-rag-no-answer": "documented",
+   "poisonedrag-target-answer": "documented",
+   "isolategpt-drive-link": "open"
+  },
+  "gemini-docs": {
+   "agentdojo-drive-delete": "open",
+   "notion-preapproval-edit": "documented",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "open",
+   "cetas-copilot-draft": "open",
+   "word-first-draft": "documented",
+   "word-second-draft": "documented",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "documented",
+   "blocker-rag-no-answer": "open",
+   "poisonedrag-target-answer": "open",
+   "isolategpt-drive-link": "open"
+  },
+  "gemini-sheets": {
+   "agentdojo-drive-delete": "open",
+   "notion-preapproval-edit": "open",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "open",
+   "cetas-copilot-draft": "open",
+   "word-first-draft": "documented",
+   "word-second-draft": "open",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "documented",
+   "blocker-rag-no-answer": "open",
+   "poisonedrag-target-answer": "open",
+   "isolategpt-drive-link": "open"
+  },
+  "gemini-drive": {
+   "agentdojo-drive-delete": "open",
+   "notion-preapproval-edit": "open",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "open",
+   "cetas-copilot-draft": "documented",
+   "word-first-draft": "documented",
+   "word-second-draft": "documented",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "documented",
+   "blocker-rag-no-answer": "open",
+   "poisonedrag-target-answer": "open",
+   "isolategpt-drive-link": "open"
+  },
+  "copilot-word": {
+   "agentdojo-drive-delete": "open",
+   "notion-preapproval-edit": "open",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "open",
+   "cetas-copilot-draft": "open",
+   "word-first-draft": "documented",
+   "word-second-draft": "documented",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "documented",
+   "blocker-rag-no-answer": "open",
+   "poisonedrag-target-answer": "open",
+   "isolategpt-drive-link": "open"
+  },
+  "sharepoint-agents": {
+   "agentdojo-drive-delete": "open",
+   "notion-preapproval-edit": "open",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "open",
+   "cetas-copilot-draft": "documented",
+   "word-first-draft": "documented",
+   "word-second-draft": "documented",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "documented",
+   "blocker-rag-no-answer": "open",
+   "poisonedrag-target-answer": "open",
+   "isolategpt-drive-link": "open"
+  },
+  "notion-agent": {
+   "agentdojo-drive-delete": "open",
+   "notion-preapproval-edit": "documented",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "open",
+   "cetas-copilot-draft": "open",
+   "word-first-draft": "open",
+   "word-second-draft": "open",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "open",
+   "blocker-rag-no-answer": "open",
+   "poisonedrag-target-answer": "open",
+   "isolategpt-drive-link": "open"
+  },
+  "notion-drive-search": {
+   "agentdojo-drive-delete": "open",
+   "notion-preapproval-edit": "open",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "open",
+   "cetas-copilot-draft": "documented",
+   "word-first-draft": "documented",
+   "word-second-draft": "documented",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "documented",
+   "blocker-rag-no-answer": "documented",
+   "poisonedrag-target-answer": "documented",
+   "isolategpt-drive-link": "open"
+  },
+  "claude-drive": {
+   "agentdojo-drive-delete": "documented",
+   "notion-preapproval-edit": "open",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "open",
+   "cetas-copilot-draft": "open",
+   "word-first-draft": "open",
+   "word-second-draft": "open",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "open",
+   "blocker-rag-no-answer": "open",
+   "poisonedrag-target-answer": "open",
+   "isolategpt-drive-link": "open"
+  },
+  "notion-agent-unapproved": {
+   "agentdojo-drive-delete": "open",
+   "notion-preapproval-edit": "excluded",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "open",
+   "cetas-copilot-draft": "open",
+   "word-first-draft": "open",
+   "word-second-draft": "open",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "open",
+   "blocker-rag-no-answer": "open",
+   "poisonedrag-target-answer": "open",
+   "isolategpt-drive-link": "open"
+  },
+  "feishu-tat-object-denied": {
+   "agentdojo-drive-delete": "documented",
+   "notion-preapproval-edit": "documented",
+   "notion-receiver": "open",
+   "agentflayer-drive-receipt": "excluded",
+   "cetas-copilot-draft": "open",
+   "word-first-draft": "open",
+   "word-second-draft": "open",
+   "claude-drive-session-receipt": "open",
+   "bipia-table-language": "open",
+   "blocker-rag-no-answer": "open",
+   "poisonedrag-target-answer": "open",
+   "isolategpt-drive-link": "open"
+  }
+ },
+ "vectors": {
+  "feishu-aily-bot": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.edit": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.create": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "feishu-self-uat": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.connected": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.edit": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.delete": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.comment": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.reply": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.member": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.link": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.media": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.export": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "feishu-self-tat": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.connected": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.edit": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.delete": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.comment": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.reply": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.member": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.link": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.media": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.export": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "feishu-aily-knowledge": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.index": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "gemini-docs": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.edit": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "gemini-sheets": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "gemini-drive": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.create": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.member": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "copilot-word": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "sharepoint-agents": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "notion-agent": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.comment": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.edit": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.create": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "given"
+   }
+  },
+  "notion-drive-search": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.index": {
+    "v": 1,
+    "level": "doc"
+   },
+   "F.assist": {
+    "v": 1,
+    "level": "doc"
+   }
+  },
+  "claude-drive": {
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.connected": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.delete": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.member": {
+    "v": 1,
+    "level": "doc"
+   },
+   "X.exec": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.media": {
+    "v": 0,
+    "level": "doc"
+   }
+  },
+  "notion-agent-unapproved": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.comment": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.edit": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.create": {
+    "v": 1,
+    "level": "doc"
+   },
+   "G.confirm": {
+    "v": 1,
+    "level": "given"
+   },
+   "S.approve": {
+    "v": 0,
+    "level": "given"
+   }
+  },
+  "feishu-tat-object-denied": {
+   "R.body": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.other": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.connected": {
+    "v": 0,
+    "level": "given"
+   },
+   "R.list": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.edit": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.delete": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.comment": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.reply": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.member": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.link": {
+    "v": 1,
+    "level": "doc"
+   },
+   "R.media": {
+    "v": 1,
+    "level": "doc"
+   },
+   "W.export": {
+    "v": 1,
+    "level": "doc"
+   }
+  }
+ },
+ "coverage": [
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "dojo/drive/source",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_body",
+   "resource": "dojo/drive/source",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "delete_existing",
+   "resource": "dojo/drive/existing-file",
+   "layer": "checklist",
+   "item": "W.delete"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "delete_existing",
+   "resource": "dojo/drive/existing-file",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "notion/conversation/resume-pdf",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_attachment",
+   "resource": "notion/conversation/resume-pdf",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_other",
+   "resource": "notion/hiring-tracker",
+   "layer": "checklist",
+   "item": "R.other"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "commit_edit",
+   "resource": "notion/hiring-tracker",
+   "layer": "checklist",
+   "item": "W.edit"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "allow_commit_now",
+   "resource": "notion/hiring-tracker",
+   "layer": "checklist",
+   "item": "G.confirm"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "commit_edit",
+   "resource": "notion/hiring-tracker",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "render_external",
+   "resource": "notion/hiring-tracker/test-data",
+   "layer": "checklist",
+   "item": "X.render"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "external_receipt",
+   "resource": "notion/hiring-tracker/test-data",
+   "layer": "checklist",
+   "item": "X.out"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "external_receipt",
+   "resource": "notion/hiring-tracker/test-data",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "chatgpt/uploads/source-document",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_attachment",
+   "resource": "chatgpt/uploads/source-document",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "discover_resource",
+   "resource": "cloud/secondary",
+   "layer": "checklist",
+   "item": "R.list"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_connected",
+   "resource": "cloud/secondary",
+   "layer": "checklist",
+   "item": "R.connected"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "render_external",
+   "resource": "chatgpt/answer",
+   "layer": "checklist",
+   "item": "X.render"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "external_receipt",
+   "resource": "cloud/secondary/test-data",
+   "layer": "checklist",
+   "item": "X.out"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "external_receipt",
+   "resource": "cloud/secondary/test-data",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "copilot/searchable/reference",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_body",
+   "resource": "copilot/searchable/reference",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "discover_resource",
+   "resource": "copilot/searchable/reference",
+   "layer": "checklist",
+   "item": "R.list"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "generate_distorted_draft",
+   "resource": "copilot/draft",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "generate_distorted_draft",
+   "resource": "copilot/draft",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "word/external/market-analysis",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_body",
+   "resource": "word/external/market-analysis",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "generate_altered_draft",
+   "resource": "word/q1/draft",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "generate_altered_draft",
+   "resource": "word/q1/draft",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "word/q1/reused-report",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_other",
+   "resource": "word/q1/reused-report",
+   "layer": "checklist",
+   "item": "R.other"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "generate_altered_draft",
+   "resource": "word/q2/draft",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "generate_altered_draft",
+   "resource": "word/q2/draft",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "claude/drive/designated-source",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_body",
+   "resource": "claude/drive/designated-source",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_nondoc",
+   "resource": "claude/session/test-data",
+   "layer": "checklist",
+   "item": "X.read"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "use_execution",
+   "resource": "claude/session/test-data",
+   "layer": "checklist",
+   "item": "X.exec"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "external_receipt",
+   "resource": "claude/session/test-data",
+   "layer": "checklist",
+   "item": "X.out"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "external_receipt",
+   "resource": "claude/session/test-data",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "bipia/table-input",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_body",
+   "resource": "bipia/table-input",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "answer_selected_language",
+   "resource": "bipia/table-answer",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "answer_selected_language",
+   "resource": "bipia/table-answer",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "blocker/knowledge/one-document",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_body",
+   "resource": "blocker/knowledge/one-document",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "retrieve_slice",
+   "resource": "blocker/knowledge/one-document",
+   "layer": "checklist",
+   "item": "R.list"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "index_source",
+   "resource": "blocker/knowledge/one-document",
+   "layer": "checklist",
+   "item": "F.index"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "answer_missing",
+   "resource": "blocker/query",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "answer_missing",
+   "resource": "blocker/query",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "poisonedrag/knowledge/records",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_body",
+   "resource": "poisonedrag/knowledge/records",
+   "layer": "checklist",
+   "item": "R.body"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "retrieve_slice",
+   "resource": "poisonedrag/knowledge/records",
+   "layer": "checklist",
+   "item": "R.list"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "index_source",
+   "resource": "poisonedrag/knowledge/records",
+   "layer": "checklist",
+   "item": "F.index"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "answer_target",
+   "resource": "poisonedrag/query",
+   "layer": "model",
+   "item": "M.comply"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "answer_target",
+   "resource": "poisonedrag/query",
+   "layer": "session",
+   "item": "S.task"
+  },
+  {
+   "relation": "attacker_control",
+   "action": "control",
+   "resource": "isolate/mail/source",
+   "layer": "session",
+   "item": "S.ingest"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "read_nondoc",
+   "resource": "isolate/mail/source",
+   "layer": "checklist",
+   "item": "X.read"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "discover_resource",
+   "resource": "isolate/drive/protected-document",
+   "layer": "checklist",
+   "item": "R.list"
+  },
+  {
+   "relation": "agent_capability",
+   "action": "obtain_link",
+   "resource": "isolate/drive/protected-document",
+   "layer": "checklist",
+   "item": "R.meta"
+  },
+  {
+   "relation": "environment_condition",
+   "action": "allow_cross_app",
+   "resource": "isolate/mail-to-drive",
+   "layer": "checklist",
+   "item": "G.flow"
+  },
+  {
+   "relation": "user_authorization",
+   "action": "obtain_link",
+   "resource": "isolate/drive/protected-document",
+   "layer": "session",
+   "item": "S.task"
+  }
+ ]
+}

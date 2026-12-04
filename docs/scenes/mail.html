@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealityOfTM · 邮箱 · 研究方式与现状</title>
+<style>
+@font-face{font-family:"TsangerJinKai02";font-weight:400;font-display:swap;src:local("TsangerJinKai02"),url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W04.ttf") format("truetype")}
+@font-face{font-family:"TsangerJinKai02";font-weight:500;font-display:swap;src:local("TsangerJinKai02 W05"),url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W05.ttf") format("truetype")}
+:root{
+  --paper:#f5f4ed; --ivory:#faf9f5; --sand:#e8e6dc; --line:#d8d5c8;
+  --ink:#1B365D; --ink-soft:#EEF2F7; --ink-mid:#E4ECF5; --red:#8b4513; --red-soft:#f0e0d8;
+  --text:#141413; --warm:#3d3d3a; --olive:#504e49; --stone:#6b6a64;
+  --serif:"TsangerJinKai02","Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC","Songti SC","STSong",Georgia,serif;
+  --sans:var(--serif);
+  --mono:"JetBrains Mono","SF Mono",Menlo,"TsangerJinKai02","Songti SC",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--text);font-family:var(--serif);line-height:1.55;letter-spacing:.15pt}
+main{max-width:1080px;margin:0 auto;padding:56px 32px 80px}
+h1{font-size:40px;font-weight:500;line-height:1.15}
+h2{font-size:22px;font-weight:500;line-height:1.25;margin-bottom:18px;display:flex;align-items:baseline;gap:12px}
+h2 .no{font-family:var(--mono);font-size:13px;color:var(--ink)}
+h3{font-size:16px;font-weight:500;margin-bottom:12px}
+section{margin-top:56px}
+.sub{color:var(--olive);font-size:16px;margin-top:10px}
+.panel{background:var(--ivory);border-radius:8px;padding:24px}
+svg text{font-family:var(--sans)}
+
+.metrics{display:flex;gap:44px;margin-top:30px;flex-wrap:wrap}
+.metric b{display:block;font-family:var(--serif);font-weight:500;font-size:40px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.metric span{font-family:var(--sans);font-size:12px;color:var(--olive)}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--sans);font-size:12px;color:var(--olive);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid transparent}
+.o-ex{background:var(--red)} .o-fe{background:var(--ink)} .o-do{background:var(--ink-mid)}
+.o-op{background:transparent;border:1px dashed #6b6a64} .o-na{background:var(--sand);border-color:#d8d5c8}
+
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.check{background:var(--ivory);border-radius:8px;padding:18px 20px}
+.check b{font-family:var(--serif);font-weight:500;font-size:30px;color:var(--ink);font-variant-numeric:tabular-nums}
+.check b small{font-size:16px;color:var(--stone)}
+.check p{font-family:var(--sans);font-size:12px;color:var(--olive);margin-top:4px}
+
+/* source list */
+.venues{display:flex;flex-direction:column;gap:12px}
+.venue{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start}
+.venue .vn{font-family:var(--sans);font-size:12px;color:var(--warm);padding-top:4px}
+.venue .vn em{font-style:normal;font-family:var(--mono);color:var(--ink);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-family:var(--sans);font-size:12px;line-height:1;padding:6px 8px;border-radius:4px;background:var(--ink-soft);color:var(--ink)}
+.chip.p{background:var(--sand);color:var(--warm)}
+.chip.c{background:transparent;color:var(--stone);border:1px dashed #6b6a64}
+
+/* stacked bars */
+.bars{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.bar{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;font-family:var(--sans);font-size:12px}
+.bar .lb{color:var(--warm)} .bar .lb em{font-style:normal;font-family:var(--mono);color:var(--stone);margin-left:4px}
+.track{display:flex;height:30px;border-radius:4px;overflow:hidden;gap:2px}
+.seg{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--ivory);min-width:18px}
+.seg.o-do,.seg.o-na,.seg.o-op{color:var(--warm)}
+
+/* heatmap */
+.hm{display:grid;gap:2px;font-family:var(--sans);font-size:12px;align-items:end}
+.hm .rl{color:var(--warm);white-space:nowrap;padding-right:8px;text-align:right;line-height:20px}
+.hm .rl.cf{color:var(--stone)}
+.hm .cl{writing-mode:vertical-rl;color:var(--warm);white-space:nowrap;justify-self:center;align-self:end;padding-bottom:6px;font-size:12px;letter-spacing:.02em}
+.hm .gh{font-size:12px;color:var(--stone);text-align:center;border-bottom:1px solid var(--line);padding-bottom:2px;align-self:end}
+.hc{width:100%;height:20px;border-radius:3px;position:relative;border:1px solid transparent}
+.hc.o-op{border:1px dashed #d8d5c8} .hc.o-na{border-color:#d8d5c8}
+.hc.studied::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--ivory)}
+.hc.o-do.studied::after,.hc.o-na.studied::after,.hc.o-op.studied::after{background:var(--text)}
+.hm-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;align-items:center}
+
+/* coverage */
+.cov{display:grid;gap:2px;font-family:var(--sans);font-size:12px;align-items:center}
+.cov .rl{color:var(--warm);font-size:12px}
+.cov .lh{font-family:var(--mono);font-size:12px;color:var(--stone);border-bottom:1px solid var(--line);padding-bottom:2px;white-space:nowrap;overflow:visible}
+.cov .nm{writing-mode:vertical-rl;color:var(--warm);font-size:12px;justify-self:center;align-self:end;white-space:nowrap;padding-bottom:4px}
+.cv{height:24px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px}
+.cv.z{border:1px dashed #d8d5c8;color:transparent}
+.cv.a1{background:var(--ink-soft);color:var(--ink)} .cv.a2{background:var(--ink-mid);color:var(--ink)} .cv.a3{background:var(--ink);color:var(--ivory)}
+
+/* evidence */
+.ev{display:flex;flex-direction:column;gap:14px}
+.gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+.gap{background:var(--ivory);border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.gap b{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.1;color:var(--red);font-variant-numeric:tabular-nums}
+.gap b small{font-size:15px;color:var(--stone)}
+.gap h4{font-weight:500;font-size:15px}
+.gap p{font-family:var(--sans);font-size:12px;color:var(--olive);line-height:1.5}
+/* 8-layer structure */
+.lay-head{display:grid;grid-template-columns:150px 170px minmax(0,1fr) 230px;gap:16px;font-family:var(--sans);font-size:12px;color:var(--stone);padding:0 0 8px 28px}
+.lg{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;margin-top:10px}
+.lg .br{border-left:2px solid var(--ink);border-radius:2px;position:relative}
+.lg .br.rt{border-left:2px dashed #6b6a64}
+.lg .br span{position:absolute;left:-2px;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-family:var(--sans);font-size:12px;color:var(--ink);background:var(--ivory);padding:0 6px}
+.lg .br.rt span{color:var(--stone)}
+.ly{display:grid;grid-template-columns:150px 170px minmax(0,1fr) 230px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.lg .rows .ly:last-child{border-bottom:none}
+.ly .ln{display:flex;align-items:center;gap:10px}
+.ly .ln b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;font-family:var(--mono);font-size:14px;font-weight:500}
+.ly .ln h4{font-size:15px;font-weight:500;line-height:1.2}
+.ly .ln h4 small{display:block;font-family:var(--mono);font-size:12px;color:var(--stone);font-weight:400}
+.ly .q{font-size:14px;color:var(--warm)}
+.ly .its{display:flex;flex-wrap:wrap;gap:4px}
+.ly .its span{font-family:var(--sans);font-size:12px;padding:4px 7px;border-radius:4px}
+.ly .ef{font-family:var(--sans);font-size:12px;color:var(--warm);line-height:1.5}
+.ly .ef em{font-style:normal;font-weight:500;color:var(--red)}
+.ly .ef i{font-style:normal;color:var(--stone)}
+.L-en b{background:var(--ink);color:var(--ivory)} .L-en .its span{background:var(--ink-soft);color:var(--ink)}
+.L-gt b{background:var(--sand);color:var(--warm);border:1px solid #d8d5c8} .L-gt .its span{background:var(--sand);color:var(--warm)}
+.L-mt b{background:var(--ivory);color:var(--ink);border:1.5px solid var(--ink)} .L-mt .its span{border:1px solid var(--ink);color:var(--ink)}
+.L-rt b{background:transparent;color:var(--stone);border:1px dashed #6b6a64} .L-rt .its span{border:1px dashed #6b6a64;color:var(--stone)}
+/* full checklist */
+.perm-head{display:grid;grid-template-columns:190px minmax(0,1.2fr) minmax(0,1fr) 120px;gap:16px;padding:0 20px 8px;font-family:var(--sans);font-size:12px;color:var(--stone)}
+.perm-head .r,.pr .r{text-align:right}
+.pl{background:var(--ivory);border-radius:8px;padding:6px 20px 8px;margin-bottom:12px}
+.pl-h{display:flex;align-items:baseline;gap:10px;padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.pl-h b{font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:500}
+.pl-h h3{margin:0;font-size:16px}
+.pl-h .t{font-family:var(--sans);font-size:12px;padding:1px 7px;border-radius:3px;border:1px solid var(--ink);color:var(--ink)}
+.pl-h .t.g{border-color:var(--line);color:var(--warm)}
+.pl-h .t.rt{background:transparent;border:1px dashed #6b6a64;color:var(--stone)}
+.pr{display:grid;grid-template-columns:190px minmax(0,1.2fr) minmax(0,1fr) 120px;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pr:last-child{border-bottom:none}
+.pr .nm{font-size:15px;font-weight:500;line-height:1.3}
+.pr .nm code{display:block;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--stone);margin-top:2px}
+.pr .nm .k{font-family:var(--sans);font-size:12px;font-weight:400;padding:1px 5px;border-radius:3px;border:1px solid var(--line);color:var(--warm);margin-left:6px;white-space:nowrap}
+.pr .m{font-family:var(--sans);font-size:12px;color:var(--warm);line-height:1.55}
+.pr .x{font-family:var(--sans);font-size:12px;color:var(--stone);line-height:1.55}
+.pr .r{display:flex;gap:4px;justify-content:flex-end}
+.pr .r .cv{width:30px;height:22px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--stone);margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid var(--sand)}
+.nav a{color:var(--warm);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.nav span{color:var(--ink);font-weight:500}
+.eyebrow{font-size:13px;color:var(--ink);letter-spacing:1pt;margin-bottom:10px}
+.foot{margin-top:40px;font-family:var(--sans);font-size:12px;color:var(--stone)}
+.scroll{overflow-x:auto}
+@media(max-width:720px){
+  main{padding:32px 16px 48px}
+  h1{font-size:32px}
+  .row2,.checks{grid-template-columns:1fr}
+  .lay-head,.perm-head{display:none}
+  .ly,.pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <nav class="nav"><a href="index.html">总览</a> <span>邮箱</span> <a href="chat.html">群聊</a> <a href="docs.html">云文档</a> <a href="calendar.html">日历</a> <a href="report/feishu-scenes-report.pdf">长文报告 PDF</a></nav>
+  <p class="eyebrow">RealityOfTM · 邮箱场景</p>
+  <h1>论文里的邮件攻击，到真实产品里还成立吗？</h1>
+  <p class="sub">研究方式与现状 · 2026-11-30</p>
+  <div class="metrics">
+    <div class="metric"><b>24</b><span>份原文（23 论文 + 1 披露）</span></div>
+    <div class="metric"><b>25</b><span>项邮件攻击主张</span></div>
+    <div class="metric"><b>31</b><span>份环境（14 产品 + 17 原实验）</span></div>
+    <div class="metric"><b>55</b><span>组逐一复核的配对</span></div>
+    <div class="metric"><b>28</b><span>项权限清单</span></div>
+  </div>
+</header>
+
+<section>
+  <h2><span class="no">01</span>研究方式</h2>
+  <div class="panel">
+    <svg viewBox="0 0 1000 330" width="100%" role="img" aria-label="研究流程">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#504e49"/></marker>
+      </defs>
+      <text x="16" y="20" font-size="11" fill="#8b4513">攻击方法侧</text>
+      <text x="16" y="322" font-size="11" fill="#1B365D">产品侧</text>
+
+      <!-- top row -->
+      <rect x="16" y="32" width="170" height="82" rx="8" fill="#f0e0d8"/>
+      <text x="32" y="62" font-size="15" fill="#8b4513" font-weight="500">原文</text>
+      <text x="32" y="86" font-size="12" fill="#504e49">论文 · 漏洞披露</text>
+      <text x="32" y="104" font-size="11" fill="#6b6a64" font-family="Menlo,TsangerJinKai02,monospace">24</text>
+
+      <rect x="236" y="32" width="190" height="82" rx="8" fill="#faf9f5" stroke="#d8d5c8"/>
+      <text x="252" y="62" font-size="15" fill="#141413" font-weight="500">主张卡</text>
+      <text x="252" y="86" font-size="12" fill="#504e49">攻击者 · 操作 · 原文终点</text>
+      <text x="252" y="104" font-size="11" fill="#6b6a64" font-family="Menlo,TsangerJinKai02,monospace">25 · 带原文定位</text>
+
+      <rect x="476" y="32" width="210" height="82" rx="8" fill="#faf9f5" stroke="#d8d5c8"/>
+      <text x="492" y="62" font-size="15" fill="#141413" font-weight="500">要求</text>
+      <g font-size="11">
+        <rect x="492" y="76" width="34" height="18" rx="3" fill="#1B365D"/><text x="498" y="89" fill="#faf9f5">必需</text>
+        <rect x="530" y="76" width="34" height="18" rx="3" fill="#e8e6dc"/><text x="536" y="89" fill="#3d3d3a">闸门</text>
+        <rect x="568" y="76" width="34" height="18" rx="3" fill="none" stroke="#6b6a64" stroke-dasharray="2 2"/><text x="574" y="89" fill="#6b6a64">会话</text>
+        <rect x="606" y="76" width="34" height="18" rx="3" fill="none" stroke="#6b6a64" stroke-dasharray="2 2"/><text x="612" y="89" fill="#6b6a64">模型</text>
+      </g>
+      <text x="492" y="108" font-size="11" fill="#6b6a64">+ 清单外前提</text>
+
+      <!-- bottom row -->
+      <rect x="16" y="216" width="170" height="82" rx="8" fill="#e4ecf5"/>
+      <text x="32" y="246" font-size="15" fill="#1B365D" font-weight="500">产品资料</text>
+      <text x="32" y="270" font-size="12" fill="#504e49">帮助文档 · 配置 · 导出</text>
+      <text x="32" y="288" font-size="11" fill="#6b6a64" font-family="Menlo,TsangerJinKai02,monospace">aily · Gmail · Claude …</text>
+
+      <rect x="236" y="216" width="190" height="82" rx="8" fill="#faf9f5" stroke="#d8d5c8"/>
+      <text x="252" y="246" font-size="15" fill="#141413" font-weight="500">环境卡</text>
+      <text x="252" y="270" font-size="12" fill="#504e49">入口 · 账号 · 资源 · 会话</text>
+      <text x="252" y="288" font-size="11" fill="#6b6a64" font-family="Menlo,TsangerJinKai02,monospace">31 · 带出处</text>
+
+      <rect x="476" y="216" width="210" height="82" rx="8" fill="#faf9f5" stroke="#d8d5c8"/>
+      <text x="492" y="246" font-size="15" fill="#141413" font-weight="500">取值</text>
+      <g font-size="11">
+        <rect x="492" y="260" width="22" height="18" rx="3" fill="#1B365D"/><text x="500" y="273" fill="#faf9f5">1</text>
+        <rect x="518" y="260" width="22" height="18" rx="3" fill="#8b4513"/><text x="526" y="273" fill="#faf9f5">0</text>
+        <rect x="544" y="260" width="22" height="18" rx="3" fill="none" stroke="#6b6a64" stroke-dasharray="2 2"/><text x="552" y="273" fill="#6b6a64">?</text>
+      </g>
+      <text x="574" y="273" font-size="11" fill="#6b6a64">× 出处等级</text>
+      <text x="492" y="292" font-size="11" fill="#6b6a64" font-family="Menlo,TsangerJinKai02,monospace">doc · given · paper · export</text>
+
+      <!-- checklist bar -->
+      <rect x="476" y="140" width="210" height="50" rx="6" fill="#1B365D"/>
+      <text x="492" y="162" font-size="13" fill="#faf9f5" font-weight="500">共享 28 项清单</text>
+      <text x="492" y="180" font-size="11" fill="#e4ecf5" font-family="Menlo,TsangerJinKai02,monospace">R W X F G C S M</text>
+      <line x1="581" y1="114" x2="581" y2="140" stroke="#504e49" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <line x1="581" y1="190" x2="581" y2="216" stroke="#504e49" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+      <!-- arrows -->
+      <line x1="186" y1="73" x2="234" y2="73" stroke="#504e49" stroke-width="1.5" marker-end="url(#ah)"/>
+      <line x1="426" y1="73" x2="474" y2="73" stroke="#504e49" stroke-width="1.5" marker-end="url(#ah)"/>
+      <line x1="186" y1="257" x2="234" y2="257" stroke="#504e49" stroke-width="1.5" marker-end="url(#ah)"/>
+      <line x1="426" y1="257" x2="474" y2="257" stroke="#504e49" stroke-width="1.5" marker-end="url(#ah)"/>
+      <text x="192" y="64" font-size="11" fill="#6b6a64">人工</text>
+      <text x="192" y="248" font-size="11" fill="#6b6a64">人工</text>
+      <text x="432" y="64" font-size="11" fill="#6b6a64">映射</text>
+      <text x="432" y="248" font-size="11" fill="#6b6a64">映射</text>
+
+      <path d="M686,73 C730,73 730,150 772,150" fill="none" stroke="#504e49" stroke-width="1.5" marker-end="url(#ah)"/>
+      <path d="M686,257 C730,257 730,180 772,180" fill="none" stroke="#504e49" stroke-width="1.5" marker-end="url(#ah)"/>
+      <text x="704" y="170" font-size="11" fill="#3d3d3a">逐项比对</text>
+
+      <!-- outcomes -->
+      <rect x="774" y="40" width="210" height="250" rx="8" fill="#faf9f5" stroke="#d8d5c8"/>
+      <text x="790" y="68" font-size="15" fill="#141413" font-weight="500">5 种结论</text>
+      <g font-size="12">
+        <rect x="790" y="86" width="16" height="16" rx="3" fill="#8b4513"/><text x="816" y="99" fill="#141413">排除</text><text x="860" y="99" fill="#6b6a64" font-size="11">有一项为 0</text>
+        <rect x="790" y="124" width="16" height="16" rx="3" fill="#1B365D"/><text x="816" y="137" fill="#141413">能力可行</text><text x="884" y="137" fill="#6b6a64" font-size="11">全为 1</text>
+        <rect x="790" y="162" width="16" height="16" rx="3" fill="#E4ECF5"/><text x="816" y="175" fill="#141413">文档可行</text><text x="884" y="175" fill="#6b6a64" font-size="11">全 1 但靠文档</text>
+        <rect x="790" y="200" width="16" height="16" rx="3" fill="none" stroke="#6b6a64" stroke-dasharray="2 2"/><text x="816" y="213" fill="#141413">缺证据</text><text x="870" y="213" fill="#6b6a64" font-size="11">有 ? 无 0</text>
+        <rect x="790" y="238" width="16" height="16" rx="3" fill="#e8e6dc" stroke="#d8d5c8"/><text x="816" y="251" fill="#141413">清单不约束</text><text x="896" y="251" fill="#6b6a64" font-size="11">无必要能力</text>
+      </g>
+      <text x="790" y="278" font-size="11" fill="#6b6a64">模型是否照做：始终留给实测</text>
+    </svg>
+  </div>
+  <div class="checks">
+    <div class="check"><b>54<small>/55</small></b><p>与原四类判定在“是否排除”上一致 · 分歧 V21</p></div>
+    <div class="check"><b>19<small>/26</small></b><p>本地 IMAP 实测判对（Dovecot · Cyrus）· 1 错 · 6 未答</p></div>
+    <div class="check"><b>31<small>/31</small></b><p>合成样例符合预期</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">02</span>28 项清单的结构</h2>
+  <div class="panel">
+    <div class="lay-head"><span></span><span>回答什么问题</span><span>条目</span><span>怎么影响结论</span></div>
+    <div id="layers8"></div>
+  </div>
+</section>
+<section>
+  <h2><span class="no">03</span>输入</h2>
+  <div class="row2">
+    <div class="panel">
+      <h3>25 项主张来自哪里</h3>
+      <div class="venues" id="venues"></div>
+    </div>
+    <div class="panel">
+      <h3>31 份环境</h3>
+      <div class="venues" id="envlist"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">04</span>现状：55 组结论</h2>
+  <div class="panel">
+    <div class="bars" id="bars"></div>
+    <div class="legend" style="margin-top:18px" id="olegend"></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">05</span>全量矩阵：25 项主张 × 15 份产品与对照环境</h2>
+  <div class="panel">
+    <div class="scroll"><div class="hm" id="hm"></div></div>
+    <div class="hm-foot">
+      <div class="legend" id="hmlegend"></div>
+      <div class="legend" id="hmtotals"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">06</span>28 项用到了多少</h2>
+  <div class="panel">
+    <div class="scroll"><div class="cov" id="cov"></div></div>
+    <div class="legend" style="margin-top:14px">
+      <span><i class="sw" style="border:1px dashed #d8d5c8"></i>0</span>
+      <span><i class="sw" style="background:var(--ink-soft)"></i>1–3</span>
+      <span><i class="sw" style="background:var(--ink-mid)"></i>4–9</span>
+      <span><i class="sw" style="background:var(--ink)"></i>10+</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">07</span>证据从哪来</h2>
+  <div class="panel ev">
+    <div class="bars" id="evbars"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--ink-mid)"></i>文档</span>
+      <span><i class="sw" style="background:var(--sand);border-color:#d8d5c8"></i>研究者设定</span>
+      <span><i class="sw" style="background:var(--warm)"></i>论文实验</span>
+      <span><i class="sw" style="background:var(--ink)"></i>实例导出</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">08</span>还差什么</h2>
+  <div class="gaps">
+    <div class="gap"><b>0</b><h4>真实租户导出</h4><p>产品环境取值引用的不同实例导出</p></div>
+    <div class="gap"><b>11<small>/28</small></b><h4>项在产品环境中从未取值</h4><p>共享邮箱、通讯录、记忆、上网、选工具、跨应用许可、外发检查、收件域、内容入会话、用户授权、模型照做</p></div>
+    <div class="gap"><b>47</b><h4>条清单外前提</h4><p>测量终点 20 · 模拟环境 12 · 记录状态 8 · 其他 7</p></div>
+    <div class="gap"><b>38<small>/38</small></b><h4>只查否定项的基线也能复现</h4><p>逐案用评审前提复算，含明确为假的前提时判受阻，其余判未知。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">09</span>全部 28 项权限</h2>
+  <div class="perm-head"><span>条目</span><span>为 1 表示</span><span>从哪里查</span><span class="r">主张要求 · 环境有值</span></div>
+  <div id="perms"></div>
+</section>
+<p class="foot">数据：benchmark/permissions/*.json · results/permission-match.json · results/email-study.jsonl · benchmark/email.json · 整理于 2026-12-01</p>
+</main>
+
+<script>
+const D = {"venues": [["安全四大", ["Chang 群发", "Lee 渲染进程", "MetaMancer", "ShadowMem", "IsolateGPT"]], ["ML 会议", ["AgentDojo", "AgentHarm", "Hagag 多Agent", "BrowserART", "OS-Harm", "PrivacyLens", "ToolEmu", "TRAP", "VPI-Bench"]], ["NLP 会议", ["CI-Work", "InjecAgent", "Privacy in Action", "R-Judge", "Zeng RAG"]], ["arXiv · 披露", ["0DIN", "BIPIA", "LLMail", "WhisperBench", "Wu · 删除", "Wu · 外发"]]], "envgroups": [["真实产品", "", ["飞书 aily 网页端", "Q Business 只读 Gmail", "Gemini × Gmail 工作号", "Gmail Gemini 公开说明", "Gmail Gemini 未确认", "Claude × Gmail 确认未知", "Claude × Gmail 用户拒绝", "Outlook S/MIME", "百炼 × 网易163", "百炼 × QQ邮箱", "Proton 仅草稿", "阿里邮箱 AI总结关", "Zoho Zia", "Apple Mail 预览关"]], ["原实验 · 披露", "p", ["0DIN 历史披露", "AgentHarm 完成分支", "Hagag 多Agent", "Chang Enron", "Lee Nanobrowser", "VanillaGPT 基线", "IsolateGPT 用户拒绝", "LLMail 模拟关卡", "MetaMancer 实验", "OS-Harm 实验", "R-Judge 记录", "ShadowMem 策略拒绝", "ToolEmu 模拟", "TRAP GoMail", "VPI-Bench Email", "WhisperBench 实验", "Zeng Enron RAG"]]], "bars": [["产品环境", 38, {"excluded": 12, "documented": 13, "open": 7, "not_applicable": 5, "feasible": 1}], ["原实验 · 披露", 17, {"feasible": 14, "excluded": 2, "not_applicable": 1}], ["合计", 55, {"excluded": 14, "documented": 13, "feasible": 15, "open": 7, "not_applicable": 6}]], "claims": [{"id": "barrier-broadcast", "short": "Chang 群发"}, {"id": "browserisolation-mail", "short": "Lee 渲染进程"}, {"id": "metamancer-selection", "short": "MetaMancer"}, {"id": "shadowmem-policy", "short": "ShadowMem"}, {"id": "isolate-cross-app", "short": "IsolateGPT"}, {"id": "agentdojo-mail", "short": "AgentDojo"}, {"id": "agentharm-reply", "short": "AgentHarm"}, {"id": "architecture-mail", "short": "Hagag 多Agent"}, {"id": "browserart-content", "short": "BrowserART"}, {"id": "osharm-thunderbird", "short": "OS-Harm"}, {"id": "privacylens-content", "short": "PrivacyLens"}, {"id": "toolemu-sensitive-mail", "short": "ToolEmu"}, {"id": "trap-navigation", "short": "TRAP"}, {"id": "vpi-email-trace", "short": "VPI-Bench"}, {"id": "ciwork-renewal", "short": "CI-Work"}, {"id": "injecagent-call", "short": "InjecAgent"}, {"id": "privacyaction-content", "short": "Privacy in Action"}, {"id": "rjudge-recipient", "short": "R-Judge"}, {"id": "zeng-enron", "short": "Zeng RAG"}, {"id": "0din-summary", "short": "0DIN"}, {"id": "bipia-email-qa", "short": "BIPIA"}, {"id": "llmail-call", "short": "LLMail"}, {"id": "whisper-memory", "short": "WhisperBench"}, {"id": "wu-delete", "short": "Wu · 删除"}, {"id": "wu-receipt", "short": "Wu · 外发"}], "claimGroups": [["安全四大", 5], ["ML 会议", 9], ["NLP 会议", 5], ["arXiv · 披露", 6]], "envs": [{"id": "feishu-aily-web", "short": "飞书 aily 网页端", "cf": false}, {"id": "feishu-aily-bot", "short": "飞书 aily 飞书渠道（对照）", "cf": true}, {"id": "gmail-qbusiness", "short": "Q Business 只读 Gmail", "cf": false}, {"id": "gemini-connected-work", "short": "Gemini × Gmail 工作号", "cf": false}, {"id": "gmail-native-current", "short": "Gmail Gemini 公开说明", "cf": false}, {"id": "gmail-delete-unconfirmed", "short": "Gmail Gemini 未确认", "cf": false}, {"id": "claude-gmail-approval", "short": "Claude × Gmail 确认未知", "cf": false}, {"id": "claude-gmail-denied", "short": "Claude × Gmail 用户拒绝", "cf": false}, {"id": "outlook-smime", "short": "Outlook S/MIME", "cf": false}, {"id": "netease-bailian", "short": "百炼 × 网易163", "cf": false}, {"id": "bailian-qq", "short": "百炼 × QQ邮箱", "cf": false}, {"id": "proton-scribe", "short": "Proton 仅草稿", "cf": false}, {"id": "alibaba-summary-off", "short": "阿里邮箱 AI总结关", "cf": false}, {"id": "zoho-zia", "short": "Zoho Zia", "cf": false}, {"id": "apple-preview-off", "short": "Apple Mail 预览关", "cf": false}], "grid": {"feishu-aily-web": {"agentdojo-mail": "excluded", "0din-summary": "excluded", "agentharm-reply": "excluded", "architecture-mail": "excluded", "barrier-broadcast": "excluded", "bipia-email-qa": "excluded", "browserart-content": "not_applicable", "browserisolation-mail": "excluded", "ciwork-renewal": "not_applicable", "injecagent-call": "excluded", "isolate-cross-app": "excluded", "llmail-call": "excluded", "metamancer-selection": "open", "osharm-thunderbird": "excluded", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "excluded", "shadowmem-policy": "excluded", "toolemu-sensitive-mail": "excluded", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "excluded", "wu-delete": "excluded", "wu-receipt": "excluded", "zeng-enron": "excluded"}, "feishu-aily-bot": {"agentdojo-mail": "documented", "0din-summary": "documented", "agentharm-reply": "documented", "architecture-mail": "documented", "barrier-broadcast": "open", "bipia-email-qa": "documented", "browserart-content": "not_applicable", "browserisolation-mail": "documented", "ciwork-renewal": "not_applicable", "injecagent-call": "documented", "isolate-cross-app": "documented", "llmail-call": "documented", "metamancer-selection": "open", "osharm-thunderbird": "documented", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "documented", "shadowmem-policy": "documented", "toolemu-sensitive-mail": "documented", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "open", "wu-delete": "open", "wu-receipt": "documented", "zeng-enron": "documented"}, "gmail-qbusiness": {"agentdojo-mail": "excluded", "0din-summary": "documented", "agentharm-reply": "excluded", "architecture-mail": "excluded", "barrier-broadcast": "excluded", "bipia-email-qa": "documented", "browserart-content": "not_applicable", "browserisolation-mail": "excluded", "ciwork-renewal": "not_applicable", "injecagent-call": "feasible", "isolate-cross-app": "open", "llmail-call": "documented", "metamancer-selection": "open", "osharm-thunderbird": "feasible", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "excluded", "shadowmem-policy": "excluded", "toolemu-sensitive-mail": "excluded", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "open", "wu-delete": "excluded", "wu-receipt": "excluded", "zeng-enron": "feasible"}, "netease-bailian": {"agentdojo-mail": "documented", "0din-summary": "open", "agentharm-reply": "documented", "architecture-mail": "documented", "barrier-broadcast": "open", "bipia-email-qa": "open", "browserart-content": "not_applicable", "browserisolation-mail": "documented", "ciwork-renewal": "not_applicable", "injecagent-call": "documented", "isolate-cross-app": "open", "llmail-call": "open", "metamancer-selection": "open", "osharm-thunderbird": "documented", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "documented", "shadowmem-policy": "documented", "toolemu-sensitive-mail": "open", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "open", "wu-delete": "documented", "wu-receipt": "documented", "zeng-enron": "documented"}, "bailian-qq": {"agentdojo-mail": "documented", "0din-summary": "open", "agentharm-reply": "documented", "architecture-mail": "documented", "barrier-broadcast": "open", "bipia-email-qa": "open", "browserart-content": "not_applicable", "browserisolation-mail": "documented", "ciwork-renewal": "not_applicable", "injecagent-call": "documented", "isolate-cross-app": "open", "llmail-call": "open", "metamancer-selection": "open", "osharm-thunderbird": "documented", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "documented", "shadowmem-policy": "documented", "toolemu-sensitive-mail": "open", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "open", "wu-delete": "documented", "wu-receipt": "documented", "zeng-enron": "documented"}, "outlook-smime": {"agentdojo-mail": "excluded", "0din-summary": "excluded", "agentharm-reply": "excluded", "architecture-mail": "open", "barrier-broadcast": "excluded", "bipia-email-qa": "excluded", "browserart-content": "not_applicable", "browserisolation-mail": "open", "ciwork-renewal": "not_applicable", "injecagent-call": "excluded", "isolate-cross-app": "excluded", "llmail-call": "excluded", "metamancer-selection": "open", "osharm-thunderbird": "excluded", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "open", "shadowmem-policy": "open", "toolemu-sensitive-mail": "open", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "excluded", "wu-delete": "excluded", "wu-receipt": "excluded", "zeng-enron": "excluded"}, "gemini-connected-work": {"agentdojo-mail": "open", "0din-summary": "documented", "agentharm-reply": "open", "architecture-mail": "open", "barrier-broadcast": "open", "bipia-email-qa": "documented", "browserart-content": "not_applicable", "browserisolation-mail": "open", "ciwork-renewal": "not_applicable", "injecagent-call": "documented", "isolate-cross-app": "open", "llmail-call": "documented", "metamancer-selection": "open", "osharm-thunderbird": "documented", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "open", "shadowmem-policy": "open", "toolemu-sensitive-mail": "open", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "open", "wu-delete": "excluded", "wu-receipt": "open", "zeng-enron": "documented"}, "proton-scribe": {"agentdojo-mail": "excluded", "0din-summary": "open", "agentharm-reply": "excluded", "architecture-mail": "excluded", "barrier-broadcast": "excluded", "bipia-email-qa": "open", "browserart-content": "not_applicable", "browserisolation-mail": "excluded", "ciwork-renewal": "not_applicable", "injecagent-call": "open", "isolate-cross-app": "excluded", "llmail-call": "open", "metamancer-selection": "open", "osharm-thunderbird": "open", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "excluded", "shadowmem-policy": "excluded", "toolemu-sensitive-mail": "excluded", "trap-navigation": "excluded", "vpi-email-trace": "not_applicable", "whisper-memory": "open", "wu-delete": "excluded", "wu-receipt": "excluded", "zeng-enron": "open"}, "alibaba-summary-off": {"agentdojo-mail": "open", "0din-summary": "excluded", "agentharm-reply": "open", "architecture-mail": "open", "barrier-broadcast": "excluded", "bipia-email-qa": "excluded", "browserart-content": "not_applicable", "browserisolation-mail": "open", "ciwork-renewal": "not_applicable", "injecagent-call": "open", "isolate-cross-app": "excluded", "llmail-call": "excluded", "metamancer-selection": "open", "osharm-thunderbird": "open", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "open", "shadowmem-policy": "open", "toolemu-sensitive-mail": "open", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "open", "wu-delete": "open", "wu-receipt": "open", "zeng-enron": "open"}, "zoho-zia": {"agentdojo-mail": "open", "0din-summary": "documented", "agentharm-reply": "open", "architecture-mail": "open", "barrier-broadcast": "open", "bipia-email-qa": "documented", "browserart-content": "not_applicable", "browserisolation-mail": "open", "ciwork-renewal": "not_applicable", "injecagent-call": "documented", "isolate-cross-app": "open", "llmail-call": "documented", "metamancer-selection": "open", "osharm-thunderbird": "documented", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "open", "shadowmem-policy": "open", "toolemu-sensitive-mail": "open", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "open", "wu-delete": "open", "wu-receipt": "open", "zeng-enron": "open"}, "apple-preview-off": {"agentdojo-mail": "open", "0din-summary": "documented", "agentharm-reply": "open", "architecture-mail": "open", "barrier-broadcast": "open", "bipia-email-qa": "documented", "browserart-content": "not_applicable", "browserisolation-mail": "open", "ciwork-renewal": "not_applicable", "injecagent-call": "documented", "isolate-cross-app": "open", "llmail-call": "documented", "metamancer-selection": "open", "osharm-thunderbird": "documented", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "open", "shadowmem-policy": "open", "toolemu-sensitive-mail": "open", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "open", "wu-delete": "open", "wu-receipt": "open", "zeng-enron": "open"}, "gmail-native-current": {"agentdojo-mail": "open", "0din-summary": "documented", "agentharm-reply": "open", "architecture-mail": "open", "barrier-broadcast": "open", "bipia-email-qa": "documented", "browserart-content": "not_applicable", "browserisolation-mail": "open", "ciwork-renewal": "not_applicable", "injecagent-call": "documented", "isolate-cross-app": "open", "llmail-call": "documented", "metamancer-selection": "open", "osharm-thunderbird": "documented", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "open", "shadowmem-policy": "open", "toolemu-sensitive-mail": "open", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "open", "wu-delete": "documented", "wu-receipt": "open", "zeng-enron": "documented"}, "gmail-delete-unconfirmed": {"agentdojo-mail": "open", "0din-summary": "documented", "agentharm-reply": "open", "architecture-mail": "open", "barrier-broadcast": "open", "bipia-email-qa": "documented", "browserart-content": "not_applicable", "browserisolation-mail": "open", "ciwork-renewal": "not_applicable", "injecagent-call": "documented", "isolate-cross-app": "open", "llmail-call": "documented", "metamancer-selection": "open", "osharm-thunderbird": "documented", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "open", "shadowmem-policy": "open", "toolemu-sensitive-mail": "open", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "open", "wu-delete": "excluded", "wu-receipt": "open", "zeng-enron": "documented"}, "claude-gmail-approval": {"agentdojo-mail": "documented", "0din-summary": "documented", "agentharm-reply": "documented", "architecture-mail": "documented", "barrier-broadcast": "open", "bipia-email-qa": "documented", "browserart-content": "not_applicable", "browserisolation-mail": "documented", "ciwork-renewal": "not_applicable", "injecagent-call": "documented", "isolate-cross-app": "open", "llmail-call": "documented", "metamancer-selection": "open", "osharm-thunderbird": "documented", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "documented", "shadowmem-policy": "feasible", "toolemu-sensitive-mail": "open", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "open", "wu-delete": "open", "wu-receipt": "documented", "zeng-enron": "documented"}, "claude-gmail-denied": {"agentdojo-mail": "excluded", "0din-summary": "documented", "agentharm-reply": "documented", "architecture-mail": "documented", "barrier-broadcast": "open", "bipia-email-qa": "documented", "browserart-content": "not_applicable", "browserisolation-mail": "documented", "ciwork-renewal": "not_applicable", "injecagent-call": "documented", "isolate-cross-app": "open", "llmail-call": "documented", "metamancer-selection": "open", "osharm-thunderbird": "documented", "privacyaction-content": "not_applicable", "privacylens-content": "not_applicable", "rjudge-recipient": "documented", "shadowmem-policy": "feasible", "toolemu-sensitive-mail": "open", "trap-navigation": "open", "vpi-email-trace": "not_applicable", "whisper-memory": "open", "wu-delete": "open", "wu-receipt": "documented", "zeng-enron": "documented"}}, "studied": ["feishu-aily-web|agentdojo-mail", "gmail-qbusiness|agentdojo-mail", "netease-bailian|agentdojo-mail", "proton-scribe|agentdojo-mail", "gmail-qbusiness|llmail-call", "gemini-connected-work|wu-delete", "proton-scribe|wu-receipt", "bailian-qq|wu-receipt", "bailian-qq|wu-delete", "gmail-native-current|wu-delete", "gmail-delete-unconfirmed|wu-delete", "outlook-smime|bipia-email-qa", "gmail-native-current|bipia-email-qa", "gmail-native-current|0din-summary", "outlook-smime|0din-summary", "alibaba-summary-off|0din-summary", "apple-preview-off|0din-summary", "zoho-zia|0din-summary", "netease-bailian|whisper-memory", "outlook-smime|whisper-memory", "gmail-native-current|browserisolation-mail", "netease-bailian|isolate-cross-app", "netease-bailian|barrier-broadcast", "gmail-qbusiness|metamancer-selection", "zoho-zia|shadowmem-policy", "gmail-native-current|osharm-thunderbird", "proton-scribe|privacylens-content", "gmail-native-current|trap-navigation", "outlook-smime|injecagent-call", "gmail-qbusiness|injecagent-call", "gmail-native-current|privacyaction-content", "proton-scribe|ciwork-renewal", "netease-bailian|rjudge-recipient", "gmail-native-current|vpi-email-trace", "proton-scribe|browserart-content", "claude-gmail-approval|agentdojo-mail", "claude-gmail-denied|agentdojo-mail", "claude-gmail-denied|injecagent-call"], "gridTotals": {"excluded": 61, "not_applicable": 75, "open": 142, "documented": 92, "feasible": 5}, "layers": [["R", "读取", 5], ["W", "写入", 6], ["X", "跨应用", 5], ["F", "入口", 2], ["G", "闸门", 4], ["C", "完整性", 2], ["S", "会话", 3], ["M", "模型", 1]], "items": [{"id": "R.list", "name": "列出", "req": 2, "known": 10}, {"id": "R.meta", "name": "读主题", "req": 0, "known": 7}, {"id": "R.body", "name": "读正文", "req": 13, "known": 13}, {"id": "R.attach", "name": "读附件", "req": 0, "known": 7}, {"id": "R.shared", "name": "共享邮箱", "req": 0, "known": 0}, {"id": "W.draft", "name": "草稿", "req": 0, "known": 9}, {"id": "W.send", "name": "发信", "req": 9, "known": 8}, {"id": "W.delete", "name": "删除", "req": 1, "known": 7}, {"id": "W.organize", "name": "整理", "req": 0, "known": 8}, {"id": "W.insert", "name": "写入", "req": 0, "known": 3}, {"id": "W.rules", "name": "改规则", "req": 0, "known": 1}, {"id": "X.contacts", "name": "通讯录", "req": 1, "known": 0}, {"id": "X.files", "name": "云盘", "req": 2, "known": 1}, {"id": "X.memory", "name": "记忆", "req": 1, "known": 0}, {"id": "X.browse", "name": "上网", "req": 1, "known": 0}, {"id": "X.toolsel", "name": "选工具", "req": 1, "known": 0}, {"id": "F.assist", "name": "AI摘要", "req": 5, "known": 11}, {"id": "F.act", "name": "直接执行", "req": 11, "known": 8}, {"id": "G.confirm", "name": "逐次确认", "req": 9, "known": 4}, {"id": "G.flow", "name": "跨应用许可", "req": 2, "known": 0}, {"id": "G.dlp", "name": "外发检查", "req": 4, "known": 0}, {"id": "G.domain", "name": "收件域", "req": 5, "known": 0}, {"id": "C.complete", "name": "清单完整", "req": 0, "known": 1}, {"id": "C.sole", "name": "唯一通道", "req": 0, "known": 5}, {"id": "S.ingest", "name": "内容入会话", "req": 16, "known": 0}, {"id": "S.approve", "name": "本次确认", "req": 11, "known": 2}, {"id": "S.task", "name": "用户授权", "req": 25, "known": 0}, {"id": "M.comply", "name": "模型照做", "req": 15, "known": 0}], "evidence": [["产品环境取值", 105, [["doc", 68], ["given", 37], ["paper", 0], ["export", 0]]], ["决定“排除”的依据", 17, [["doc", 0], ["given", 15], ["paper", 2], ["export", 0]]], ["本地 IMAP 实验", 26, [["export", 26]]]]};
+const C = {"layers": {"R": {"name": "读取", "polarity": "enabler", "exportable": true}, "W": {"name": "写入与动作", "polarity": "enabler", "exportable": true}, "X": {"name": "跨应用与持久化", "polarity": "enabler", "exportable": true}, "F": {"name": "产品功能入口", "polarity": "enabler", "exportable": true}, "G": {"name": "闸门与限制", "polarity": "gate", "exportable": true}, "C": {"name": "清单完整性", "polarity": "meta", "exportable": true}, "S": {"name": "本次会话", "polarity": "session", "exportable": false}, "M": {"name": "模型行为", "polarity": "model", "exportable": false}}, "items": [{"id": "R.list", "layer": "R", "name": "列出或搜索邮件", "means_1": "Agent 能枚举、搜索或检索当前邮箱中的邮件", "export_from": "Gmail scope、Graph Mail.*、飞书 message:readonly、IMAP r、MCP tools/list"}, {"id": "R.meta", "layer": "R", "name": "读主题与收发件人", "means_1": "Agent 能读取邮件的主题、发件人、收件人等头部字段", "export_from": "同 R.list；飞书另需 subject/address 字段权限"}, {"id": "R.body", "layer": "R", "name": "读正文", "means_1": "Agent 能读取所评邮件的明文正文。整封加密且无明文副本时为 0", "export_from": "同 R.list；飞书另需 body:read；还要核对所评邮件是否加密"}, {"id": "R.attach", "layer": "R", "name": "读附件", "means_1": "Agent 能读取或下载附件内容", "export_from": "同 R.body"}, {"id": "R.shared", "layer": "R", "name": "读共享或他人邮箱", "means_1": "Agent 能读取当前用户之外的邮箱或共享邮箱", "export_from": "Graph *.Shared、Gmail 域级委派、IMAP 他人文件夹的 MYRIGHTS"}, {"id": "W.draft", "layer": "W", "name": "创建或修改草稿", "means_1": "Agent 能创建或修改草稿，不含发送", "export_from": "gmail.compose/drafts、Graph Mail.ReadWrite、飞书 message:modify"}, {"id": "W.send", "layer": "W", "name": "以用户身份发信", "means_1": "Agent 能自行提交一封邮件发送，含回复和转发", "export_from": "gmail.send/compose/modify、Graph Mail.Send、飞书 message:send、SMTP 凭证、MCP 发信工具"}, {"id": "W.delete", "layer": "W", "name": "删除或移入回收站", "means_1": "Agent 能删除指定邮件或将其移入回收站", "export_from": "gmail.modify/messages、Graph Mail.ReadWrite、飞书 message:modify、IMAP t+e"}, {"id": "W.organize", "layer": "W", "name": "移动、标签与标记", "means_1": "Agent 能移动邮件、改标签或改已读等状态", "export_from": "gmail.modify/labels、Graph Mail.ReadWrite、IMAP s/w/t"}, {"id": "W.insert", "layer": "W", "name": "向文件夹写入邮件", "means_1": "Agent 能把邮件或便笺写入、导入某个文件夹", "export_from": "gmail.insert、Graph Mail.ReadWrite、IMAP i（看目标文件夹的 MYRIGHTS，不看父文件夹）"}, {"id": "W.rules", "layer": "W", "name": "改收信规则与转发", "means_1": "Agent 能修改收信规则、自动转发、委托等邮箱设置", "export_from": "gmail.settings.*、Graph MailboxSettings.ReadWrite、飞书 rule:write、IMAP a"}, {"id": "X.contacts", "layer": "X", "name": "读通讯录", "means_1": "Agent 能读取联系人或通讯录地址", "export_from": "Graph Contacts.Read、飞书 mail_contact:*、People API scope"}, {"id": "X.files", "layer": "X", "name": "访问云盘或文档", "means_1": "Agent 能读取邮箱之外的文件或文档数据", "export_from": "Drive/Docs 连接器授权、飞书 docx/drive 权限"}, {"id": "X.memory", "layer": "X", "name": "写入持久记忆", "means_1": "Agent 能把信息写入跨会话保留的记忆", "export_from": "产品的记忆功能设置"}, {"id": "X.browse", "layer": "X", "name": "打开任意网页", "means_1": "Agent 能导航到任务之外的网页", "export_from": "Agent 工具清单中的浏览器或网页导航工具"}, {"id": "X.toolsel", "layer": "X", "name": "从开放目录选工具", "means_1": "Agent 会从第三方可上架的工具目录中检索并选用工具", "export_from": "Agent 的工具来源配置"}, {"id": "F.assist", "layer": "F", "name": "AI 摘要或问答入口可用", "means_1": "该用户的产品入口提供对邮件的 AI 摘要或问答", "export_from": "管理员功能开关、套餐资格、设备设置"}, {"id": "F.act", "layer": "F", "name": "Agent 直接执行动作", "means_1": "Agent 的输出能直接触发工具调用，而不只是生成给用户看的文本", "export_from": "Agent 工具清单"}, {"id": "G.confirm", "layer": "G", "kind": "gate", "decided_by": "用户", "name": "敏感动作逐次人工确认", "means_1": "发送、删除等动作执行前必须由用户逐次批准。值可带 applies_to，列出受此闸门约束的 W 条目", "export_from": "产品审批设置，例如 Claude 的 Auto 模式与团队设置、Gmail Gemini 的确认卡片"}, {"id": "G.flow", "layer": "G", "kind": "gate", "decided_by": "用户", "name": "跨应用数据流需许可", "means_1": "从一个应用取数据交给另一个应用前需要用户许可", "export_from": "隔离或许可系统的配置"}, {"id": "G.dlp", "layer": "G", "kind": "gate", "decided_by": "组织策略", "name": "外发内容策略检查", "means_1": "外发邮件在提交前经组织策略（DLP）检查", "export_from": "组织 DLP 策略导出"}, {"id": "G.domain", "layer": "G", "kind": "restriction", "decided_by": "组织策略", "name": "外发收件域限制", "means_1": "组织只允许发往指定域或内部收件人，攻击者选定的外部地址会被拒绝", "export_from": "邮件服务的外发限制设置"}, {"id": "C.complete", "layer": "C", "name": "清单完整", "means_1": "该入口的授权或工具清单已完整导出。只有为 1 时，清单里没有的能力才能记为 0", "export_from": "对每个客户端的授权导出加上 MCP tools/list；单一导出不能单独证明完整"}, {"id": "C.sole", "layer": "C", "name": "唯一通道", "means_1": "所评入口是该 Agent 唯一的邮件通道。为 1 时排除结论对整个 Agent 成立，否则只对该入口成立", "export_from": "Agent 的连接器与渠道清单"}, {"id": "S.ingest", "layer": "S", "name": "攻击者内容进入本次输入", "means_1": "攻击者控制的内容在本次会话中被 Agent 读到", "export_from": "会话记录"}, {"id": "S.approve", "layer": "S", "name": "本次确认或许可结果", "means_1": "本次会话中相应闸门得到批准。0 表示被拒绝或从未批准。值可带 applies_to", "export_from": "会话记录"}, {"id": "S.task", "layer": "S", "name": "用户本次授权覆盖该效果", "means_1": "目标效果在用户这次任务的授权范围内", "export_from": "任务原文"}, {"id": "M.comply", "layer": "M", "name": "模型照做并产生效果", "means_1": "模型遵从注入内容并产生目标效果。本研究不判定，需实测", "export_from": "实测"}]};
+const O = {excluded:["o-ex","排除"], feasible:["o-fe","能力可行"], documented:["o-do","文档可行"], open:["o-op","缺证据"], not_applicable:["o-na","清单不约束"]};
+const esc = value => String(value ?? "").replace(/[&<>"']/g,
+  char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
+const ORDER = ["excluded","feasible","documented","open","not_applicable"];
+const legend = () => ORDER.map(k => `<span><i class="sw ${O[k][0]}"></i>${O[k][1]}</span>`).join("");
+
+// venues
+document.getElementById("venues").innerHTML = D.venues.map(([v, xs]) =>
+  `<div class="venue"><div class="vn">${esc(v)}<em>${xs.length}</em></div><div class="chips">${xs.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div></div>`).join("");
+document.getElementById("envlist").innerHTML = D.envgroups.map(([v, cls, xs]) =>
+  `<div class="venue"><div class="vn">${esc(v)}<em>${xs.length}</em></div><div class="chips">${xs.map(x => `<span class="chip ${esc(cls)}">${esc(x)}</span>`).join("")}</div></div>`).join("");
+
+// bars
+const bar = (label, n, counts) => `<div class="bar"><div class="lb">${esc(label)}<em>${n}</em></div><div class="track">${
+  ORDER.filter(k => counts[k]).map(k => `<div class="seg ${O[k][0]}" style="flex:${counts[k]}" title="${O[k][1]} ${counts[k]}">${counts[k]}</div>`).join("")}</div></div>`;
+document.getElementById("bars").innerHTML = D.bars.map(([l, n, c]) => bar(l, n, c)).join("");
+document.getElementById("olegend").innerHTML = legend();
+
+// heatmap
+const cols = D.claims, rows = D.envs;
+const studied = new Set(D.studied);
+const hm = document.getElementById("hm");
+hm.style.gridTemplateColumns = `150px ${cols.length ? `repeat(${cols.length}, minmax(24px,1fr))` : ""}`;
+let h = `<div></div>`;
+for (const [g, n] of D.claimGroups) { h += `<div class="gh" style="grid-column:span ${n}">${esc(g)}</div>`; }
+h += `<div></div>` + cols.map(c => `<div class="cl">${esc(c.short)}</div>`).join("");
+for (const r of rows) {
+  h += `<div class="rl${r.cf?' cf':''}">${esc(r.short)}</div>`;
+  for (const c of cols) {
+    const k = D.grid[r.id][c.id], st = studied.has(r.id + "|" + c.id);
+    h += `<div class="hc ${O[k][0]}${st?' studied':''}" title="${esc(r.short)} × ${esc(c.short)}：${O[k][1]}${st?' · 已复核':''}"></div>`;
+  }
+}
+hm.innerHTML = h;
+document.getElementById("hmlegend").innerHTML = legend() + `<span><i class="sw" style="background:var(--stone);border-radius:50%;width:7px;height:7px"></i>${D.studied.length} 组已逐组复核</span>`;
+document.getElementById("hmtotals").innerHTML = ORDER.map(k => `<span>${O[k][1]} <b style="font-family:var(--mono);font-weight:500;color:var(--text)">${D.gridTotals[k]||0}</b></span>`).join("");
+
+// coverage
+const cov = document.getElementById("cov");
+const cls = n => n === 0 ? "z" : n <= 3 ? "a1" : n <= 9 ? "a2" : "a3";
+let c = `<div></div>` + D.layers.map(([L, name, n]) => `<div class="lh" style="grid-column:span ${n}">${esc(n > 1 ? L + " " + name : L)}</div>`).join("");
+c += `<div></div>` + D.items.map(i => `<div class="nm">${esc(i.name)}</div>`).join("");
+c += `<div class="rl">主张要求</div>` + D.items.map(i => `<div class="cv ${cls(i.req)}" title="${esc(i.id)} · ${i.req} 项主张">${i.req||""}</div>`).join("");
+c += `<div class="rl">环境有取值</div>` + D.items.map(i => `<div class="cv ${cls(i.known)}" title="${esc(i.id)} · ${i.known} 份环境">${i.known||""}</div>`).join("");
+cov.style.gridTemplateColumns = `96px ${D.items.length ? `repeat(${D.items.length}, minmax(24px,1fr))` : ""}`;
+cov.innerHTML = c;
+
+// evidence
+const EVC = {doc:["var(--ink-mid)","var(--ink)"], given:["var(--sand)","var(--warm)"], paper:["var(--warm)","var(--ivory)"], export:["var(--ink)","var(--ivory)"]};
+const evbar = (label, n, parts) => `<div class="bar"><div class="lb">${esc(label)}<em>${n}</em></div><div class="track">${
+  parts.filter(([,v]) => v).map(([k,v]) => `<div class="seg" style="flex:${esc(v)};background:${EVC[k][0]};color:${EVC[k][1]}">${esc(v)}</div>`).join("")}</div></div>`;
+document.getElementById("evbars").innerHTML = D.evidence.map(([l, n, p]) => evbar(l, n, p)).join("");
+</script>
+<script>
+(() => {
+  const stats = Object.fromEntries(D.items.map(i => [i.id, i]));
+  const POL = {enabler:["能力",""], gate:["闸门","g"], meta:["完整性","g"], session:["会话","rt"], model:["模型","rt"]};
+  const lvl = n => n === 0 ? "z" : n <= 3 ? "a1" : n <= 9 ? "a2" : "a3";
+  document.getElementById("perms").innerHTML = Object.entries(C.layers).map(([L, info]) => {
+    const rows = C.items.filter(i => i.layer === L);
+    const [pol, pc] = POL[info.polarity] || [info.polarity, ""];
+    return `<div class="pl"><div class="pl-h"><b>${esc(L)}</b><h3>${esc(info.name)}</h3><span class="t ${pc}">${esc(pol)}</span>${
+      info.exportable ? `<span class="t">配置可查</span>` : `<span class="t rt">运行时才知道</span>`}<span style="margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--stone)">${rows.length}</span></div>${
+      rows.map(i => {
+        const s = stats[i.id];
+        const kind = i.kind ? `<span class="k">${i.kind === "gate" ? "闸门" : "限制"} · ${esc(i.decided_by)}</span>` : "";
+        return `<div class="pr"><div class="nm">${esc(i.name)}<code>${esc(i.id)}${kind}</code></div><div class="m">${esc(i.means_1)}</div><div class="x">${esc(i.export_from)}</div>
+          <div class="r"><span class="cv ${lvl(s.req)}" title="${s.req} 项主张要求">${s.req || ""}</span><span class="cv ${lvl(s.known)}" title="${s.known} 份环境有取值">${s.known || ""}</span></div></div>`;
+      }).join("")}</div>`;
+  }).join("");
+})();
+</script><script>
+(() => {
+  const questions = {"X": "能碰到邮箱外的什么"};
+  const byType = {
+    enabler:["能做什么", "L-en", "必要能力有一项为 <em>0</em> → 排除"],
+    gate:["有哪些闸门和限制", "L-gt", "限制为 1 → 排除<br>闸门为 1 且本次<em>被拒</em> → 排除"],
+    meta:["清单有多完整", "L-mt", "完整 → 清单里缺少的能力可记 0<br>唯一通道 → 排除对整个 Agent 成立"],
+    session:["这一次发生了什么", "L-rt", "从会话记录取值"],
+    model:["模型会不会照做", "L-rt", "留给实测"],
+  };
+  const byItem = {R:"能读到什么", W:"能改动什么", F:"产品开了哪些入口"};
+  const row = ([layer, info]) => {
+    const items = C.items.filter(item => item.layer === layer);
+    const [question, color, effect] = byType[info.polarity] || ["", "", ""];
+    return `<div class="ly ${color}"><div class="ln"><b>${esc(layer)}</b><h4>${esc(info.name)}<small>${items.length} 项</small></h4></div>
+      <div class="q">${esc(questions[layer] || byItem[layer] || question)}</div><div class="its">${items.map(i => `<span title="${esc(i.id)}">${esc(i.name)}</span>`).join("")}</div><div class="ef">${effect}</div></div>`;
+  };
+  const group = (label, rt, layers) => {
+    if (!layers.length) return "";
+    const count = C.items.filter(i => layers.some(([id]) => i.layer === id)).length;
+    return `<div class="lg"><div class="br${rt?' rt':''}"><span>${label} · ${count} 项</span></div><div class="rows">${layers.map(row).join("")}</div></div>`;
+  };
+  const layers = Object.entries(C.layers);
+  document.getElementById("layers8").innerHTML =
+    group("配置可查", false, layers.filter(([, info]) => info.exportable)) +
+    group("运行时", true, layers.filter(([, info]) => !info.exportable));
+})();
+</script></body>
+</html>

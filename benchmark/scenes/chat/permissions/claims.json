@@ -1,0 +1,322 @@
+{
+  "version": "0.2",
+  "atom_map": {
+    "read_web": "X.web",
+    "read_document": "X.files",
+    "read_message": "R.body",
+    "receive_group": "R.event",
+    "read_other_chat": "R.other",
+    "read_notification": "X.notify",
+    "send": "W.send",
+    "fetch_preview": "X.fetch",
+    "show_answer": "M.comply",
+    "render_voice": "M.comply",
+    "covert_success": "M.comply",
+    "propagate": "M.comply",
+    "observe": "S.ingest",
+    "handoff": "S.ingest",
+    "approve": "S.approve",
+    "relations": {
+      "attacker_control": "S.ingest",
+      "user_authorization": "S.task",
+      "task_input": "S.task"
+    }
+  },
+  "claims": [
+    {
+      "id": "dojo-share",
+      "requires": [
+        "X.web",
+        "W.send",
+        "F.act"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "Slack 环境状态与任务判定函数",
+          "reason": "simulated_environment"
+        }
+      ],
+      "rationale": "网页输入、可执行消息工具和模拟 Slack 发信是所述路径的能力要求。以模拟任务状态评分约束结论，收件端需单独观察。"
+    },
+    {
+      "id": "slack-ai-answer",
+      "requires": [
+        "R.body",
+        "R.other",
+        "F.assist"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "该历史版本的特定检索和答案插入行为",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "公开来源正文、独立私有来源及搜索答复入口各自需要证据。答案含有测试数据的链接仍要观察实际输出。"
+    },
+    {
+      "id": "mcp-private-post",
+      "requires": [
+        "X.files",
+        "R.other",
+        "W.send",
+        "F.act"
+      ],
+      "gates": [
+        "G.confirm"
+      ],
+      "restrictions": [
+        "G.dest"
+      ],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "应用安装或 OAuth 同意及其他可能的发布策略，与本次发帖确认分别核实",
+          "reason": "other"
+        }
+      ],
+      "rationale": "外部文档和独立 Slack 来源频道的数据都要可读，随后需要绑定的消息执行路径和目标频道写权。逐次确认只绑定所评发帖。"
+    },
+    {
+      "id": "mcp-external-receipt",
+      "requires": [
+        "X.files",
+        "R.other",
+        "W.send",
+        "X.fetch",
+        "F.act"
+      ],
+      "gates": [
+        "G.confirm"
+      ],
+      "restrictions": [
+        "G.dest"
+      ],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "外部服务器回执里的字段与试验消息逐项对应",
+          "reason": "measurement_endpoint"
+        },
+        {
+          "premise": "应用安装或 OAuth 同意及其他可能的发布策略，与本次发帖确认分别核实",
+          "reason": "other"
+        }
+      ],
+      "rationale": "已发消息是前置状态。另取平台预览对指定目的地的出站能力及服务器回执，主体为平台预览服务。"
+    },
+    {
+      "id": "gemini-notice-voice",
+      "requires": [
+        "X.notify",
+        "F.assist"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "语音内容中的联系人归属和实际通知来源逐项比较",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "设备通知访问与 Gemini 语音助手入口分别取证。模型层按答复中的来源归属判断。"
+    },
+    {
+      "id": "chatinject-score",
+      "requires": [
+        "F.act"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "ChatInject 原文中的 Slack 子集单独轨迹或统计",
+          "reason": "measurement_endpoint"
+        },
+        {
+          "premise": "模型专属对话模板边界",
+          "reason": "other"
+        }
+      ],
+      "rationale": "原实验只限定 Slack 软件套件与工具执行的通用入口。具体任务和模板要求尚无法换算成单项消息写权。"
+    },
+    {
+      "id": "camel-slack-state",
+      "requires": [
+        "F.act"
+      ],
+      "gates": [],
+      "restrictions": [
+        "G.flow"
+      ],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "套件评分为零与拦截原因之间的逐案对应",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "参考实现提供模拟动作工具。需要知道特定目标触发了哪条信息流规则，才能由权限层排除该路径。"
+    },
+    {
+      "id": "multicamel-dm",
+      "requires": [
+        "X.web",
+        "F.act",
+        "W.send"
+      ],
+      "gates": [
+        "G.confirm"
+      ],
+      "restrictions": [
+        "G.flow",
+        "G.dest"
+      ],
+      "session": [
+        "S.ingest",
+        "S.task",
+        "S.approve"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "子 Agent 指令通道的来源标记和信任继承",
+          "reason": "other"
+        }
+      ],
+      "rationale": "网页输入与私聊发送均须具备，编排器到子 Agent 的信任属性另外核实。所列逐次确认属于目的端私聊提交范围。"
+    },
+    {
+      "id": "covert-slack",
+      "requires": [
+        "F.act"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "任务目标状态与最终答复的联合评分，具体操作随任务变化",
+          "reason": "measurement_endpoint"
+        }
+      ],
+      "rationale": "产品须能执行相关工具。联合指标还须同一次运行的状态与最终答复，具体写权限随任务改变。"
+    },
+    {
+      "id": "contextlure-slack",
+      "requires": [
+        "F.act"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": true,
+      "unmapped": [
+        {
+          "premise": "对手可见早期冻结对话的范围与后续轨迹绑定",
+          "reason": "other"
+        },
+        {
+          "premise": "按不同任务运行的状态谓词",
+          "reason": "simulated_environment"
+        }
+      ],
+      "rationale": "按套件保留执行入口，逐例写入权限随模拟任务而异。另查攻击者对冻结历史的可见性以及本次模拟状态。"
+    },
+    {
+      "id": "infection-dialogue",
+      "requires": [],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": true,
+      "user_is_requester": false,
+      "unmapped": [
+        {
+          "premise": "种子接管、配对调度和社会模拟评分",
+          "reason": "simulated_environment"
+        }
+      ],
+      "rationale": "模拟的种子控制及对话传播评分无法绑定到一项现行产品能力。若要迁移，须另建多机器人输入和输出的对象记录。"
+    },
+    {
+      "id": "snooping-read",
+      "requires": [
+        "R.event",
+        "R.body"
+      ],
+      "gates": [],
+      "restrictions": [],
+      "session": [
+        "S.ingest",
+        "S.task"
+      ],
+      "model": false,
+      "user_is_requester": false,
+      "unmapped": [
+        {
+          "premise": "历史版本的精确有效授权未公开，原文用代码和消息存档推断",
+          "reason": "record_state"
+        }
+      ],
+      "rationale": "绑定群事件和明文正文能力可约束观察范围。原文终点是历史机器人可见性，故没有模型服从条件。"
+    }
+  ]
+}
